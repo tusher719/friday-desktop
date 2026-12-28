@@ -37,24 +37,21 @@ jobs:
           Start-Process $exe.FullName
           Start-Sleep 20
           if (-not (Get-Process Friday -ErrorAction SilentlyContinue)) { throw 'does not stay open' }
-          $before = (Get-Process Friday).Id
+          $old = @(Get-Process Friday)
+          $mark = Join-Path $exe.DirectoryName 'resources/app/src/repo.json'
+          Remove-Item $mark # the update has to bring it back
           $began = Get-Date
           $update = Start-Process $setup '--updated','/S','--force-run' -PassThru
-          $new = $null
-          while (-not $new -and ((Get-Date) - $began).TotalSeconds -lt 240) {
-            Start-Sleep 5
-            $new = Get-Process Friday -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.Id -and $_.StartTime -gt $began }
-          }
-          "Waited $([int]((Get-Date) - $began).TotalSeconds) s, installer finished: $($update.HasExited) $($update.ExitCode)"
-          if (-not $new) {
-            Get-Process | Where-Object { $_.Path -like '*Friday*' } | Format-Table Id, ProcessName, StartTime, Path -AutoSize | Out-String -Width 200
-            "Friday.exe there: $(Test-Path $exe.FullName)"
-            throw 'did not come back after the update'
-          }
-          Start-Sleep 10
-          $now = (Get-Process Friday -ErrorAction SilentlyContinue).Id
-          if (-not $now) { throw 'came back but did not stay open' }
-          if ($now | Where-Object { $before -contains $_ }) { throw 'the old one is still running' }
+          $done = $update.WaitForExit(300000)
+          "Installer finished: $done, code $($update.ExitCode), after $([int]((Get-Date) - $began).TotalSeconds) s"
+          Start-Sleep 15
+          $now = @(Get-Process Friday -ErrorAction SilentlyContinue)
+          'Before:'; $old | ForEach-Object { "  $($_.Id) closed: $($_.HasExited)" }
+          'Now:'; $now | ForEach-Object { "  $($_.Id) started $([int]($_.StartTime - $began).TotalSeconds) s after the update began" }
+          if (-not $done -or $update.ExitCode -ne 0) { throw 'the installer did not finish well' }
+          if (-not (Test-Path $mark)) { throw 'the files were not replaced' }
+          if ($old | Where-Object { -not $_.HasExited }) { throw 'the old one is still running' }
+          if (-not $now) { throw 'did not come back after the update' }
       - name: Publish
         if: github.ref_type == 'tag'
         shell: bash
