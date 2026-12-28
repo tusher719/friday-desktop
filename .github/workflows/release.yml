@@ -38,11 +38,23 @@ jobs:
           Start-Sleep 20
           if (-not (Get-Process Friday -ErrorAction SilentlyContinue)) { throw 'does not stay open' }
           $before = (Get-Process Friday).Id
-          Start-Process $setup '--updated','/S','--force-run'
-          Start-Sleep 60
-          $after = (Get-Process Friday -ErrorAction SilentlyContinue).Id
-          if (-not $after) { throw 'did not come back after the update' }
-          if ($after | Where-Object { $before -contains $_ }) { throw 'the old one is still running' }
+          $began = Get-Date
+          $update = Start-Process $setup '--updated','/S','--force-run' -PassThru
+          $new = $null
+          while (-not $new -and ((Get-Date) - $began).TotalSeconds -lt 240) {
+            Start-Sleep 5
+            $new = Get-Process Friday -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.Id -and $_.StartTime -gt $began }
+          }
+          "Waited $([int]((Get-Date) - $began).TotalSeconds) s, installer finished: $($update.HasExited) $($update.ExitCode)"
+          if (-not $new) {
+            Get-Process | Where-Object { $_.Path -like '*Friday*' } | Format-Table Id, ProcessName, StartTime, Path -AutoSize | Out-String -Width 200
+            "Friday.exe there: $(Test-Path $exe.FullName)"
+            throw 'did not come back after the update'
+          }
+          Start-Sleep 10
+          $now = (Get-Process Friday -ErrorAction SilentlyContinue).Id
+          if (-not $now) { throw 'came back but did not stay open' }
+          if ($now | Where-Object { $before -contains $_ }) { throw 'the old one is still running' }
       - name: Publish
         if: github.ref_type == 'tag'
         shell: bash
