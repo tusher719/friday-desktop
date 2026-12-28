@@ -93,3 +93,9 @@ Test: `npm test`. Code theke chalale update er kotha jiggesh kore na, `git pull`
 - 3D model: Sendagaya Shino, VRoid Project (pixiv), bodlano hoyeche. License e bodlano ar onnoke deya allowed.
 - [Electron](https://www.electronjs.org), [three.js](https://threejs.org), [three-vrm](https://github.com/pixiv/three-vrm), [Koffi](https://koffi.dev) (MIT)
 - Weather: [Open-Meteo](https://open-meteo.com)
+
+## License
+
+Friday r code [MIT license](LICENSE) e: je keu use, bodlano ar share korte parbe, shudhu license er lekha ta shathe rakhte hobe. 3D model (`src/friday/assets/shino.vrm`) MIT te pore na, seta VRoid Project er nijer license e.
+
+*The code is under the [MIT license](LICENSE). The 3D model is not; it stays under the VRoid Project's own terms.*
