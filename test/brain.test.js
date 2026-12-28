@@ -113,7 +113,7 @@ test('shutdown runs only after an immediate yes', async () => {
   assert.deepStrictEqual(calls, []);
   await reply('10 min pore shutdown');
   await reply('ha');
-  assert.deepStrictEqual(calls, [600]);
+  assert.equal(calls.length, 1); assert.ok(calls[0] > 570 && calls[0] <= 600, `${calls[0]}`); // the time since the order is taken off
 });
 
 test('while angry she refuses orders about herself but still does PC work', async () => {

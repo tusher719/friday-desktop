@@ -86,7 +86,7 @@ npm start
 
 Test: `npm test`. Code theke chalale update er kotha jiggesh kore na, `git pull` dao.
 
-**Notun version chhara:** `package.json` ar `package-lock.json` er version barao (`npm version 1.1.0 --no-git-tag-version`), `NOTES.md` e ki notun ta lekho, commit koro, tarpor `git tag v1.1.0` ar `git push origin main v1.1.0`. GitHub nije installer banay.
+**Notun version chhara:** `package.json` ar `package-lock.json` er version barao (`npm version 1.1.0 --no-git-tag-version`), `NOTES.md` e ki notun ta lekho, commit ar `git push` koro. GitHub test kore installer baniye dekhe; Actions page e shobuj hole `git tag v1.1.0` ar `git push origin v1.1.0` dao, tokhon release hoy.
 
 ## Credits
 

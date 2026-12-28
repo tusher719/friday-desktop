@@ -1,8 +1,11 @@
-# A tag like v1.2.0 tests Friday, builds the installer, tries it, and publishes the release.
+# Every push to main tests Friday, builds the installer and tries it.
+# A tag like v1.2.0 does the same and then publishes the release.
 name: Release
 on:
   push:
+    branches: [main]
     tags: ['v*']
+    paths-ignore: ['README.md', 'docs/**']
 permissions:
   contents: write
 jobs:
@@ -15,6 +18,7 @@ jobs:
         with:
           node-version: 22
       - name: The tag and package.json name the same version
+        if: github.ref_type == 'tag'
         shell: bash
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm ci
@@ -40,6 +44,7 @@ jobs:
           if (-not $after) { throw 'did not come back after the update' }
           if ($after | Where-Object { $before -contains $_ }) { throw 'the old one is still running' }
       - name: Publish
+        if: github.ref_type == 'tag'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
