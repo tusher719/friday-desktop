@@ -1,0 +1,31 @@
+# Installed or built, never uploaded
+node_modules/
+dist/
+*.exe
+*.log
+
+# Old copies, drafts and trials
+backup/
+drafts/
+3d-trial/
+characters/
+/*.png
+
+# Personal data and secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+settings.json
+data.json
+times.json
+Friday backup*.json
+.claude/
+
+# Windows and editors
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/

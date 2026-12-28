@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Ball</title>
+<link rel="stylesheet" href="ball.css">
+</head>
+<body>
+<div id="shade"></div>
+<svg id="ball" viewBox="-52 -52 104 104" aria-label="Ball">
+<defs>
+<clipPath id="round"><circle r="46"/></clipPath>
+<radialGradient id="light" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="0.72" stop-color="#4b1f63" stop-opacity="0"/><stop offset="1" stop-color="#4b1f63" stop-opacity="0.42"/></radialGradient>
+</defs>
+<g id="turn" clip-path="url(#round)">
+<circle r="47" fill="#ff6f91"/>
+<path d="M-60 -17H60V17H-60Z" fill="#fff6e3"/>
+<path d="M-60 -17H60M-60 17H60" stroke="#ffc93c" stroke-width="6"/>
+<path d="M0 -13.500L3.800 -4.600L13 -4.100L5.900 1.900L8.200 11L0 6L-8.200 11L-5.900 1.900L-13 -4.100L-3.800 -4.600Z" fill="#3fa7d6" stroke="#3fa7d6" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<circle r="46" fill="url(#light)"/>
+<circle r="46" fill="none" stroke="#6b2b4d" stroke-width="4.500"/>
+</svg>
+<script src="ball-view.js"></script>
+</body>
+</html>

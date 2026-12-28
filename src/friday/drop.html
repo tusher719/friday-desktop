@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>File</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="list.css">
+<link rel="stylesheet" href="helpers.css">
+</head>
+<body>
+<main>
+  <header><span id="title">File chhoto ba zip</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <div id="place"><i data-icon="paper"></i><div><b></b><small></small></div><button id="pick">File bacho</button></div>
+  <ol id="items"></ol>
+  <div id="how">
+    <div class="row"><span>Size</span><div id="sizes" role="radiogroup" aria-label="Size"></div></div>
+    <div class="row"><span>Dhoron</span><div id="kinds" role="radiogroup" aria-label="Dhoron"></div></div>
+  </div>
+  <div id="toast" class="hidden" role="status"><span></span><button id="show" class="hidden">Folder</button></div>
+  <div id="act"><button id="zip">Zip koro</button><button id="go">Chobi banao</button></div>
+</main>
+<script src="drop-view.js"></script>
+</body>
+</html>

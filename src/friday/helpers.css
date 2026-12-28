@@ -1,0 +1,62 @@
+/* The project book, dropped files, and room on the disks */
+#home { flex: none; width: 30px; height: 30px; padding: 0; border-radius: 50%; -webkit-app-region: no-drag; }
+#home:hover { background: var(--topover); }
+#home .icon, #remove .icon { width: 18px; height: 18px; vertical-align: middle; }
+#items .open b { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+#items .count { flex: none; margin-right: 8px; padding: 2px 9px; border-radius: 10px; background: var(--soft); color: var(--strong); font-size: 12px; }
+#plan, #commit { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 4px 14px 14px; overflow-y: auto; }
+#plan #place { margin: 0; }
+#plan label { display: block; font-size: 12.5px; font-weight: 600; color: var(--strong); }
+#plan input, #message { display: block; width: 100%; margin-top: 4px; padding: 8px 13px; font: inherit; font-weight: 400; color: var(--text); border: 1.5px solid var(--field); border-radius: 14px; background: var(--card); user-select: text; }
+#plan input:focus-visible, #message:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+#plan p, #about { margin: 0; font-size: 12px; color: var(--dim); }
+#remove .icon { margin-right: 4px; }
+#remove { margin-top: auto; align-self: flex-start; padding: 5px 12px 5px 8px; border-radius: 13px; background: var(--soft); color: var(--late); font-size: 12.5px; }
+#remove:hover { background: var(--soft2); }
+#message { flex: 1; min-height: 120px; margin: 0; resize: none; font: 12.5px/1.5 Consolas, "Nirmala UI", monospace; }
+#types, #sizes, #kinds { display: flex; flex-wrap: wrap; gap: 4px; }
+#types button, #sizes button, #kinds button { padding: 4px 10px; border-radius: 11px; background: var(--soft); color: var(--strong); font-size: 12px; }
+#types button:hover, #sizes button:hover, #kinds button:hover { background: var(--soft2); }
+#types [aria-checked="true"], #sizes [aria-checked="true"], #kinds [aria-checked="true"] { background: var(--accent); color: var(--on); font-weight: 600; }
+#how { padding: 4px 14px 2px; }
+#how .row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; color: var(--strong); }
+#how .row > span { width: 48px; }
+main > #place { margin-top: 10px; }
+#items .size { flex: none; font-size: 12px; color: var(--dim); }
+#items .file.off2 { opacity: .55; }
+#drives { display: flex; gap: 5px; margin: 10px 12px 4px; }
+#drives button { flex: 1; min-width: 0; padding: 6px 4px 7px; border-radius: 13px; background: var(--card); box-shadow: 0 1px 3px var(--lift); font-size: 11px; color: var(--dim); }
+#drives button:hover:enabled { background: var(--hover); }
+#drives b { display: block; font-size: 14px; color: var(--strong); }
+#drives [aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+#drives progress { display: block; width: 82%; height: 5px; margin: 4px auto 0; border: 0; border-radius: 3px; overflow: hidden; appearance: none; background: var(--soft2); }
+#drives progress::-webkit-progress-bar { background: var(--soft2); }
+#drives progress::-webkit-progress-value { background: var(--accent); }
+#drives .full progress::-webkit-progress-value { background: var(--late); }
+#items .found > .tick:first-child { margin-left: 9px; }
+#items .found > .size { padding-right: 6px; }
+#drives button { white-space: nowrap; }
+/* What starts with a project, older copies, time and series */
+#open { display: flex; flex-direction: column; gap: 7px; padding: 4px 14px 4px; }
+#editors { display: flex; flex-wrap: wrap; gap: 4px; }
+#editors button { padding: 4px 10px; border-radius: 11px; background: var(--soft); color: var(--strong); font-size: 12px; }
+#editors button:hover { background: var(--soft2); }
+#editors [aria-checked="true"] { background: var(--accent); color: var(--on); font-weight: 600; }
+#open input { width: 100%; padding: 6px 13px; font: inherit; font-size: 13px; color: var(--text); border: 1.5px solid var(--field); border-radius: 14px; background: var(--card); user-select: text; }
+#open input:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+#keep { display: flex; align-items: center; gap: 10px; margin: 2px 12px 4px; padding: 9px 12px; border-radius: 14px; background: var(--card); box-shadow: 0 1px 3px var(--lift); }
+#keep b, #keep small { display: block; } #keep b { font-size: 13px; } #keep small { font-size: 11px; color: var(--dim); }
+#keeping { flex: none; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--edge); background: var(--card); color: var(--on); font-size: 13px; line-height: 17px; }
+#keeping[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+#keeping:disabled { opacity: .45; }
+#items .back, #items .play { flex: none; padding: 2px 10px; border-radius: 10px; background: var(--soft); color: var(--strong); font-size: 12px; }
+#items .back:hover, #items .play:hover { background: var(--soft2); }
+#items .play { background: var(--accent); color: var(--on); font-weight: 600; } #items .play:hover { background: var(--accent2); }
+#items .bar { position: relative; display: block; padding: 7px 12px 10px; }
+#items .bar div { display: flex; justify-content: space-between; gap: 10px; }
+#items .bar span { flex: none; font-size: 12.5px; color: var(--dim); }
+#items .bar progress { display: block; width: 100%; height: 6px; margin-top: 5px; border: 0; border-radius: 3px; overflow: hidden; appearance: none; background: var(--soft2); }
+#items .bar progress::-webkit-progress-bar { background: var(--soft2); }
+#items .bar progress::-webkit-progress-value { background: var(--accent); border-radius: 3px; }
+header + #items { padding-top: 10px; }
+#items .show { align-items: center; }

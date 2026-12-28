@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>Hishab</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="list.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<main>
+  <header><span id="title">Hishab</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="calc">Hishab</button><button role="tab" data-tab="watch">Stopwatch</button><button role="tab" data-tab="clip">Copy</button><button role="tab" data-tab="bangla">Bangla</button></nav>
+  <section data-tool="calc"><div id="screen"><input id="sum" type="text" maxlength="120" spellcheck="false" autocomplete="off" aria-label="Hishab likho" placeholder="0"><output id="answer"></output></div><div id="keys"></div></section>
+  <section data-tool="watch"><div id="clock" role="timer">0:00.0</div><div id="run"><button id="lap">Lap</button><button id="start">Shuru</button><button id="zero">Abar 0</button></div><ol id="laps"></ol></section>
+  <section data-tool="clip"><ol id="items"></ol><div id="toast" class="hidden" role="status"><span></span></div><div id="foot"><small>Friday bondho hole ei list muche jay</small><button id="clear">Shob mucho</button></div></section>
+  <section data-tool="bangla"><textarea id="from" maxlength="50000" spellcheck="false" aria-label="Lekha" placeholder="Bangla lekha ekhane dao (Ctrl+V)"></textarea><div id="ways"><button data-to="bijoy">Bijoy koro</button><button data-to="unicode">Unicode koro</button></div><textarea id="result" readonly aria-label="Bodlano lekha"></textarea><small id="hint">Bijoy lekha te font SutonnyMJ dite hobe</small></section>
+</main>
+<script src="tools-view.js"></script>
+</body>
+</html>

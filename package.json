@@ -1,0 +1,71 @@
+{
+  "name": "friday-desktop",
+  "productName": "Desktop Assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Friday: a cute 3D friend who lives on your Windows desktop",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.7.0",
+    "koffi": "^3.5.1",
+    "three": "^0.188.0"
+  },
+  "author": "tusher719",
+  "homepage": "https://github.com/tusher719/friday-desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tusher719/friday-desktop.git"
+  },
+  "build": {
+    "appId": "desktop-assistant",
+    "productName": "Friday",
+    "asar": false,
+    "npmRebuild": false,
+    "files": [
+      "src/**",
+      "package.json",
+      "!src/friday/sheet.*",
+      "!node_modules/three/**",
+      "!node_modules/koffi/{doc,vendor}/**"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/three",
+        "to": "app/node_modules/three",
+        "filter": [
+          "package.json",
+          "LICENSE",
+          "build/**",
+          "examples/jsm/loaders/GLTFLoader.js",
+          "examples/jsm/utils/**"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/friday/assets/friday.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Friday-Setup-${version}.${ext}",
+      "shortcutName": "Friday",
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

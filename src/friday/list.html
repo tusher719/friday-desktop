@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>Friday r list</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="list.css">
+</head>
+<body>
+<main>
+  <header><span id="title">Kajer list</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="today"><i data-icon="sun"></i>Today <b></b></button><button role="tab" data-tab="todo"><i data-icon="check"></i>Kaj <b></b></button><button role="tab" data-tab="reminder"><i data-icon="clock"></i>Reminder <b></b></button><button role="tab" data-tab="note"><i data-icon="note"></i>Note <b></b></button></nav>
+  <div id="bar" aria-hidden="true"><i></i></div>
+  <ol id="items"></ol>
+  <div id="toast" class="hidden" role="status"><span></span><button>Ferao</button></div>
+  <div id="foot" class="hidden"><span></span><button>Shesh gulo muchho</button></div>
+  <form id="form"><input id="input" autocomplete="off" maxlength="300"><button aria-label="Jog koro">+</button></form>
+</main>
+<script src="list-view.js"></script>
+</body>
+</html>

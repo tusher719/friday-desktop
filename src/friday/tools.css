@@ -1,0 +1,39 @@
+/* Calculator, stopwatch and the copied texts; the frame comes from list.css. */
+section { flex: 1; min-height: 0; display: none; flex-direction: column; }
+section.on { display: flex; }
+#screen { margin: 4px 12px 8px; padding: 8px 14px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--field); }
+#sum { width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 20px; text-align: right; color: inherit; outline: 0; user-select: text; }
+#screen:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+#answer { display: block; min-height: 34px; font-size: 24px; font-weight: 600; text-align: right; color: var(--deep); overflow: hidden; text-overflow: ellipsis; user-select: text; }
+#keys { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 0 12px 12px; }
+#keys button { border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 18px; }
+#keys button:hover { background: var(--soft); }
+#keys .op { background: var(--soft); color: var(--strong); font-weight: 600; }
+#keys .op:hover { background: var(--soft2); }
+#keys .is { background: var(--accent); color: var(--on); }
+#keys .is:hover { background: var(--accent2); }
+#clock { padding: 26px 0 14px; text-align: center; font-size: 46px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--deep); }
+#run { display: flex; justify-content: center; gap: 8px; padding-bottom: 10px; }
+#run button { min-width: 78px; padding: 7px 14px; border-radius: 18px; background: var(--soft); color: var(--strong); }
+#run button:hover { background: var(--soft2); }
+#run #start { background: var(--accent); color: var(--on); font-weight: 600; }
+#run button:disabled { opacity: .45; cursor: default; }
+#laps { flex: 1; overflow-y: auto; margin: 0 14px 12px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+#laps li { display: flex; justify-content: space-between; padding: 5px 12px; border-bottom: 1px solid var(--line); }
+#items .copy { flex: 1; min-width: 0; padding: 0; text-align: left; }
+#items .copy .text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; user-select: none; }
+#items li:has(.copy):hover { background: var(--hover); }
+#foot { padding-bottom: 6px; }
+#foot small { color: var(--dim); }
+#keys button { box-shadow: 0 1px 3px var(--lift); transition: background .12s, transform .1s; }
+#run button { transition: background .15s, transform .1s; }
+/* Bijoy and Unicode */
+section[data-tool="bangla"] { gap: 8px; padding: 4px 12px 12px; }
+#from, #result { flex: 1; min-height: 0; padding: 9px 13px; resize: none; font: inherit; color: inherit; border: 1.5px solid var(--field); border-radius: 16px; background: var(--card); user-select: text; }
+#result { background: var(--soft); border-color: transparent; }
+#result.bijoy { font: 19px/1.4 SutonnyMJ, "Nirmala UI", sans-serif; }
+#from:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+#ways { display: flex; gap: 8px; }
+#ways button { flex: 1; padding: 7px 10px; border-radius: 16px; background: var(--accent); color: var(--on); font-weight: 600; }
+#ways button:hover { background: var(--accent2); }
+#hint { color: var(--dim); text-align: center; }

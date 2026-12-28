@@ -1,0 +1,49 @@
+/* The colours of the chat and the popups. A theme is little more than a hue (--h) and how
+   strong it is (--c); all shades come from these, so words stay readable in every one. */
+[data-theme] {
+  --h: 8; --c: 1; --l: 58%; --h2: calc(var(--h) + 42);
+  --bg: oklch(98.4% calc(.011 * var(--c)) var(--h)); --card: #fff; --line: oklch(92.5% calc(.028 * var(--c)) var(--h));
+  --soft: oklch(94.8% calc(.026 * var(--c)) var(--h)); --soft2: oklch(90% calc(.052 * var(--c)) var(--h)); --hover: oklch(96.8% calc(.017 * var(--c)) var(--h));
+  --accent: oklch(var(--l) calc(.172 * var(--c)) var(--h)); --accent2: oklch(calc(var(--l) - 6%) calc(.168 * var(--c)) var(--h)); --on: #fff;
+  --edge: oklch(76% calc(.1 * var(--c)) var(--h)); --field: oklch(86.5% calc(.062 * var(--c)) var(--h)); --ring: oklch(80% calc(.09 * var(--c)) var(--h) / .4); --thumb: oklch(83% calc(.07 * var(--c)) var(--h));
+  --top1: oklch(87.5% calc(.085 * var(--c)) var(--h)); --top2: oklch(92% calc(.065 * var(--c)) var(--h2)); --topon: oklch(33% calc(.07 * var(--c)) var(--h)); --topover: #ffffff8c;
+  --text: oklch(35% calc(.035 * var(--c)) var(--h)); --dim: oklch(51% calc(.04 * var(--c)) var(--h)); --strong: oklch(42% calc(.09 * var(--c)) var(--h)); --deep: oklch(50% calc(.15 * var(--c)) var(--h)); --late: #b3264a;
+  --shadow: oklch(35% calc(.06 * var(--c)) var(--h) / .34); --lift: oklch(45% calc(.07 * var(--c)) var(--h) / .16);
+  --back: oklch(75% calc(.115 * var(--c)) var(--h)); --back2: oklch(70% calc(.125 * var(--c)) var(--h)); --toast: oklch(34% calc(.06 * var(--c)) var(--h));
+  --note: #fff3d1; --noteline: #f1d999; --notetext: #7a5a1c; --gold: #ffe08a; --yours: #d3f2d6; --hers: #dfe3fb; --good: #3fae6a;
+  --sq1: oklch(97.5% calc(.016 * var(--c)) var(--h)); --sq2: oklch(83% calc(.07 * var(--c)) var(--h));
+}
+[data-theme="lal"] { --h: 24; --c: 1.12; --h2: 58; }
+[data-theme="komla"] { --h: 52; --c: .92; --l: 57%; --h2: 90; }
+[data-theme="shobuj"] { --h: 158; --c: .78; --l: 53%; --h2: 118; }
+[data-theme="akashi"] { --h: 245; --c: .86; --l: 55%; --h2: 205; }
+[data-theme="beguni"] { --h: 300; --c: .95; --l: 57%; --h2: 345; }
+[data-theme="coffee"] { --h: 62; --c: .42; --l: 55.5%; --h2: 82; }
+[data-theme="raat"] {
+  --h: 285; --c: 1; --bg: #211f30; --card: #2d2a40; --line: #403c5a; --soft: #393552; --soft2: #4b4569; --hover: #35314b;
+  --accent: #a78bfa; --accent2: #bba5ff; --on: #1f1836; --edge: #7d72ad; --field: #524b74; --ring: #a78bfa55; --thumb: #575079;
+  --top1: #3d3663; --top2: #4c3a68; --topon: #f1ecff; --topover: #ffffff24;
+  --text: #ece8f8; --dim: #b0a9cc; --strong: #d9d0f5; --deep: #c4b1ff; --late: #ff9db4; --shadow: #0009; --lift: #0005;
+  --back: #6d5fae; --back2: #7d6ec2; --toast: #57507d; --note: #45402f; --noteline: #6c6140; --notetext: #f1dca0; --gold: #7a672c; --yours: #2f5a42; --hers: #3c4278; --good: #58c787;
+  --sq1: #e6e0f6; --sq2: #a99bd6;
+}
+
+/* Changing colour happens at once, not fading from the old one. */
+.recolour, .recolour * { transition: none !important; }
+
+/* Choosing one. */
+.palette { flex: none; width: 30px; height: 30px; padding: 0; margin-left: auto; border-radius: 50%; background: transparent; font-size: 14px; line-height: 0; text-align: center; color: var(--topon); -webkit-app-region: no-drag; }
+.palette:hover, .palette[aria-expanded="true"] { background: var(--topover); }
+.palette + #close { margin-left: 2px; }
+.colours { position: absolute; z-index: 9; top: 52px; right: 10px; display: grid; grid-template-columns: repeat(4, 62px); gap: 4px; padding: 10px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 24px var(--shadow); transform-origin: 85% 0; animation: unfold .18s ease-out; }
+.colours button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px 5px; border-radius: 12px; background: none; font-size: 11px; line-height: 1.2; color: #000; }
+.colours button span { color: var(--name); white-space: nowrap; }
+.colours button:hover, .colours button[aria-checked="true"] { background: var(--over); }
+.colours i { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--top1) 0 34%, var(--accent) 34%); box-shadow: inset 0 0 0 1px #0002; font: 700 15px/30px "Segoe UI", sans-serif; color: var(--on); text-align: center; }
+.colours button[aria-checked="true"] i::after { content: '✓'; }
+.colours button[aria-checked="true"] span { font-weight: 700; }
+@keyframes unfold { from { opacity: 0; transform: scale(.85) translateY(-6px); } }
+
+/* Icons: one kind of line drawing, in the colour of the words around it. */
+.icon { display: inline-block; width: 1.25em; height: 1.25em; flex: none; vertical-align: -.27em; font-style: normal; }
+.icon svg { display: block; width: 100%; height: 100%; }

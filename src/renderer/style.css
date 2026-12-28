@@ -1,0 +1,274 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; font: 14px/1.45 "Segoe UI", "Nirmala UI", sans-serif; }
+.hidden { display: none !important; }
+
+#girl { position: absolute; left: 108px; bottom: 0; width: 124px; height: 192px; cursor: grab; }
+#girl:active { cursor: grabbing; }
+#girl svg { position: absolute; left: -18px; bottom: 0; display: block; overflow: visible; }
+#girl.face-left svg { transform: scaleX(-1); }
+#girl .off { display: none; }
+.shadow { fill: #0003; }
+
+/* Joints. Origins are in drawing units. */
+.whole { transform-origin: 100px 226px; transition: transform .2s; }
+.posture { transition: transform .3s ease-out; }
+.head { transform-origin: 100px 134px; transition: transform .4s; }
+.hairback { transform-origin: 100px 30px; animation: sway 4s ease-in-out infinite alternate; }
+.arm { transition: transform .25s; }
+.arm.left { transform-origin: 74px 150px; }
+.arm.right { transform-origin: 126px 150px; }
+.leg.left { transform-origin: 87px 190px; }
+.leg.right { transform-origin: 113px 190px; }
+.face, .browset { transition: transform .2s; }
+.look { transform: translate(var(--lx, 0), var(--ly, 0)); transition: transform .12s; }
+.eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+.breath { animation: breathe 3s ease-in-out infinite; }
+.sitlegs { display: none; }
+
+[data-arms="up"] .arm.left { transform: rotate(122deg); }
+[data-arms="up"] .arm.right { transform: rotate(-122deg); }
+[data-arms="out"] .arm.left { transform: rotate(60deg); }
+[data-arms="out"] .arm.right { transform: rotate(-60deg); }
+
+/* Poses */
+[data-pose="walk"] .face, [data-pose="walk"] .browset { transform: translateX(7px); }
+[data-pose="walk"] .leg { animation: swing .42s ease-in-out infinite alternate; }
+[data-pose="walk"] .leg.right { animation-direction: alternate-reverse; }
+[data-pose="walk"] .arm { animation: swing .42s ease-in-out infinite alternate-reverse; }
+[data-pose="walk"] .arm.right { animation-direction: alternate; }
+[data-pose="walk"] .breath { animation: bob .21s ease-in-out infinite alternate; }
+
+[data-pose="run"] .whole { transform: rotate(9deg); }
+[data-pose="run"] .face, [data-pose="run"] .browset { transform: translateX(9px); }
+[data-pose="run"] .leg { animation: stride .17s ease-in-out infinite alternate; }
+[data-pose="run"] .leg.right { animation-direction: alternate-reverse; }
+[data-pose="run"] .arm { animation: stride .17s ease-in-out infinite alternate-reverse; }
+[data-pose="run"] .arm.right { animation-direction: alternate; }
+[data-pose="run"] .breath { animation: leap .17s ease-out infinite alternate; }
+[data-pose="run"] .hairback { animation: stream .3s ease-in-out infinite alternate; }
+
+[data-pose="sit"] .leg, [data-pose="sleep"] .leg { display: none; }
+[data-pose="sit"] .sitlegs, [data-pose="sleep"] .sitlegs { display: inline; }
+[data-pose="sit"] .posture, [data-pose="sleep"] .posture { transform: translateY(14px); }
+[data-pose="sit"][data-arms="down"] .arm.left { transform: rotate(-16deg); }
+[data-pose="sit"][data-arms="down"] .arm.right { transform: rotate(16deg); }
+.foot { transform-box: fill-box; transform-origin: 50% 90%; }
+[data-pose="sit"] .foot.left { animation: wiggle 1.6s ease-in-out infinite alternate; }
+[data-pose="sit"] .foot.right { animation: wiggle 1.6s ease-in-out infinite alternate-reverse; }
+
+/* Sitting on a window's edge: the hem rests on it, the legs hang in front. */
+[data-pose="perch"] .shadow, [data-pose="fall"] .shadow, [data-pose="jump"] .shadow { display: none; }
+[data-pose="perch"] .skirt { transform-origin: 100px 178px; transform: scale(1.18, .78); }
+[data-pose="perch"] .leg { animation: dangle 1.3s ease-in-out infinite alternate; }
+[data-pose="perch"] .leg.right { animation-delay: -.8s; }
+[data-pose="perch"][data-arms="down"] .arm.left { transform: rotate(14deg); }
+[data-pose="perch"][data-arms="down"] .arm.right { transform: rotate(-14deg); }
+
+[data-pose="fall"] .leg { animation: stride .14s linear infinite alternate; }
+[data-pose="fall"] .leg.right { animation-direction: alternate-reverse; }
+[data-pose="fall"] .arm.left { animation: flapl .14s linear infinite alternate; }
+[data-pose="fall"] .arm.right { animation: flapr .14s linear infinite alternate; }
+[data-pose="fall"] .hairback { transform-origin: 100px 60px; animation: none; transform: scaleY(.86) translateY(-10px); }
+[data-pose="jump"] .leg.left { transform: rotate(28deg) translateY(-5px); }
+[data-pose="jump"] .leg.right { transform: rotate(-28deg) translateY(-5px); }
+.squash .whole { animation: squash .35s ease-out; }
+
+[data-pose="sleep"] .head { transform: rotate(9deg) translateY(4px); }
+[data-pose="sleep"] .breath { animation-duration: 5s; }
+
+[data-pose="drag"] .leg { animation: swing .3s ease-in-out infinite alternate; }
+[data-pose="drag"] .leg.right { animation-delay: -.15s; }
+[data-pose="drag"] .shadow { display: none; }
+
+/* Thrown: tumbling, a little smaller so she stays inside the window. */
+[data-pose="thrown"] .shadow { display: none; }
+[data-pose="thrown"] .whole { transform-origin: 100px 125px; animation: tumble .55s linear infinite; transition: none; }
+[data-pose="thrown"].spin-left .whole { animation-direction: reverse; }
+[data-pose="thrown"] .leg { animation: stride .14s linear infinite alternate; }
+[data-pose="thrown"] .leg.right { animation-direction: alternate-reverse; }
+
+/* Moods */
+[data-mood="love"] .head { animation: nuzzle .9s ease-in-out infinite alternate; }
+[data-mood="refuse"] .head { animation: headshake .5s ease-in-out infinite alternate; }
+[data-mood="dizzy"] .whole { animation: wobble .8s ease-in-out infinite alternate; }
+.poked .whole { animation: poke .28s ease-out; }
+[data-mood="happy"] .breath { animation: hop .3s ease-out infinite alternate; }
+[data-pose="perch"][data-mood="happy"] .breath { animation: bob .3s ease-in-out infinite alternate; }
+[data-mood="sad"] .head { transform: rotate(-5deg) translateY(4px); }
+[data-mood="angry"] .breath { animation: shake .12s linear infinite alternate; }
+[data-pose="stand"][data-mood="angry"] .leg.right { animation: stomp .5s ease-in infinite; }
+[data-mood="shy"] .whole { animation: squirm .7s ease-in-out infinite alternate; }
+[data-pose="stand"][data-mood="surprised"] .breath { animation: startle .5s ease-out; }
+[data-mood="scared"] .breath, [data-pose="drag"] .breath { animation: shake .07s linear infinite alternate; }
+[data-mood="bored"] .head { transform: rotate(7deg); }
+[data-mood="sleepy"] .head { animation: nod 2.2s ease-in-out infinite; }
+[data-mood="think"] .head { transform: rotate(-6deg); }
+
+/* Joining in: reading, gaming, dancing, watching */
+[data-activity="read"] .look { transform: translate(0, 4px); }
+[data-activity="read"] .head { animation: skim 5s ease-in-out infinite alternate; }
+.page { transform-origin: 100px 160px; animation: flip 6s ease-in-out infinite; }
+[data-activity="game"] .look { transform: translate(0, 3px); }
+[data-activity="game"] .head { animation: lean 1.1s ease-in-out infinite alternate; }
+.pad { transform-origin: 100px 182px; animation: lean 1.1s ease-in-out infinite alternate; }
+.thumb { animation: bob .12s linear infinite alternate; }
+.kernel { animation: munch 1.4s ease-in infinite; }
+[data-activity="video"] [data-part="mouth:o"] { transform-box: fill-box; transform-origin: center; animation: chew .35s ease-in-out infinite alternate; }
+[data-activity="music"] .whole { animation: groove var(--beat, .48s) ease-in-out infinite alternate; }
+[data-activity="music"] .breath { animation: bob calc(var(--beat, .48s) / 2) ease-out infinite alternate; }
+[data-activity="music"] .hairback { animation: stream var(--beat, .48s) ease-in-out infinite alternate; }
+[data-activity="music"] .leg.left { animation: step calc(var(--beat, .48s) * 2) ease-in-out infinite; }
+[data-activity="music"] .leg.right { animation: step calc(var(--beat, .48s) * 2) ease-in-out calc(var(--beat, .48s) * -1) infinite; }
+[data-arms="dance"] .arm.left { animation: dancel var(--beat, .48s) ease-in-out infinite alternate; }
+[data-arms="dance"] .arm.right { animation: dancer var(--beat, .48s) ease-in-out infinite alternate; }
+
+/* Board, bell and things in her hands */
+.boardbox { display: flex; align-items: center; justify-content: center; width: 122px; height: 46px; }
+#board { max-height: 45px; width: 100%; overflow: hidden; color: #2d2142; font: 600 13px/15px "Segoe UI", "Nirmala UI", sans-serif; text-align: center; overflow-wrap: anywhere; }
+.bell { transform-origin: 172px 4px; animation: ring .12s linear infinite alternate; }
+.held { transform-box: fill-box; transform-origin: center; animation: pop .3s ease-out; }
+.eating .held { animation: nibble .5s ease-in-out infinite alternate; }
+.eating [data-part="mouth:smile"] { transform-box: fill-box; transform-origin: center; animation: chew .25s ease-in-out infinite alternate; }
+
+/* Her cat: in her arms, or stroked beside her. */
+.kitty { transform-box: fill-box; transform-origin: 50% 100%; animation: pop .3s ease-out, purr 1.6s .3s ease-in-out infinite alternate; }
+@keyframes purr { to { transform: scale(1.025, .975); } }
+.patl { transform-origin: 72px 156px; animation: patl .55s ease-in-out infinite alternate; }
+.patr { transform-origin: 128px 156px; animation: patr .55s ease-in-out infinite alternate; }
+@keyframes patl { from { transform: rotate(5deg); } to { transform: rotate(-9deg); } }
+@keyframes patr { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+
+/* Hide and seek: only the top of her head shows above the line she hides behind. */
+[data-pose="gone"] svg { visibility: hidden; }
+#girl[data-pose="peek"] { clip-path: inset(-60px -40px 7px -40px); cursor: pointer; }
+#girl[data-pose="peek"] svg { transform: translateY(130px); animation: peek 5s ease-in-out infinite; }
+[data-pose="peek"] .shadow { display: none; }
+
+/* Clothes. The school dress is drawn in the page itself. */
+.acc { display: none; }
+[data-outfit="cat"] .cat, [data-outfit="boishakh"] .boishakh, [data-outfit="princess"] .princess { display: inline; }
+[data-outfit="pink"] .posture [fill="#5a78d6"] { fill: #ff86b3; }
+[data-outfit="pink"] .posture [fill="#ff7d95"] { fill: #fff0a8; }
+[data-outfit="cat"] .posture [fill="#5a78d6"] { fill: #3fb59b; }
+[data-outfit="cat"] .posture [fill="#ff7d95"] { fill: #ffd15c; }
+[data-outfit="boishakh"] .posture [fill="#5a78d6"] { fill: #d8283f; }
+[data-outfit="boishakh"] .posture [fill="#ff7d95"] { fill: #ffd15c; }
+[data-outfit="princess"] .posture [fill="#5a78d6"] { fill: #9a6be0; }
+[data-outfit="princess"] .posture [fill="#ff7d95"] { fill: #ffd15c; }
+
+/* Effects */
+.tear { animation: fall 1.3s ease-in infinite; }
+.late { animation-delay: .6s; }
+.spin { transform-box: fill-box; transform-origin: center; animation: turn .9s linear infinite; }
+.yawn { transform-box: fill-box; transform-origin: center; animation: yawn 2.2s ease-in-out infinite; }
+
+#bubble { position: absolute; left: 50%; bottom: min(202px, calc(100% - var(--room, 0px) - 64px)); transform: translateX(-50%); width: max-content; max-width: 280px; padding: 9px 14px; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 14px; background: var(--card); color: var(--text); border: 2px solid var(--accent); }
+
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes breathe { 50% { transform: translateY(2px); } }
+@keyframes sway { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+@keyframes swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes stride { from { transform: rotate(-48deg); } to { transform: rotate(48deg); } }
+@keyframes stream { from { transform: rotate(5deg); } to { transform: rotate(9deg); } }
+@keyframes bob { to { transform: translateY(-3px); } }
+@keyframes leap { to { transform: translateY(-8px); } }
+@keyframes hop { to { transform: translateY(-10px); } }
+@keyframes shake { from { transform: translateX(-1.2px); } to { transform: translateX(1.2px); } }
+@keyframes stomp { 0%, 60% { transform: none; } 40% { transform: translateY(-8px); } }
+@keyframes squirm { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes startle { 30% { transform: translateY(-22px); } }
+@keyframes nod { 0%, 100% { transform: none; } 70% { transform: rotate(4deg) translateY(7px); } 78% { transform: translateY(-2px); } }
+@keyframes wiggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes dangle { from { transform: rotate(-10deg) translateY(6px); } to { transform: rotate(10deg) translateY(6px); } }
+@keyframes flapl { from { transform: rotate(105deg); } to { transform: rotate(140deg); } }
+@keyframes flapr { from { transform: rotate(-105deg); } to { transform: rotate(-140deg); } }
+@keyframes squash { 30% { transform: scale(1.12, .84); } 65% { transform: scale(.96, 1.05); } }
+@keyframes tumble { from { transform: scale(.82) rotate(0); } to { transform: scale(.82) rotate(360deg); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes nuzzle { from { transform: rotate(-5deg) translateY(2px); } to { transform: rotate(5deg) translateY(3px); } }
+@keyframes headshake { from { transform: translateX(-4px) rotate(-3deg); } to { transform: translateX(4px) rotate(3deg); } }
+@keyframes wobble { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes poke { 35% { transform: translateX(7px) rotate(5deg) scale(.96, 1.02); } }
+@keyframes skim { from { transform: rotate(-2deg) translateY(2px); } to { transform: rotate(2deg) translateY(2px); } }
+@keyframes flip { 0%, 80% { transform: scaleX(1); } 95%, 100% { transform: scaleX(-1); } }
+@keyframes lean { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes munch { 0%, 30% { transform: none; opacity: 1; } 75% { transform: translateY(-38px); opacity: 1; } 80%, 100% { transform: translateY(-38px); opacity: 0; } }
+@keyframes chew { from { transform: scale(1, .45); } to { transform: scale(1); } }
+@keyframes groove { from { transform: rotate(-6deg) translateX(-4px); } to { transform: rotate(6deg) translateX(4px); } }
+@keyframes step { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-9px); } }
+@keyframes dancel { from { transform: rotate(50deg); } to { transform: rotate(125deg); } }
+@keyframes dancer { from { transform: rotate(-125deg); } to { transform: rotate(-50deg); } }
+@keyframes ring { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes nibble { from { transform: none; } to { transform: translateY(-16px); } }
+@keyframes peek { 0%, 45%, 100% { transform: translateY(136px); } 60%, 85% { transform: translateY(104px); } }
+@keyframes fall { from { transform: none; opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+@keyframes yawn { 0%, 100% { transform: scale(.35); } 40%, 65% { transform: scale(1); } }
+
+/* The chat; its colours are in theme.css. */
+#chat { position: absolute; left: 10px; right: 10px; top: max(6px, calc(var(--room, 0px) + 6px)); bottom: 204px; display: flex; flex-direction: column; overflow: hidden; container-type: size; border-radius: 24px; background: var(--bg); color: var(--text); box-shadow: 0 3px 10px var(--shadow); }
+#chat header { display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 14px; background: linear-gradient(100deg, var(--top1), var(--top2)); color: var(--topon); cursor: grab; touch-action: none; }
+#chat header:active { cursor: grabbing; }
+#chat header b { display: block; font-size: 15px; line-height: 1.2; }
+#chat header small { font-size: 12px; }
+.face, .msg.bot::before { background: #fff url(face/chibi.png) center / cover no-repeat; border-radius: 50%; }
+[data-face="tall"] .face, [data-face="tall"] .msg.bot::before { background-image: url(face/tall.png); }
+[data-face="flat"] .face, [data-face="flat"] .msg.bot::before { background-image: url(face/flat.png); }
+.face { flex: none; width: 40px; height: 40px; }
+button { font: inherit; cursor: pointer; border: 0; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffc85c; outline-offset: 1px; }
+#close { width: 30px; height: 30px; margin-left: auto; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; }
+#close:hover { background: var(--topover); }
+#log { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; user-select: text; }
+#log::-webkit-scrollbar { width: 6px; }
+#log::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--thumb); }
+#log time { align-self: center; font-size: 11px; color: var(--dim); }
+.msg { position: relative; flex: none; max-width: 78%; padding: 8px 13px; border-radius: 18px; white-space: pre-wrap; overflow-wrap: anywhere; animation: arrive .22s ease-out; }
+.msg.bot { align-self: flex-start; margin-left: 33px; background: var(--card); border-bottom-left-radius: 5px; box-shadow: 0 1px 5px var(--lift); }
+.msg.bot::before { content: ''; position: absolute; left: -33px; bottom: 0; width: 26px; height: 26px; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--on); font-weight: 600; border-bottom-right-radius: 5px; }
+/* Three dots while she thinks. */
+.msg.typing { display: flex; gap: 5px; padding: 14px; }
+.msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--edge); font-size: 0; animation: dot 1s ease-in-out infinite; }
+.msg.typing i:nth-child(2) { animation-delay: .15s; }
+.msg.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+#chips { padding: 2px 12px 10px; }
+#chips button { font-size: 12px; line-height: 1.35; color: var(--strong); }
+/* One card with a line between its four buttons. */
+#bar { display: flex; overflow: hidden; border-radius: 16px; background: var(--card); box-shadow: 0 2px 6px var(--lift); }
+#bar button { position: relative; flex: 1; padding: 8px 0 7px; border-radius: 0; background: none; transition: background .15s, color .15s; }
+#bar button + button::before { content: ''; position: absolute; left: 0; top: 22%; height: 56%; width: 1px; background: var(--edge); opacity: .55; }
+#bar button:hover, #bar button:focus-visible { background: var(--soft); color: var(--deep); }
+#bar button:hover::before, #bar button:hover + button::before { opacity: 0; }
+#bar .icon { color: var(--accent); transition: transform .1s; }
+#bar button:active .icon { transform: scale(.88); }
+#chips .icon { display: block; width: 20px; height: 20px; margin: 1px auto 3px; }
+#sorry { display: block; width: 100%; margin-bottom: 7px; padding: 5px 0; border-radius: 14px; background: var(--soft); font-weight: 600; }
+#sorry:hover { background: var(--soft2); }
+#sorry.hidden { display: none; }
+#form { display: flex; gap: 8px; align-items: center; padding: 4px 12px 12px; }
+#input { flex: 1; min-width: 0; padding: 8px 15px; font: inherit; color: inherit; border: 1.5px solid var(--field); border-radius: 20px; background: var(--card); }
+#input::placeholder { color: var(--dim); }
+#input:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+#form button { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--on); }
+#form button:hover { background: var(--accent2); }
+/* Little room above her: the words matter most. */
+@container (max-height: 340px) {
+  #chat header { padding-block: 4px; }
+  .face { width: 30px; height: 30px; }
+  #chat header small { display: none; }
+  #chips .icon { display: none; }
+  #bar button { padding: 5px 0; }
+}
+
+/* Held too high she trembles. */
+@keyframes quake { from { translate: -1.5px 0; } to { translate: 1.5px 0; } }
+[data-pose="drag"][data-fear="2"] { animation: quake .09s linear infinite alternate; }
+[data-pose="drag"][data-fear="3"] { animation: quake .05s linear infinite alternate; }
+
+/* Songs: her head goes with a heavy one, and slowly sinks with a sad one. */
+@keyframes bang { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(9px) rotate(4deg); } }
+[data-activity="music"][data-arms="up"] .head { animation: bang var(--beat, .4s) ease-in infinite alternate; }
+@keyframes mourn { from { transform: translateY(3px) rotate(-5deg); } to { transform: translateY(6px) rotate(5deg); } }
+[data-activity="sadsong"] .head, [data-activity="listen"] .head { animation: mourn 2.6s ease-in-out infinite alternate; }

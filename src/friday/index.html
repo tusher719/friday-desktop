@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FCtytT7isb/xD5i82fQmEsaGFdedTf1DaiNUTunwxKc='; style-src 'self'; connect-src 'self' blob: data:; img-src 'self' blob: data:">
+<title>Friday</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="../renderer/style.css">
+<link rel="stylesheet" href="friday.css">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","@pixiv/three-vrm":"/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"}}</script>
+</head>
+<body>
+<section id="chat" class="hit hidden" aria-label="Chat">
+  <header><span class="face"></span><div><b>Friday</b><small id="status">Tomar pashei achi</small></div><button id="close" aria-label="Chat bondho koro">×</button></header>
+  <div id="log" role="log"></div>
+  <div id="chips">
+    <button id="sorry" class="hidden">sorry</button>
+    <div id="bar">
+      <button data-ask="kajer list"><i data-icon="list"></i>Kaj</button>
+      <button data-ask="cholo kheli"><i data-icon="pad"></i>Khela</button>
+      <button data-ask="download gochao"><i data-icon="tidy"></i>Gochano</button>
+      <button data-ask="screenshot nao"><i data-icon="camera"></i>Screenshot</button>
+    </div>
+  </div>
+  <form id="form"><input id="input" autocomplete="off" maxlength="500" placeholder="Kichu bolo..." aria-label="Message"><button aria-label="Pathao"><i data-icon="send"></i></button></form>
+</section>
+<div id="bubble" class="hidden" role="status"></div>
+<div id="stage"><canvas id="view"></canvas></div>
+<div id="girl" class="hit" aria-label="Friday"><div id="board"></div><span id="held"></span></div>
+<script src="../renderer/feelings.js"></script>
+<script src="../renderer/alone.js"></script>
+<script src="../renderer/hello.js"></script>
+<script src="character.js"></script>
+<script src="../renderer/renderer.js"></script>
+<script src="../renderer/together.js"></script>
+<script src="../renderer/drop.js"></script>
+<script type="module" src="view.js"></script>
+</body>
+</html>

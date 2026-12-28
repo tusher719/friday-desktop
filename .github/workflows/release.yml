@@ -1,0 +1,46 @@
+# A tag like v1.2.0 tests Friday, builds the installer, tries it, and publishes the release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The tag and package.json name the same version
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - run: npx --yes electron-builder@26.18.0 --win --x64 --publish never
+      - name: Install it, start it, and install over it as an update does
+        shell: pwsh
+        run: |
+          $setup = (Get-Item dist/Friday-Setup-*.exe).FullName
+          Start-Process $setup '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter Friday.exe | Select-Object -First 1
+          if (-not $exe) { throw 'not installed' }
+          foreach ($f in 'src/main.js','src/friday/assets/shino.vrm','node_modules/three/build/three.module.js','node_modules/three/examples/jsm/loaders/GLTFLoader.js','node_modules/@pixiv/three-vrm/lib/three-vrm.module.js','node_modules/koffi/src/koffi/index.cjs') {
+            if (-not (Test-Path (Join-Path $exe.DirectoryName "resources/app/$f"))) { throw "missing $f" }
+          }
+          Start-Process $exe.FullName
+          Start-Sleep 20
+          if (-not (Get-Process Friday -ErrorAction SilentlyContinue)) { throw 'does not stay open' }
+          $before = (Get-Process Friday).Id
+          Start-Process $setup '--updated','/S','--force-run'
+          Start-Sleep 60
+          $after = (Get-Process Friday -ErrorAction SilentlyContinue).Id
+          if (-not $after) { throw 'did not come back after the update' }
+          if ($after | Where-Object { $before -contains $_ }) { throw 'the old one is still running' }
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/Friday-Setup-*.exe --title "Friday ${GITHUB_REF_NAME#v}" --notes-file NOTES.md

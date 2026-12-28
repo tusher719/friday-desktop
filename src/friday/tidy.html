@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>Gochano</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="list.css">
+</head>
+<body>
+<main>
+  <header><span id="title">Gochano</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="downloads"><i data-icon="download"></i>Download</button><button role="tab" data-tab="desktop"><i data-icon="screen"></i>Desktop</button><button role="tab" data-tab="folder"><i data-icon="folder"></i>Onno folder</button></nav>
+  <div id="place" class="hidden"><i data-icon="folder"></i><div><b></b><small></small></div><button id="pick">Folder bacho</button></div>
+  <p id="note" class="hidden">Eta kono project er folder mone hocche. File shorale project ta kaj na o korte pare, dekhe tik dao.</p>
+  <ol id="items"></ol>
+  <div id="toast" class="hidden" role="status"><span></span></div>
+  <div id="act"><button id="back">Ager moto koro</button><button id="go">Gochao</button></div>
+</main>
+<script src="tidy-view.js"></script>
+</body>
+</html>

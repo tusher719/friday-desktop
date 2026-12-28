@@ -1,0 +1,55 @@
+/* The games popup; the frame, the title and the tabs come from list.css. */
+#say { min-height: 42px; margin: 4px 14px 2px; text-align: center; white-space: pre-line; font-weight: 600; }
+section { flex: 1; min-height: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 12px; }
+section.on { display: flex; }
+footer { display: flex; justify-content: center; padding: 8px 10px 10px; }
+footer button, #wordact button { padding: 5px 16px; border-radius: 12px; background: var(--soft); color: var(--strong); }
+footer button:hover, #wordact button:hover, #hands button:hover { background: var(--soft2); }
+#fight { display: flex; align-items: center; gap: 20px; text-align: center; }
+#fight b { display: block; width: 84px; height: 84px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); font-size: 46px; line-height: 82px; font-weight: 400; }
+#fight small { color: var(--dim); }
+#fight i { font-style: normal; font-size: 22px; font-weight: 600; white-space: nowrap; padding-bottom: 20px; }
+#fight .shake { animation: shake .3s infinite alternate ease-in-out; }
+#hands { display: flex; gap: 10px; }
+#hands button { width: 66px; height: 56px; border-radius: 16px; background: var(--soft); font-size: 30px; line-height: 1; }
+#cells { display: grid; grid-template-columns: repeat(3, 74px); gap: 7px; }
+#cells button { height: 74px; padding: 0; border-radius: 14px; background: var(--soft); font-size: 38px; line-height: 74px; }
+#cells button:hover { background: var(--soft2); }
+#cells button.won { background: var(--gold); }
+#cards { display: grid; grid-template-columns: repeat(4, 62px); gap: 7px; }
+#cards button { height: 70px; padding: 0; border-radius: 13px; background: var(--back); font-size: 32px; line-height: 70px; }
+#cards button:hover { background: var(--back2); }
+#cards button.up { background: var(--note); }
+#cards button.you { background: var(--yours); }
+#cards button.her { background: var(--hers); }
+#hint { margin: 0; white-space: pre-line; text-align: center; color: var(--dim); }
+#letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+#letters button { width: 34px; height: 40px; padding: 0; border-radius: 10px; background: var(--note); border: 1px solid var(--noteline); font-size: 20px; font-weight: 600; text-transform: uppercase; }
+#letters button:hover { background: var(--gold); }
+#letters button.used { opacity: .35; }
+#letters button.right { background: var(--yours); border-color: #9bd3a4; opacity: 1; }
+#guess { display: flex; gap: 6px; width: 100%; }
+#word { flex: 1; min-width: 0; padding: 8px 15px; font: inherit; font-size: 16px; letter-spacing: 1px; color: inherit; border: 1.5px solid var(--field); border-radius: 20px; background: var(--card); user-select: text; }
+#guess button { flex: none; width: 40px; border-radius: 50%; background: var(--accent); color: var(--on); font-size: 18px; }
+#wordact { display: flex; gap: 8px; }
+button:disabled { opacity: .5; cursor: default; }
+@keyframes shake { from { transform: translateY(-5px) rotate(-6deg); } to { transform: translateY(5px) rotate(6deg); } }
+nav { gap: 0; margin: 8px 8px 4px; }
+nav button { padding: 5px 3px; font-size: 12px; }
+footer button, #hands button, #cells button, #cards button, #letters button, #guess button { transition: background .15s, transform .1s; }
+#board { display: grid; grid-template-columns: repeat(8, 36px); border-radius: 10px; overflow: hidden; border: 2px solid var(--edge); }
+#board button { height: 36px; padding: 0; position: relative; background: var(--sq1); font: 28px/36px "Segoe UI Symbol", sans-serif; }
+#board .dark { background: var(--sq2); }
+#board .white { color: #ffffff; text-shadow: 0 0 1px #4d2a36, 1px 0 1px #4d2a36, -1px 0 1px #4d2a36, 0 1px 1px #4d2a36, 0 -1px 1px #4d2a36; }
+#board .black { color: #4a2f55; }
+#board .last { background: #ffe39a; }
+#board .hand { background: #ffc85c; }
+#board .check { background: #ff8f8f; }
+#board .take { box-shadow: inset 0 0 0 3px #2f9e5b; }
+#board .can::after { content: ''; position: absolute; inset: 12px; border-radius: 50%; background: #2f9e5ba8; }
+#board button:focus-visible { outline-offset: -2px; }
+nav button .icon { margin-right: 3px; }
+#fight b, #hands button, #cells button, #cards button { display: grid; place-items: center; color: var(--deep); }
+#fight .icon { width: 44px; height: 44px; padding: 0; } #hands .icon { width: 28px; height: 28px; } #cells .icon { width: 42px; height: 42px; } #cards .icon { width: 34px; height: 34px; }
+#cells .icon svg { stroke-width: 2.4; } #cells button[data-by="her"] { color: var(--good); } #cells button.won { color: var(--text); }
+#cards button.up { color: var(--notetext); } #cards button.you, #cards button.her { color: var(--text); }

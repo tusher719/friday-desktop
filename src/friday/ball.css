@@ -1,0 +1,6 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+body { opacity: 0; transition: opacity 0.3s; cursor: grab; }
+body.here { opacity: 1; }
+body.held { cursor: grabbing; }
+#ball { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#shade { position: absolute; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(20, 15, 30, 0.4), rgba(20, 15, 30, 0)); }

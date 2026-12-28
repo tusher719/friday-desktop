@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>Koto somoy</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="list.css">
+<link rel="stylesheet" href="helpers.css">
+</head>
+<body>
+<main>
+  <header><span id="title">Koto somoy</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="apps"><i data-icon="screen"></i>App</button><button role="tab" data-tab="projects"><i data-icon="folder"></i>Project</button></nav>
+  <div id="days"></div>
+  <p id="note" role="status"></p>
+  <ol id="items"></ol>
+  <div id="foot"><small>Shudhu nam ar somoy, ei PC tei thake</small><button id="clear">Shob mucho</button></div>
+</main>
+<script src="time-view.js"></script>
+</body>
+</html>

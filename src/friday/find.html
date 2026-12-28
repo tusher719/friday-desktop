@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>Khoja</title>
+<link rel="stylesheet" href="../renderer/theme.css">
+<script src="../renderer/theme.js"></script>
+<script src="../renderer/icons.js"></script>
+<link rel="stylesheet" href="list.css">
+</head>
+<body>
+<main>
+  <header><span id="title">File khoja</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="file"><i data-icon="search"></i>File</button><button role="tab" data-tab="project"><i data-icon="folder"></i>Project</button><button role="tab" data-tab="diary"><i data-icon="history"></i>Korechi</button><button role="tab" data-tab="work"><i data-icon="work"></i>Work</button></nav>
+  <div id="search"><input id="input" type="text" maxlength="100" spellcheck="false" autocomplete="off"></div>
+  <div id="days" class="hidden"></div>
+  <p id="note" role="status"></p>
+  <ol id="items"></ol>
+  <div id="toast" class="hidden" role="status"><span></span><button id="undo" class="hidden">Ager nam</button></div>
+  <div id="act"><button id="go">Shob kholo</button></div>
+</main>
+<script src="find-view.js"></script>
+</body>
+</html>
