@@ -37,7 +37,7 @@ test('new pictures and zips never replace a file', async (t) => {
   assert.equal(path.basename(await savePicture(f, { type: 'image/png' }, 'new')), 'ছবি one (2).png'); assert.equal(path.basename(await savePicture(f, { size: 1280, type: 'image/jpeg' }, 'new')), 'ছবি one 1280px.jpg');
   assert.equal(fs.readFileSync(f, 'utf8'), 'x');
   const z = await zip([f, path.join(d, 'in')]), out = path.join(d, 'out'); fs.mkdirSync(out);
-  execFileSync('powershell.exe', ['-NoProfile', '-Command', 'Expand-Archive -LiteralPath $env:Z -DestinationPath $env:O'], { env: { ...process.env, Z: z, O: out } });
+  execFileSync('powershell.exe', ['-NoProfile', '-Command', 'Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($env:Z, $env:O)'], { env: { ...process.env, Z: z, O: out } });
   assert.deepEqual(fs.readdirSync(out).sort(), ['in', 'ছবি one.png'].sort()); assert.equal(fs.readFileSync(path.join(out, 'in', 'deep', 'b.txt'), 'utf8'), 'hello');
   await assert.rejects(zip([path.join(d, 'gone.txt')])); assert.ok(!fs.existsSync(path.join(d, 'gone.zip')));
 });
