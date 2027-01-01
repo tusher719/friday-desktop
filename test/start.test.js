@@ -20,7 +20,7 @@ test('time is counted per program, project and day', (t) => {
   go(day - 864e5, 10, { exe: 'code', project: 'shop' }); go(day, 30, { exe: 'code', project: 'shop' }); go(day + 36e5, 5, { exe: 'explorer' }); go(day + 72e5, 5, { exe: 'chrome', idle: 500 }); go(day + 72e5 + 1e6, 2, { exe: 'vlc', idle: 500, watching: true }); go(day + 108e5, 0.5, { exe: 'maya' });
   a.save(); const b = createTimes(file), l = (k, f, u) => b.list(k, f, u, day).map((x) => [x.name, Math.round(x.ms / 60e3)]);
   assert.deepEqual(l('apps', 0, 0), [['VS Code', 30], ['VLC', 2]]); assert.deepEqual(l('projects', 1, 1), [['shop', 10]]); assert.deepEqual(l('apps', 0, 6)[0], ['VS Code', 40]);
-  assert.equal(sayTime(90 * 60e3), '1 ghonta 30 min'); b.clear(); assert.deepEqual(createTimes(file).list('apps', 0, 6, day), []);
+  assert.equal(sayTime(90 * 60e3), '1 hour 30 min'); b.clear(); assert.deepEqual(createTimes(file).list('apps', 0, 6, day), []);
 });
 test('names of episodes', () => {
   for (const [n, s] of [['Some Long Show S06E05  1080p x265.mkv', 'Some Long Show 6 5'], ['Show.Name.s01.e12.mkv', 'Show Name 1 12'], ['Show 2x07.avi', 'Show 2 7'], ['[Grp] Anime - Episode 9.mp4', 'Anime 1 9'], ['Show - Season 2 Ep 3.mkv', 'Show 2 3']]) { const e = episodeOf(n); assert.equal(`${e?.show} ${e?.season} ${e?.ep}`, s, n); }
@@ -51,7 +51,7 @@ test('a project starts its editor, apps and browser', async (t) => {
   assert.equal(webAddress('localhost:3000'), 'http://localhost:3000/'); assert.equal(webAddress('shop.test/admin'), 'http://shop.test/admin'); assert.equal(webAddress('github.com/x'), 'https://github.com/x'); for (const x of ['', 'shop', 'file:///c:/x', 'javascript:alert(1)', 'a b.com']) assert.equal(webAddress(x), null, x);
   const how = { editors: [{ id: 'code', name: 'VS Code', exe: 'code.exe' }], apps: async () => [{ Name: 'Laragon', AppID: 'l' }, { Name: 'Figma', AppID: 'f' }], count: (n) => (n === 'figma' ? 1 : 0), open: (a) => seen.push(a.Name), browse: async (u) => seen.push(u), edit: async (e, x) => seen.push(`${e} ${path.basename(x)}`), wait: async () => {} };
   const p = { name: 'shop', dir, open: { editor: 'code', url: 'http://localhost/', apps: [{ id: 'l', name: 'Laragon' }, { id: 'f', name: 'Figma' }, { id: 'x', name: 'Gone' }] } }, r = await startProject(p, how);
-  assert.deepEqual(seen, ['Laragon', 'code.exe shop', 'http://localhost/']); assert.equal(sayStart(p, r), 'shop er kaj shuru! Khulchi: Laragon, VS Code, browser\nAge thekei khola: Figma\nPelam na: Gone');
-  assert.deepEqual((await startProject({ ...p, dir: path.join(d, 'gone'), open: { editor: 'code' } }, how)).missing, ['project er folder']);
+  assert.deepEqual(seen, ['Laragon', 'code.exe shop', 'http://localhost/']); assert.equal(sayStart(p, r), 'Starting shop! Opening: Laragon, VS Code, browser\nAlready open: Figma\nNot found: Gone');
+  assert.deepEqual((await startProject({ ...p, dir: path.join(d, 'gone'), open: { editor: 'code' } }, how)).missing, ['project folder']);
   fs.writeFileSync(path.join(d, 'a.lnk'), ''); fs.writeFileSync(path.join(d, 'b.lnk'), ''); assert.deepEqual(findEditors([d], (l) => (l.endsWith('a.lnk') ? 'C:\\x\\Code.exe' : 'C:\\x\\setup.exe'), () => true).map((e) => e.id), ['code']);
 });

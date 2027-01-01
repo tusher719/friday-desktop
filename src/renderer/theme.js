@@ -9,7 +9,7 @@
   function names() { const c = getComputedStyle(root); sheet.style.setProperty('--name', c.getPropertyValue('--text')); sheet.style.setProperty('--over', c.getPropertyValue('--soft')); }
   function close() { sheet?.remove(); sheet = null; button?.setAttribute('aria-expanded', 'false'); }
   function open() {
-    sheet = document.createElement('div'); sheet.className = 'colours'; sheet.setAttribute('role', 'radiogroup'); sheet.setAttribute('aria-label', 'Rong bachho');
+    sheet = document.createElement('div'); sheet.className = 'colours'; sheet.setAttribute('role', 'radiogroup'); sheet.setAttribute('aria-label', 'Choose a colour');
     for (const [id, name] of now.list) {
       const b = document.createElement('button'), dot = document.createElement('i'), label = document.createElement('span');
       b.type = 'button'; b.dataset.theme = id; b.setAttribute('role', 'radio'); label.textContent = name.replace(/ .*/, ''); b.append(dot, label);
@@ -26,7 +26,7 @@
   addEventListener('DOMContentLoaded', () => {
     const x = document.querySelector('header #close');
     if (!x || !now.list.length) return;
-    button = document.createElement('button'); button.type = 'button'; button.className = 'palette'; button.append(window.icon('palette')); button.title = 'Rong bodlao'; button.setAttribute('aria-label', 'Rong bodlao'); button.setAttribute('aria-expanded', 'false');
+    button = document.createElement('button'); button.type = 'button'; button.className = 'palette'; button.append(window.icon('palette')); button.title = 'Change colour'; button.setAttribute('aria-label', 'Change colour'); button.setAttribute('aria-expanded', 'false');
     button.addEventListener('pointerdown', (e) => e.stopPropagation()); // not the start of dragging the chat
     button.addEventListener('click', () => (sheet ? close() : open()));
     x.before(button);

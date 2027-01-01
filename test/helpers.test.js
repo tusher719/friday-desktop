@@ -45,7 +45,7 @@ test('copied texts: newest first, once each, no secrets, nothing from before', a
 test('the weather sends only the town and says it plainly', async () => {
   const urls = [], w = createWeather({ get: async (u) => { urls.push(u); return u.includes('geocoding') ? { results: u.includes('nai') ? undefined : [{ name: 'Dhaka', country: 'Bangladesh', latitude: 23.7104, longitude: 90.40744 }] } : { current: { temperature_2m: 30.4, apparent_temperature: 35.6, relative_humidity_2m: 80, weather_code: 0, is_day: 0 }, daily: { weather_code: [0, 63], temperature_2m_max: [33, 31], temperature_2m_min: [25, 24], precipitation_probability_max: [0, 90] } }; } });
   const p = await w.place('Dhaka'), r = await w.at(p); assert.strictEqual(await w.place('nai'), null);
-  assert.match(sayWeather(p, r), /Dhaka, ekhon: 30° Akash porishkar\nLage 36°/); assert.match(sayWeather(p, r, true), /Tomorrow: Brishti\n24° theke 31°\nBrishti-r chance 90%, chhata/);
+  assert.match(sayWeather(p, r), /Dhaka, now: 30° Clear sky\nFeels like 36°/); assert.match(sayWeather(p, r, true), /tomorrow: Rain\n24° to 31°\nChance of rain 90%, take an umbrella/);
   assert.ok(urls.every((u) => /^https:\/\/(?:geocoding-)?api\.open-meteo\.com\//.test(u)));
 });
 test('Eid and Boishakh fall on the days they had in Bangladesh', () => {
@@ -70,5 +70,5 @@ test('the sentences, and those that mean something else', () => {
 });
 test('brightness says what it did', async () => {
   const r = createBrain({ act() {}, brightness: async (a, v) => (a === 'set' ? [v, v, -1] : [-1]) }, {});
-  assert.match(await r('brightness 60'), /korlam 60%\n1 ta monitor e pari ni/); assert.match(await r('brightness'), /pari na/);
+  assert.match(await r('brightness 60'), /set to 60%\nIt did not work on 1 monitor\./); assert.match(await r('brightness'), /cannot change/);
 });

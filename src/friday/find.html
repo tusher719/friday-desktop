@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
-<title>Khoja</title>
+<title>Find</title>
 <link rel="stylesheet" href="../renderer/theme.css">
 <script src="../renderer/theme.js"></script>
 <script src="../renderer/icons.js"></script>
@@ -11,14 +11,14 @@
 </head>
 <body>
 <main>
-  <header><span id="title">File khoja</span><button id="close" aria-label="Bondho koro">×</button></header>
-  <nav role="tablist"><button role="tab" data-tab="file"><i data-icon="search"></i>File</button><button role="tab" data-tab="project"><i data-icon="folder"></i>Project</button><button role="tab" data-tab="diary"><i data-icon="history"></i>Korechi</button><button role="tab" data-tab="work"><i data-icon="work"></i>Work</button></nav>
+  <header><span id="title">Find files</span><button id="close" aria-label="Close">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="file"><i data-icon="search"></i>Files</button><button role="tab" data-tab="project"><i data-icon="folder"></i>Projects</button><button role="tab" data-tab="diary"><i data-icon="history"></i>History</button><button role="tab" data-tab="work"><i data-icon="work"></i>Work</button></nav>
   <div id="search"><input id="input" type="text" maxlength="100" spellcheck="false" autocomplete="off"></div>
   <div id="days" class="hidden"></div>
   <p id="note" role="status"></p>
   <ol id="items"></ol>
-  <div id="toast" class="hidden" role="status"><span></span><button id="undo" class="hidden">Ager nam</button></div>
-  <div id="act"><button id="go">Shob kholo</button></div>
+  <div id="toast" class="hidden" role="status"><span></span><button id="undo" class="hidden">Undo</button></div>
+  <div id="act"><button id="go">Open all</button></div>
 </main>
 <script src="find-view.js"></script>
 </body>

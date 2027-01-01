@@ -124,11 +124,11 @@ test('while angry she refuses orders about herself but still does PC work', asyn
   assert.deepStrictEqual(done, []);
   await reply('notepad kholo');
   assert.deepStrictEqual(done, ['notepad']);
-  assert.match(await reply('sorry'), /maaf korlam/);
+  assert.match(await reply('sorry'), /forgive you/);
   assert.deepStrictEqual(done.at(-1), { forgive: true });
 });
 test('good night sends her to bed', async () => {
   const acts = [], ask = require('../src/brain').createBrain({ act: (a) => acts.push(a) }, {});
-  for (const text of ['good night', 'gn', 'shuvo ratri']) assert.match(await ask(text), /Good Night/);
+  for (const text of ['good night', 'gn', 'shuvo ratri']) assert.match(await ask(text), /Good night/);
   assert.deepEqual(acts, [{ night: true }, { night: true }, { night: true }]);
 });

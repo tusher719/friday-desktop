@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
-<title>Koto somoy</title>
+<title>Time spent</title>
 <link rel="stylesheet" href="../renderer/theme.css">
 <script src="../renderer/theme.js"></script>
 <script src="../renderer/icons.js"></script>
@@ -12,12 +12,12 @@
 </head>
 <body>
 <main>
-  <header><span id="title">Koto somoy</span><button id="close" aria-label="Bondho koro">×</button></header>
-  <nav role="tablist"><button role="tab" data-tab="apps"><i data-icon="screen"></i>App</button><button role="tab" data-tab="projects"><i data-icon="folder"></i>Project</button></nav>
+  <header><span id="title">Time spent</span><button id="close" aria-label="Close">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="apps"><i data-icon="screen"></i>Apps</button><button role="tab" data-tab="projects"><i data-icon="folder"></i>Projects</button></nav>
   <div id="days"></div>
   <p id="note" role="status"></p>
   <ol id="items"></ol>
-  <div id="foot"><small>Shudhu nam ar somoy, ei PC tei thake</small><button id="clear">Shob mucho</button></div>
+  <div id="foot"><small>Only names and times, and they stay on this PC</small><button id="clear">Delete all</button></div>
 </main>
 <script src="time-view.js"></script>
 </body>

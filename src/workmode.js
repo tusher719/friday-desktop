@@ -37,10 +37,10 @@ function createWorkMode(store, { apps, count, open, pause = () => new Promise((r
   };
 }
 function sayWork(r) {
-  if (!r) return 'Khulchi to, ek minute';
-  const out = [r.opened.length ? `Work mode shuru!\nKhulchi: ${r.opened.join(', ')}` : r.already.length ? 'Shob to khola-i ache! Mon diye kaj koro' : ''];
-  if (r.opened.length && r.already.length) out.push(`Age thekei khola: ${r.already.join(', ')}`);
-  if (r.missing.length) out.push(`Pelam na: ${r.missing.join(', ')}. List theke bad diye dio.`);
+  if (!r) return 'I am on it, one minute';
+  const out = [r.opened.length ? `Work mode started!\nOpening: ${r.opened.join(', ')}` : r.already.length ? 'Everything is already open! Stay focused' : ''];
+  if (r.opened.length && r.already.length) out.push(`Already open: ${r.already.join(', ')}`);
+  if (r.missing.length) out.push(`Not found: ${r.missing.join(', ')}. You can remove them from the list.`);
   return out.filter(Boolean).join('\n');
 }
 module.exports = { createWorkMode, sayWork, MOST };

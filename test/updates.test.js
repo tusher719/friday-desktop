@@ -18,18 +18,18 @@ test('yes: downloads, checks and installs', async () => {
 test('no: nothing is downloaded, and the same version is not offered again unless asked', async () => {
   const { updater, seen } = setup(release('1.1.0'), false);
   await updater.check(); await updater.check(); assert.equal(seen.asked, 1);
-  assert.match(await updater.check(true), /korlam na/); assert.equal(seen.asked, 2);
+  assert.match(await updater.check(true), /no update/); assert.equal(seen.asked, 2);
   assert.ok(seen.urls.every((u) => u.includes('api.github.com'))); assert.equal(seen.installed.length, 0);
 });
 test('a changed file is never run', async () => {
-  const { updater, seen } = setup(release('1.1.0'), true, Buffer.from('other')); assert.match(await updater.check(), /parlam na/); assert.equal(seen.installed.length, 0);
+  const { updater, seen } = setup(release('1.1.0'), true, Buffer.from('other')); assert.match(await updater.check(), /could not be downloaded/); assert.equal(seen.installed.length, 0);
 });
 test('only this project, with a checksum, and only full releases', () => {
   assert.ok(read(release('1.1.0'), repo)); assert.equal(read(release('1.1.0', { digest: null }), repo), null);
   assert.equal(read(release('1.1.0', { browser_download_url: 'https://github.com/x/y/releases/download/a.exe' }), repo), null); assert.equal(read({ ...release('1.1.0'), prerelease: true }, repo), null);
 });
 test('nothing new, no release yet, no internet: quiet, and an answer when asked', async () => {
-  for (const [rel, words] of [[release('1.0.0'), /shobcheye notun/], [null, /shobcheye notun/], [new Error('offline'), /Internet/]]) {
+  for (const [rel, words] of [[release('1.0.0'), /newest/], [null, /newest/], [new Error('offline'), /internet/i]]) {
     const { updater, seen } = setup(rel, true); assert.equal(await updater.check(), ''); assert.match(await updater.check(true), words); assert.equal(seen.asked, 0);
   }
 });

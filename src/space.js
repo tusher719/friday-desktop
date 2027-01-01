@@ -5,7 +5,7 @@ const { createHash } = require('crypto');
 
 const SKIP = /^(?:[.$].*|node_modules|system volume information|windows(?:\.old)?|program files(?: \(x86\))?|programdata|appdata|__pycache__|steamapps|steamlibrary|epic games|riot games|xboxgames|windowsapps|recovery|msocache|laragon|xampp|library)$/i;
 // Kinds a person keeps. Parts of programs and games are left alone.
-const KIND = { Video: /\.(?:mp4|mkv|mov|avi|webm|wmv|flv|m4v|mpe?g|ts|mts)$/i, Chobi: /\.(?:jpe?g|png|gif|webp|bmp|heic|tiff?|cr2|nef|arw|dng)$/i, Gaan: /\.(?:mp3|wav|flac|m4a|ogg|aac|wma|aiff?)$/i, Zip: /\.(?:zip|rar|7z|tar|gz|iso)$/i, Installer: /\.(?:msi|apk|dmg|ipa)$|(?:setup|install)[^\\]*\.exe$/i, Document: /\.(?:pdf|docx?|pptx?|xlsx?|epub)$/i, Design: /\.(?:psd|psb|ai|aep|prproj|c4d|blend|ma|mb|fbx|obj|skp|dwg|indd)$/i };
+const KIND = { Videos: /\.(?:mp4|mkv|mov|avi|webm|wmv|flv|m4v|mpe?g|ts|mts)$/i, Pictures: /\.(?:jpe?g|png|gif|webp|bmp|heic|tiff?|cr2|nef|arw|dng)$/i, Music: /\.(?:mp3|wav|flac|m4a|ogg|aac|wma|aiff?)$/i, Zip: /\.(?:zip|rar|7z|tar|gz|iso)$/i, Installers: /\.(?:msi|apk|dmg|ipa)$|(?:setup|install)[^\\]*\.exe$/i, Documents: /\.(?:pdf|docx?|pptx?|xlsx?|epub)$/i, Design: /\.(?:psd|psb|ai|aep|prproj|c4d|blend|ma|mb|fbx|obj|skp|dwg|indd)$/i };
 const PROJECT = /^(?:\.git|package\.json|composer\.json|pubspec\.yaml|pyproject\.toml|requirements\.txt|projectsettings|.+\.(?:sln|csproj|uproject|aep|prproj|c4d))$/i;
 const kindOf = (name) => Object.keys(KIND).find((k) => KIND[k].test(name)) || null;
 const BIG = 100e6, TWICE = 1e6, LIMIT = 100;

@@ -138,7 +138,7 @@ const CAT = { unit: 0.34, wide: 2.4, tall: 1.8, floor: 0.15 }; // metres per uni
 let petWin = null, pet = null, petReady = false, petPlace = '', petShown = '';
 let petOver = false; // the mouse is on him
 let nuzzled = null; // what he was last doing to her
-const PURR = ['Hihi, shurshuri lage!', 'Mochi ador chay', 'Orey amar shona biral!'];
+const PURR = ['Hihi, that tickles!', 'Mochi wants cuddles', 'Aww, my sweet kitty!'];
 function enjoyMochi() {
   if (sleeping || dragging || angry || chatOpen || busy || aside || pomodoro.phase === 'work' || ['game', 'video'].includes(watcher.current)) return;
   send('act', { mood: 'love', quiet: true, soft: true, ...(settings.talk && Math.random() < 0.35 ? { say: PURR[Math.floor(Math.random() * PURR.length)] } : {}) });
@@ -182,13 +182,13 @@ function tickPet(dt) {
 const BALL_WAITS = 90e3;
 let ball = null, ballWin = null, ballReady = false, ballOver = false, ballShown = '', ballPlace = '', ballTouched = 0;
 function startBall() {
-  if (!petWin || !petReady || !pet.home) return 'Mochi ekhon nei. Setting theke take anao.';
-  if (ball) return 'Ball to ekhanei ache. Mouse diye dhore chhure dao!';
-  if (together()) return 'Mochi ekhon Friday r kole. Age "mochi ke namao" likho, tarpor ball.';
+  if (!petWin || !petReady || !pet.home) return 'Mochi is not here. Bring him back in Settings.';
+  if (ball) return 'The ball is right here. Grab it with the mouse and throw it!';
+  if (together()) return 'Mochi is in my arms. Type "put mochi down" first, then we play.';
   breakBond();
   const ppm = petPpm(), s = pet.state, a = pet.home, side = s.x + s.dir * 0.5 * ppm > a.left + 40 && s.x + s.dir * 0.5 * ppm < a.right - 40 ? s.dir : -s.dir;
   const next = createBall({ x: s.x + side * 0.5 * ppm, y: s.y, area: parts.area, ppm });
-  if (!pet.play(next)) return 'Mochi ekhon byasto, ektu pore.';
+  if (!pet.play(next)) return 'Mochi is busy, try again in a moment.';
   ball = next; ballReady = ballOver = false; ballShown = ballPlace = ''; ballTouched = Date.now();
   const mine = ballWin = new BrowserWindow({
     width: 64, height: 64, show: false, title: 'Ball', frame: false, transparent: true, resizable: false, maximizable: false, focusable: false, skipTaskbar: true, hasShadow: false,
@@ -200,7 +200,7 @@ function startBall() {
   mine.webContents.on('will-navigate', (e) => e.preventDefault());
   mine.on('closed', () => { if (ballWin === mine) endBall(); });
   mine.loadURL('app://friday/src/friday/ball.html');
-  return 'Ball niye esho! Mouse diye dhore chhure dao, Mochi niye ashbe. Sheshe "ball rekhe dao" likho.';
+  return 'Here is the ball! Grab it with the mouse and throw it, Mochi will bring it back. When you are done, type "put the ball away".';
 }
 function endBall() {
   if (!ball) return false;
@@ -232,26 +232,26 @@ ipcMain.on('ball', (e, what) => {
   if (what === 'grab') ball.grab();
   else if (what === 'release') ball.release();
   else if (what === 'kick') { const k = petPpm() / 115, away = ball.state.x < pet.state.x ? -1 : 1, a = parts.area(ball.state.x, ball.state.y), side = away < 0 ? ball.state.x - a.left : a.right - ball.state.x; ball.toss((side < 250 ? -away : away) * (420 + Math.random() * 260) * k, -(560 + Math.random() * 260)); } // a click: a little kick
-  else if (what === 'menu') { win.focus(); Menu.buildFromTemplate([{ label: 'Ball rekhe dao', click: endBall }]).popup({ window: win }); }
+  else if (what === 'menu') { win.focus(); Menu.buildFromTemplate([{ label: 'Put the ball away', click: endBall }]).popup({ window: win }); }
 });
 // Friday throws the ball and Mochi brings it back to her, a few times.
 const HAND = { chibi: { x: 0.42, low: 0.5, y: 0.86 }, '3d': { x: 0.62, low: 0.75, y: 1.3 }, '2d': { x: 0.42, low: 0.4, y: 0.5 } }; // where the ball leaves her hand, metres
 const SWING = 0.8; // seconds from the start of her swing
 let solo = null; // { left, phase: 'wait' | 'swing', since, up, ready, at, dir, from }
 function startSolo() {
-  if (!petWin || !petReady || !pet.home) return 'Mochi ekhon nei. Setting theke take anao.';
-  if (angry) return 'Hmph! Age sorry bolo';
-  if (solo) return 'Amra to khelchi-i!';
-  if (bond) return 'Mochi ekhon amar kache. Age "mochi ke namao" likho, tarpor ball.';
+  if (!petWin || !petReady || !pet.home) return 'Mochi is not here. Bring him back in Settings.';
+  if (angry) return 'Hmph! Say sorry first';
+  if (solo) return 'We are already playing!';
+  if (bond) return 'Mochi is with me now. Type "put mochi down" first, then we play.';
   const b = body.state;
-  if (b.support) return 'Ami to window er upore. Age "niche namo" likho, tarpor khelbo';
-  if (dragging || sleeping || b.mode !== 'rest' || !win.isVisible() || Date.now() < petHold || parts.area(b.x, b.y).left !== pet.home.left) return 'Ekhon parchi na, ektu pore bolo';
+  if (b.support) return 'I am up on a window. Type "come down" first, then I will play';
+  if (dragging || sleeping || b.mode !== 'rest' || !win.isVisible() || Date.now() < petHold || parts.area(b.x, b.y).left !== pet.home.left) return 'I cannot right now, ask me in a moment';
   if (!ball) startBall();
-  if (!ball) return 'Mochi ekhon byasto, ektu pore.';
+  if (!ball) return 'Mochi is busy, try again in a moment.';
   stopWalk();
   send('act', { pose: 'stand' });
   solo = { left: 4, phase: 'wait', since: Date.now(), up: Date.now(), ready: 0 };
-  return 'Mochi, ready? Ami chhurchi! Ball ta tumi dhorle tarpor tumi chhurbe.';
+  return 'Ready, Mochi? Here it comes! If you grab the ball, you throw next.';
 }
 let soloShown = false;
 function tickSolo() {
@@ -354,36 +354,36 @@ ipcMain.on('bond', (e, what) => {
 function askCare(what) {
   if (what === 'ball') return startBall();
   if (what === 'ball-friday') return startSolo();
-  if (what === 'ball-end') return endBall() ? 'Accha, ball tule rakhlam. Mochi khub moja peyeche!' : 'Ball to ber kora nei "ball khela" likho.';
-  if (what === 'down') { if (!bond) return 'Mochi to niche-i ache'; stopBond(); return 'Accha, namiye dicchi'; }
+  if (what === 'ball-end') return endBall() ? 'Okay, the ball is away. Mochi had so much fun!' : 'The ball is not out. Type "play ball".';
+  if (what === 'down') { if (!bond) return 'Mochi is already down'; stopBond(); return 'Okay, putting him down'; }
   if (!['cuddle', 'carry'].includes(what)) return careFor(what);
   if (!petWin || !petReady) return careFor(what);
-  if (angry) return 'Hmph! Age sorry bolo';
-  if (bond) return 'Mochi to amar kachei ache';
-  if (startBond(what === 'carry' ? 'carry' : 'stroke', { asked: true })) return what === 'carry' ? 'Accha, Mochi ke kole nicchi' : 'Accha, Mochi ke ador korchi';
-  return 'Ekhon parchi na, ektu pore bolo';
+  if (angry) return 'Hmph! Say sorry first';
+  if (bond) return 'Mochi is already with me';
+  if (startBond(what === 'carry' ? 'carry' : 'stroke', { asked: true })) return what === 'carry' ? 'Okay, picking Mochi up' : 'Okay, petting Mochi';
+  return 'I cannot right now, ask me in a moment';
 }
 
-const PET_FOODS = { mach: ['Mach', '🐟'], dudh: ['Dudh', '🥛'], murgi: ['Murgi', '🍗'] };
+const PET_FOODS = { mach: ['Fish', '🐟'], dudh: ['Milk', '🥛'], murgi: ['Chicken', '🍗'] };
 function careFor(what) {
-  if (!petWin || !petReady) return 'Mochi ekhon nei. Setting theke take anao.';
-  if (bond) return 'Mochi ekhon Friday r kache';
+  if (!petWin || !petReady) return 'Mochi is not here. Bring him back in Settings.';
+  if (bond) return 'Mochi is with me right now';
   if (what === 'ball') return startBall();
-  if (what === 'cuddle') return pet.cuddle() ? 'Mochi ador peye khub khushi' : 'Mochi ekhon byasto, ektu pore.';
+  if (what === 'cuddle') return pet.cuddle() ? 'Mochi loves the cuddles' : 'Mochi is busy, try again in a moment.';
   const [name, picture] = PET_FOODS[what];
-  return pet.feed(picture) ? `Mochi ${name.toLowerCase()} khacche` : 'Mochi ekhon byasto, ektu pore.';
+  return pet.feed(picture) ? `Mochi is having ${name.toLowerCase()}` : 'Mochi is busy, try again in a moment.';
 }
 const petItems = () => [
-  ball ? { label: 'Ball rekhe dao', click: endBall } : { label: 'Ball khela', enabled: !together(), click: startBall },
-  { label: 'Friday ball chhurbe', enabled: !together() && !solo, click: startSolo },
-  ...(together() ? [{ label: 'Friday, namiye dao', click: stopBond }] : [
-    { label: 'Friday ador korbe', enabled: !bond, click: () => askCare('cuddle') },
-    { label: 'Friday kole nebe', enabled: !bond, click: () => askCare('carry') },
+  ball ? { label: 'Put the ball away', click: endBall } : { label: 'Play ball', enabled: !together(), click: startBall },
+  { label: 'Friday throws the ball', enabled: !together() && !solo, click: startSolo },
+  ...(together() ? [{ label: 'Friday, put him down', click: stopBond }] : [
+    { label: 'Friday pets him', enabled: !bond, click: () => askCare('cuddle') },
+    { label: 'Friday picks him up', enabled: !bond, click: () => askCare('carry') },
   ]),
-  { label: 'Friday r gaye gha ghosho', enabled: !bond && !ball, click: () => pet.wantHer() },
+  { label: 'Rub against Friday', enabled: !bond && !ball, click: () => pet.wantHer() },
   { type: 'separator' },
-  { label: 'Ador koro', click: () => careFor('cuddle') },
-  ...Object.entries(PET_FOODS).map(([id, [name]]) => ({ label: `${name} dao`, click: () => careFor(id) })),
+  { label: 'Pet him', click: () => careFor('cuddle') },
+  ...Object.entries(PET_FOODS).map(([id, [name]]) => ({ label: `Give ${name.toLowerCase()}`, click: () => careFor(id) })),
 ];
 
 const stopWalk = () => { walkForced = false; body.stopWalk(); };
@@ -447,9 +447,9 @@ function setTheme(id) {
 ipcMain.on('theme', (e) => { e.returnValue = { theme: themeNow(), look: settings.look, list: THEMES }; });
 ipcMain.on('set-theme', (_e, id) => setTheme(id));
 function paint(what) {
-  if (what === 'list') return `Rong: ${THEMES.map(([id, n]) => (id === themeNow() ? `${n} ✓` : n)).join(', ')}.\n"rong akashi" likho, ba upore rong er button chapo.`;
+  if (what === 'list') return `Colours: ${THEMES.map(([id, n]) => (id === themeNow() ? `${n} ✓` : n)).join(', ')}.\nType "blue theme", or press the colour button above.`;
   setTheme(what === 'next' ? THEMES[(THEMES.findIndex(([t]) => t === themeNow()) + 1) % THEMES.length][0] : what);
-  return `${themeName(themeNow())} kore dilam! Eta mone thakbe.`;
+  return `${themeName(themeNow())} it is! I will remember that.`;
 }
 
 // Clothes asked for in the chat: an outfit's id, 'next' or 'list'.
@@ -457,14 +457,14 @@ function wear(what) {
   const dressed = costume;
   if (what !== 'list') undress();
   const all = friend.outfits(isChibi()), open = all.filter((o) => o.open);
-  if (what === 'list') return 'Amar jama:\n' + all.map((o) => (o.open ? `• ${o.name}${o.worn ? ' (ekhon pore achi)' : ''}` : `${o.name} (level ${o.level} e khulbe)`)).join('\n') + '\n"pajama poro" er moto likho';
+  if (what === 'list') return 'My clothes:\n' + all.map((o) => (o.open ? `• ${o.name}${o.worn ? ' (wearing it now)' : ''}` : `${o.name} (unlocks at level ${o.level})`)).join('\n') + '\nType something like "wear pajamas"';
   const pick = what === 'next' ? open[(open.findIndex((o) => o.worn) + 1) % open.length] : all.find((o) => o.id === what);
-  if (!pick) return 'Ei jama ta shudhu Chibi Friday porte pare. Right-click > Chehara theke bodlao.';
-  if (!pick.open) return `${pick.name} ekhono khole ni. Level ${pick.level} e khulbe.`;
-  if (pick.worn && what !== 'next' && !dressed) return `${pick.name} to pore-i achi`;
-  if (open.length < 2) return 'Ekhon ekta jama-i khola ache. Level barle aro khulbe';
+  if (!pick) return 'Only Chibi Friday can wear this. Change me with right-click > Style > Character.';
+  if (!pick.open) return `${pick.name} is still locked. It unlocks at level ${pick.level}.`;
+  if (pick.worn && what !== 'next' && !dressed) return `I am already wearing: ${pick.name}`;
+  if (open.length < 2) return 'I have only one outfit for now. Higher levels unlock more';
   friend.wear(pick.id); send('outfit', pick.id);
-  return `${pick.name} pore nilam! Kemon lagche?`;
+  return `Now wearing: ${pick.name}. How do I look?`;
 }
 
 // The icon on the desktop follows when this folder was moved or renamed: only when it leads nowhere.
@@ -646,7 +646,7 @@ function watchClock() {
     if (!win.isVisible() && !aside) win.showInactive();
     setSleep(false);
     send('pomodoro', next);
-    const text = next.phase === 'rest' ? `Darun! ${next.minutes} minute break nao.` : `Break shesh. ${next.minutes} minute kaj.`;
+    const text = next.phase === 'rest' ? `Great! Take a ${next.minutes} minute break.` : `Break is over. ${next.minutes} minutes of work.`;
     new Notification({ title: 'Pomodoro', body: text, silent: true }).show();
     return;
   }
@@ -664,7 +664,7 @@ function watchClock() {
 
 // The popup beside her with tasks, reminders and notes; they are not shown in the chat.
 const LIST = { width: 330, height: 440 };
-const PRAISE = ['Shabash! Ekta kaj kome gelo', 'Darun! Cholo porer ta', 'Yay! Kaj shesh!', 'Tumi parbei!'];
+const PRAISE = ['Well done! One task less', 'Great! On to the next one', 'Yay! Task done!', 'You can do it!'];
 let helpers = null; // the project book, dropped files, room on the disks
 let lists = null, listWin = null, listReady = false, listTab = 'todo', listQuiet = false;
 // A window of its own beside her.
@@ -700,7 +700,7 @@ function showList(tab = 'todo', quiet = false) { // quiet: does not take the key
   listTab = tab;
   if (!quiet) send('close-chat');
   if (listWin) { if (listReady) sendLists(tab); if (quiet) listWin.showInactive(); else listWin.show(); return; }
-  const mine = listWin = popup('Friday r list', 'list');
+  const mine = listWin = popup('Friday\'s list', 'list');
   mine.on('closed', () => { if (listWin === mine) { listWin = null; listReady = false; } });
   mine.loadURL('app://friday/src/friday/list.html');
 }
@@ -737,7 +737,7 @@ function showTidy(where, at) {
   tidyWhere = where;
   send('close-chat');
   if (tidyWin) { tidyWin.webContents.send('tidy', where); tidyWin.show(); return; }
-  const mine = tidyWin = popup('Gochano', 'tidy');
+  const mine = tidyWin = popup('Tidy up', 'tidy');
   mine.on('closed', () => { if (tidyWin === mine) tidyWin = null; });
   mine.loadURL('app://friday/src/friday/tidy.html');
 }
@@ -746,7 +746,7 @@ ipcMain.handle('tidy', async (e, what) => {
   if (what.do === 'ready') { tidyWin.show(); return tidyWhere; }
   if (what.do === 'close') { tidyWin.close(); return null; }
   if (what.do === 'pick') {
-    const now = store.get('tidyFolder'), { canceled, filePaths } = await dialog.showOpenDialog(tidyWin, { title: 'Kon folder gochabo?', buttonLabel: 'Eta gochao', defaultPath: now && fs.existsSync(now) ? now : app.getPath('documents'), properties: ['openDirectory'] });
+    const now = store.get('tidyFolder'), { canceled, filePaths } = await dialog.showOpenDialog(tidyWin, { title: 'Which folder should I tidy?', buttonLabel: 'Tidy this one', defaultPath: now && fs.existsSync(now) ? now : app.getPath('documents'), properties: ['openDirectory'] });
     return canceled || !filePaths[0] ? {} : takeFolder(filePaths[0]);
   }
   if (!tidier.known(what.where)) return null;
@@ -754,7 +754,7 @@ ipcMain.handle('tidy', async (e, what) => {
   if (what.do === 'undo') return tidier.undo(what.where);
   if (what.do !== 'run' || !Array.isArray(what.names)) return null;
   const done = await tidier.run(what.where, what.names.map(String));
-  if (done?.moved && !sleeping) send('act', { mood: angry ? 'normal' : 'happy', quiet: true, soft: true, say: 'Shob gochano! Ekhon koto shundor' });
+  if (done?.moved && !sleeping) send('act', { mood: angry ? 'normal' : 'happy', quiet: true, soft: true, say: 'All tidy! Look how nice it is' });
   return done;
 });
 // The popup for finding files by name and for the apps of the work mode.
@@ -764,7 +764,7 @@ function showFind(first) {
   send('close-chat');
   if (findWin) { findWin.webContents.send('find', first); findWin.show(); return; }
   clearTimeout(findRest);
-  const mine = findWin = popup('Khoja', 'find');
+  const mine = findWin = popup('Find', 'find');
   mine.on('closed', () => {
     if (findWin !== mine) return;
     findWin = null;
@@ -774,7 +774,7 @@ function showFind(first) {
 }
 // The process that knows the names, started when it is first needed.
 function startFinder() {
-  const child = utilityProcess.fork(path.join(__dirname, 'find-worker.js'), [], { serviceName: 'Friday file khoja', env: { ...process.env, UV_THREADPOOL_SIZE: '16' } });
+  const child = utilityProcess.fork(path.join(__dirname, 'find-worker.js'), [], { serviceName: 'Friday file search', env: { ...process.env, UV_THREADPOOL_SIZE: '16' } });
   const asked = new Map(), paths = new Map();
   let n = 0;
   const mine = {
@@ -791,9 +791,9 @@ function startFinder() {
 }
 // Opens a file the way a double click does, but never starts a program: that is shown in its folder.
 async function openFile(file, show = false) {
-  if (!fs.existsSync(file)) return 'File ta ar okhane nei';
-  if (show || runs(file)) { shell.showItemInFolder(file); return show ? 'Folder ta khullam' : 'Eta program er file, tai folder e dekhalam. Chalate chaile nije double-click koro.'; }
-  return await shell.openPath(file) ? 'Eta khulte parlam na. Hoyto khular moto app nei.' : `Khulchi ${short(path.basename(file))}`;
+  if (!fs.existsSync(file)) return 'The file is not there any more';
+  if (show || runs(file)) { shell.showItemInFolder(file); return show ? 'Opened the folder' : 'This is a program, so I show it in its folder. Double-click it yourself to run it.'; }
+  return await shell.openPath(file) ? 'I could not open this. Maybe there is no app for it.' : `Opening ${short(path.basename(file))}`;
 }
 let worked = []; // the files of the day that is shown
 const before = new Map(); // renamed files: what they were called
@@ -819,7 +819,7 @@ ipcMain.handle('find', async (e, what) => {
       if (r.why) return { say: WHY[r.why] };
       if (r.same) return { ok: true, say: '' };
       moved(what.id, r.file); before.set(what.id, path.basename(file));
-      return { ok: true, undo: true, say: `Nam bodlalam ${short(path.basename(r.file))}` };
+      return { ok: true, undo: true, say: `Renamed to ${short(path.basename(r.file))}` };
     }
     case 'unname': {
       const file = pathOf(what.id), old = before.get(what.id);
@@ -827,17 +827,17 @@ ipcMain.handle('find', async (e, what) => {
       const r = await renameFile(file, old);
       if (r.why) return { say: WHY[r.why] };
       before.delete(what.id); moved(what.id, r.file);
-      return { say: 'Ager nam firiye dilam' };
+      return { say: 'The old name is back' };
     }
     case 'copy': {
       const file = pathOf(what.id);
       if (!file) return { say: WHY.gone };
-      const { canceled, filePaths } = await dialog.showOpenDialog(findWin, { title: `Kothay copy korbo? ${short(path.basename(file))}`, buttonLabel: 'Ekhane copy koro', properties: ['openDirectory', 'createDirectory'] });
+      const { canceled, filePaths } = await dialog.showOpenDialog(findWin, { title: `Where should I copy it? ${short(path.basename(file))}`, buttonLabel: 'Copy here', properties: ['openDirectory', 'createDirectory'] });
       if (canceled || !filePaths?.[0]) return { none: true };
       const r = await copyTo(file, filePaths[0]);
       if (r.why) return { say: WHY[r.why] };
       finder?.tell({ do: 'added', dir: path.dirname(r.file), name: path.basename(r.file) });
-      return { say: `Copy korlam ${short(path.basename(r.file))}` };
+      return { say: `Copied ${short(path.basename(r.file))}` };
     }
     case 'work': return { apps: await work.all(), chosen: work.chosen() };
     case 'choose': return { ...await work.choose(String(what.id), Boolean(what.on)), chosen: work.chosen() };
@@ -851,7 +851,7 @@ function showTool(tab) {
   toolTab = tab;
   send('close-chat');
   if (toolWin) { toolWin.webContents.send('tool', tab); toolWin.show(); return; }
-  const mine = toolWin = popup('Hishab', 'tools');
+  const mine = toolWin = popup('Calculator', 'tools');
   mine.on('closed', () => { if (toolWin === mine) toolWin = null; });
   mine.loadURL('app://friday/src/friday/tools.html');
 }
@@ -886,35 +886,35 @@ async function weather({ place, tomorrow }) {
       // "dhakar weather": the r may belong to the sentence.
       let found = /[aeiou]r$/.test(place) ? await sky.place(place.slice(0, -1)) : null;
       found ||= await sky.place(place);
-      if (!found) return `"${place}" namer jayga pelam na. Ingreji te shohor er nam likhe dekho.`;
+      if (!found) return `I could not find a place called "${place}". Try the name of a city in English.`;
       settings.place = found; saveSettings();
     }
-    if (!settings.place) return 'Kon shohor? "weather Dhaka" er moto likho\nShudhu shohor er nam ta open-meteo.com e jabe, ar kichu na.';
+    if (!settings.place) return 'Which city? Type something like "weather London"\nOnly the name of the city is sent to open-meteo.com, nothing else.';
     return sayWeather(settings.place, await sky.at(settings.place), tomorrow);
-  } catch (err) { console.error('Weather failed:', err.message); return 'Weather ante parlam na. Internet ache to?'; }
+  } catch (err) { console.error('Weather failed:', err.message); return 'I could not get the weather. Is the internet working?'; }
 }
 
 // She runs after the mouse pointer until she has it, or is out of breath.
 let chase = null;
 function startChase() {
-  if (angry) return 'Hmph! Age sorry bolo';
-  if (!running || solo || ball || together() || dragging) return 'Ek minute, haat er kaj ta shesh kori';
+  if (angry) return 'Hmph! Say sorry first';
+  if (!running || solo || ball || together() || dragging) return 'One minute, let me finish this first';
   setSleep(false); send('close-chat');
   chase = { began: Date.now(), goal: null, high: false };
   if (body.state.support) body.down();
-  return 'Cursor ta niche ano, ami dhorbo!';
+  return 'Bring the cursor down here, I will catch it!';
 }
 function tickChase() {
   if (!chase) return;
   const now = Date.now(), b = body.state, c = screen.getCursorScreenPoint();
   if (dragging || angry || sleeping || aside || !win.isVisible() || (chatOpen && now - chase.began > 1500)) { chase = null; body.stopWalk(); return; }
-  if (now - chase.began > 25000) { chase = null; body.stopWalk(); send('act', { mood: 'dizzy', quiet: true, say: 'Uff... parlam na. Tumi onek fast!' }); return; }
+  if (now - chase.began > 25000) { chase = null; body.stopWalk(); send('act', { mood: 'dizzy', quiet: true, say: 'Phew... I give up. You are so fast!' }); return; }
   if (b.mode !== 'rest' || now - chase.began < 900) return;
   const dx = c.x - b.x, tall = (is3d() ? 1.15 : 1.5) * ppmOf(), low = c.y > b.y - tall && c.y < b.y + 40;
   if (Math.abs(dx) < 48) {
-    if (low) { chase = null; body.stopWalk(); befriend('game'); send('act', { mood: 'love', quiet: true, say: 'Dhorechi! Hihi' }); return; }
+    if (low) { chase = null; body.stopWalk(); befriend('game'); send('act', { mood: 'love', quiet: true, say: 'Caught it! Hihi' }); return; }
     if (b.walk) body.stopWalk();
-    if (!chase.high && !b.walk) { chase.high = true; send('act', { mood: 'surprised', quiet: true, say: 'Eto upore?! Niche asho na' }); }
+    if (!chase.high && !b.walk) { chase.high = true; send('act', { mood: 'surprised', quiet: true, say: 'So high up?! Come down here' }); }
     return;
   }
   if (!b.walk) { if (body.walk({ run: true, to: c.x })) { walkForced = true; chase.goal = c.x; } } else if (Math.abs(c.x - chase.goal) > 110 && (Math.sign(c.x - b.x) !== Math.sign(chase.goal - b.x) || Math.abs(b.x - chase.goal) < 60)) body.stopWalk();
@@ -922,8 +922,8 @@ function tickChase() {
 
 // The PC working hard for long, and the volume being turned.
 const heat = createHeat(), turned = createVolumeWatch();
-const HOT = ['Uff, gorom lagche!\nPC ta onek khatche...', 'PC er matha gorom hoye geche\nAmi o ghemechi!'];
-const VOLUME = { loud: ['surprised', 'Oma, eto jore!'], up: ['happy', 'Volume barle moja!'], down: ['shy', 'Shhh... aste aste'], mute: ['think', 'Ekdom chup?'] };
+const HOT = ['Phew, it is hot!\nThe PC is working hard...', 'The PC is getting hot\nI am sweating too!'];
+const VOLUME = { loud: ['surprised', 'Whoa, so loud!'], up: ['happy', 'Louder is more fun!'], down: ['shy', 'Shhh... softly'], mute: ['think', 'Total silence?'] };
 const mayRemark = () => running && settings.notice && settings.talk && win.isVisible() && !aside && !chatOpen && !sleeping && !dragging && !angry && !chase && pomodoro.phase !== 'work' && watcher.current !== 'game';
 function watchHeat() { if (heat(actions.cpuBusy(), Date.now()) && mayRemark()) send('act', { mood: 'hot', quiet: true, soft: true, say: HOT[Math.floor(Math.random() * HOT.length)] }); }
 function watchVolume() {
@@ -933,7 +933,7 @@ function watchVolume() {
 }
 
 async function startWork() {
-  if (!work.chosen().length) { showFind({ tab: 'work' }); return 'Age bolo kon app gulo lagbe, popup e beche nao'; }
+  if (!work.chosen().length) { showFind({ tab: 'work' }); return 'First choose the apps you need in the popup'; }
   return sayWork(await work.start());
 }
 // New files in the Download folder: she tells once they are complete, but not in the middle of a game.
@@ -945,10 +945,10 @@ async function watchDownloads() {
   if (win.isDestroyed()) return;
   if (fresh.length) { news.push(...fresh); lastArrived = path.join(app.getPath('downloads'), fresh.at(-1)); return; } // the next look, so that several come as one
   if (!news.length || !win.isVisible() || aside || dragging || watcher.current === 'game') return;
-  send('act', { answer: `${sayArrived(news)}\n"shesh download kholo" likhle khulbo` });
+  send('act', { answer: `${sayArrived(news)}\nType "open last download" and I will open it` });
   news = [];
 }
-const lastDownload = (show) => (lastArrived ? openFile(lastArrived, show) : 'Ami chalu howar por notun kono download asheni');
+const lastDownload = (show) => (lastArrived ? openFile(lastArrived, show) : 'Nothing was downloaded since I started');
 
 // Calling her from anywhere with the keyboard.
 const HOTKEYS = { 'Control+Alt+F': 'Ctrl + Alt + F', 'Control+Alt+Space': 'Ctrl + Alt + Space', 'Alt+Shift+F': 'Alt + Shift + F' };
@@ -971,11 +971,11 @@ function setHotkey(keys) {
 const GAMES = ['rps', 'ttt', 'memory', 'word', 'chess'];
 let gameWin = null, gameTab = 'rps';
 function showGame(which) {
-  if (angry) { send('act', { mood: 'refuse', quiet: true, say: 'Hmph! Age sorry bolo' }); return; }
+  if (angry) { send('act', { mood: 'refuse', quiet: true, say: 'Hmph! Say sorry first' }); return; }
   gameTab = GAMES.includes(which) ? which : 'rps';
   send('close-chat');
   if (gameWin) { gameWin.webContents.send('game', gameTab); gameWin.show(); return; }
-  const mine = gameWin = popup('Khela', 'games', 512);
+  const mine = gameWin = popup('Games', 'games', 512);
   mine.on('closed', () => { if (gameWin === mine) gameWin = null; });
   mine.loadURL('app://friday/src/friday/games.html');
 }
@@ -993,7 +993,7 @@ function setBreak(minutes) { settings.breakEvery = minutes; saveSettings(); }
 function finished(_task, all) {
   did('todo');
   if (sleeping) return;
-  const say = angry ? 'Hmm... kaj ta bhaloi korecho' : all ? 'Shob kaj shesh! Tumi darun!' : PRAISE[Math.floor(Math.random() * PRAISE.length)];
+  const say = angry ? 'Hmm... nice work, though' : all ? 'All tasks done! You are amazing!' : PRAISE[Math.floor(Math.random() * PRAISE.length)];
   send('act', { mood: angry ? 'normal' : all ? 'love' : 'happy', quiet: true, soft: true, say });
 }
 
@@ -1016,28 +1016,28 @@ let lastReminder = 0;
 const BACKUP_FILES = [{ name: 'Friday backup', extensions: ['json'] }];
 async function saveBackup() {
   const d = new Date(), day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-  const { canceled, filePath } = await dialog.showSaveDialog(win, { title: 'Backup kothay rakhbe?', defaultPath: path.join(app.getPath('documents'), `Friday backup ${day}.json`), filters: BACKUP_FILES });
-  if (canceled || !filePath) return 'Thik ache, backup rakhlam na.';
-  try { fs.writeFileSync(filePath, backup.pack(store, Date.now(), friend, settings)); } catch (err) { console.error(err); return 'Oikhane rakhte parlam na. Onno jayga beche nao.'; }
-  return `Backup rakhlam ${path.basename(filePath)}`;
+  const { canceled, filePath } = await dialog.showSaveDialog(win, { title: 'Where should the backup go?', defaultPath: path.join(app.getPath('documents'), `Friday backup ${day}.json`), filters: BACKUP_FILES });
+  if (canceled || !filePath) return 'Okay, no backup.';
+  try { fs.writeFileSync(filePath, backup.pack(store, Date.now(), friend, settings)); } catch (err) { console.error(err); return 'I could not save it there. Please choose another place.'; }
+  return `Backup saved: ${path.basename(filePath)}`;
 }
 async function bringBackup() {
-  const { canceled, filePaths } = await dialog.showOpenDialog(win, { title: 'Kon backup ferot anbo?', defaultPath: app.getPath('documents'), filters: BACKUP_FILES, properties: ['openFile'] });
-  if (canceled || !filePaths?.length) return 'Thik ache, kichu anlam na.';
+  const { canceled, filePaths } = await dialog.showOpenDialog(win, { title: 'Which backup should I restore?', defaultPath: app.getPath('documents'), filters: BACKUP_FILES, properties: ['openFile'] });
+  if (canceled || !filePaths?.length) return 'Okay, I restored nothing.';
   let data = null;
   try { if (fs.statSync(filePaths[0]).size < 50e6) data = backup.unpack(fs.readFileSync(filePaths[0], 'utf8')); } catch (err) { console.error(err); }
-  if (!data) return 'Eta Friday r backup file na';
+  if (!data) return 'This is not a Friday backup file';
   const n = backup.say(backup.bring(store, data, Date.now())), got = n ? [n] : [];
-  if (friend.raise(data.points)) got.push(`bondhutto level ${friend.level}`);
+  if (friend.raise(data.points)) got.push(`friendship level ${friend.level}`);
   const won = trophies.raise(data.trophies);
-  if (won.more) got.push(won.badges ? `${won.badges} ta achievement` : 'achievement er hishab');
-  if (data.birthday && !store.get('birthday')) { store.set('birthday', data.birthday); got.push('jonmodin'); }
+  if (won.more) got.push(won.badges ? `${won.badges} achievement${won.badges === 1 ? '' : 's'}` : 'achievement progress');
+  if (data.birthday && !store.get('birthday')) { store.set('birthday', data.birthday); got.push('birthday'); }
   const change = backup.other(data, settings), dress = data.outfit && data.outfit !== friend.outfit && friend.outfits(true).some((o) => o.id === data.outfit && o.open) ? data.outfit : null;
   if (dress || Object.keys(change).length) {
-    const { response } = await dialog.showMessageBox(win, { type: 'question', title: 'Friday', message: 'Jama ar setting o backup er moto kore debo?', detail: '"Na" dile ekhon jemon ache temon-i thakbe.', buttons: ['Ha', 'Na'], defaultId: 1, cancelId: 1, noLink: true });
-    if (response === 0) { takeOver(change, dress); got.push('jama ar setting'); }
+    const { response } = await dialog.showMessageBox(win, { type: 'question', title: 'Friday', message: 'Use the clothes and settings from the backup too?', detail: 'With "No", everything stays as it is now.', buttons: ['Yes', 'No'], defaultId: 1, cancelId: 1, noLink: true });
+    if (response === 0) { takeOver(change, dress); got.push('clothes and settings'); }
   }
-  return got.length ? `Ferot anlam: ${got.join(', ')}\nAger kaj, note, reminder o ache.` : 'Ei backup er shob age thekei ache';
+  return got.length ? `Restored: ${got.join(', ')}\nYour existing tasks, notes and reminders are still here.` : 'Everything in this backup is already here';
 }
 function takeOver({ look, ...change }, dress) {
   sizer?.close();
@@ -1053,16 +1053,16 @@ function takeOver({ look, ...change }, dress) {
   if (look) setTimeout(() => setLook(look), 3000); // her page starts anew then: first her words
 }
 const tell = async (what) => { send('act', { answer: await what() }); };
-function startTimer(minutes) { lists.timer({ seconds: minutes * 60 }); send('act', { answer: `${minutes} minute er timer shuru!` }); }
+function startTimer(minutes) { lists.timer({ seconds: minutes * 60 }); send('act', { answer: `${minutes} minute timer started!` }); }
 function timerItem() {
   const on = lists.timers();
   return on.length
-    ? { label: `Timer thamao (ar ${sayLeft(on[0].at - Date.now())}${on.length > 1 ? `, mot ${on.length} ta` : ''})`, click: () => lists.stopTimers() }
-    : { label: 'Timer', submenu: [5, 10, 15, 30, 60].map((m) => ({ label: `${m} minute`, click: () => startTimer(m) })) };
+    ? { label: `Stop timer (${sayLeft(on[0].at - Date.now())} left${on.length > 1 ? `, ${on.length} in total` : ''})`, click: () => lists.stopTimers() }
+    : { label: 'Timer', submenu: [5, 10, 15, 30, 60].map((m) => ({ label: `${m} minutes`, click: () => startTimer(m) })) };
 }
 
 function remind({ text, at, repeat, timer, title = 'Reminder', dance = false }) {
-  if (timer) text += ' shesh!';
+  if (timer) text += ' is over!';
   if (oftenOf(repeat) && powerMonitor.getSystemIdleTime() > 3600) return; // nobody is there: no ringing through the night
   const late = Date.now() - at > 60000;
   if (!win.isVisible()) win.showInactive();
@@ -1092,20 +1092,20 @@ function befriend(kind) {
   }
   return result;
 }
-const FOODS = { chocolate: ['Chocolate', '🍫'], phuchka: ['Phuchka', '🥙'], icecream: ['Ice cream', '🍦'], cha: ['Cha', '🍵'] };
+const FOODS = { chocolate: ['Chocolate', '🍫'], phuchka: ['Wrap', '🥙'], icecream: ['Ice cream', '🍦'], cha: ['Tea', '🍵'] };
 function feed(what) {
   const [name, picture] = FOODS[what];
   setSleep(false);
   stopWalk();
   send('act', { eat: picture });
-  return befriend('food').counted ? `${name}! Amar khub pochondo (+3)` : `${name}! Pet bhore geche, tobu khabo`;
+  return befriend('food').counted ? `${name}! My favourite (+3)` : `${name}! I am full, but I will have it anyway`;
 }
 
 // 'floating' would place the window just behind the taskbar, which can strip
 // its topmost flag on Windows, so a higher level is used.
 const applyOnTop = () => { for (const w of [win, petWin, ballWin, listWin, tidyWin, gameWin, findWin, toolWin, ...(helpers?.windows() || [])]) w?.setAlwaysOnTop(settings.onTop, 'screen-saver'); };
 
-const MOODS = [['Khushi', 'happy'], ['Dukkho', 'sad'], ['Raag', 'angry'], ['Lojja', 'shy'], ['Obak', 'surprised'], ['Bhoy', 'scared'], ['Bored', 'bored'], ['Ghum ghum', 'sleepy']];
+const MOODS = [['Happy', 'happy'], ['Sad', 'sad'], ['Angry', 'angry'], ['Shy', 'shy'], ['Surprised', 'surprised'], ['Scared', 'scared'], ['Bored', 'bored'], ['Sleepy', 'sleepy']];
 
 // Returns false when there is no suitable window.
 function climb(where, name) {
@@ -1114,7 +1114,7 @@ function climb(where, name) {
   setSleep(false);
   if (where === 'down') return body.down();
   const ok = body.climb(where);
-  if (!ok) send('act', { mood: 'sad', quiet: true, say: 'Bosar moto kono window pelam na' });
+  if (!ok) send('act', { mood: 'sad', quiet: true, say: 'I found no window to sit on' });
   return ok;
 }
 
@@ -1130,14 +1130,14 @@ function climbOnto(where, name) {
   return body.climb(where, true, found) ? 'going' : 'room';
 }
 
-const SIT_NAMES = ['Haat e bhor diye', 'Haat kole rekhe', 'Pa dolate dolate', 'Gale haat diye'];
-const STAND_NAMES = ['Aram kore', 'Komore ek haat', 'Haat gutiye', 'Gale haat', 'Pichone haat', 'Shamne haat', 'Kopale haat', 'Komore dui haat'];
+const SIT_NAMES = ['Leaning on her hands', 'Hands in her lap', 'Swinging her legs', 'Hand on her cheek'];
+const STAND_NAMES = ['Relaxed', 'One hand on her hip', 'Arms folded', 'Hand on her cheek', 'Hands behind her back', 'Hands in front', 'Hand on her forehead', 'Both hands on her hips'];
 const act = (what) => {
   if (what.pose === 'lie') body.prefer?.({ lie: true });
   if (what.play === 'music') danceUntil = Date.now() + 30000;
   send('act', what);
 };
-const ways = (names, pose) => [{ label: 'Je kono bhabe', click: () => act({ pose }) }, ...names.map((label, i) => ({ label, click: () => { body.prefer({ [pose]: i }); act({ pose }); } }))];
+const ways = (names, pose) => [{ label: 'Any way she likes', click: () => act({ pose }) }, ...names.map((label, i) => ({ label, click: () => { body.prefer({ [pose]: i }); act({ pose }); } }))];
 
 // Starting with Windows is only switched on by the user, from the menu.
 const startup = () => ({ path: process.execPath, args: app.isPackaged ? [] : [app.getAppPath()] });
@@ -1150,9 +1150,9 @@ function setUpdater() {
   updater = createUpdater({
     version: app.getVersion(), repo: REPO, store, dir: path.join(app.getPath('temp'), 'friday-update'),
     say: (say) => send('act', { mood: 'happy', quiet: true, soft: true, say }),
-    ask: async ({ version, size, notes }) => (await dialog.showMessageBox({ type: 'question', title: 'Friday', message: `Friday r notun version ${version} esheche. Update korbe?`,
-      detail: `Ekhon ache ${app.getVersion()}. Download ${Math.round(size / 1e6)} MB. Tomar kaj, note, reminder ar setting thik thakbe.${notes ? `\n\n${notes}` : ''}`,
-      buttons: ['Update koro', 'Ekhon na'], defaultId: 0, cancelId: 1, noLink: true })).response === 0,
+    ask: async ({ version, size, notes }) => (await dialog.showMessageBox({ type: 'question', title: 'Friday', message: `Friday ${version} is available. Update now?`,
+      detail: `You have ${app.getVersion()}. Download: ${Math.round(size / 1e6)} MB. Your tasks, notes, reminders and settings are kept.${notes ? `\n\n${notes}` : ''}`,
+      buttons: ['Update', 'Not now'], defaultId: 0, cancelId: 1, noLink: true })).response === 0,
     install: (file) => { spawn(file, ['--updated', '/S', '--force-run'], { detached: true, stdio: 'ignore' }).once('spawn', () => app.quit()).once('error', (e) => console.error('update', e.message)).unref(); },
   });
   const look = async () => {
@@ -1194,105 +1194,105 @@ function setLook(look) {
 function buildMenu() {
   const line = { type: 'separator' }, timerOn = lists.timers().length > 0, on = Boolean(pomodoro.phase);
   const pomo = on
-    ? { label: `Pomodoro thamao (${pomodoro.phase === 'work' ? 'kaj' : 'break'}, ar ${pomodoro.left(Date.now()).minutes} min)`, click: () => pomodoro.stop() }
-    : { label: 'Pomodoro shuru (25 min)', click: () => { pomodoro.start(Date.now()); send('act', { mood: 'happy', quiet: true, say: 'Pomodoro shuru! Mon diye kaj koro.' }); } };
+    ? { label: `Stop Pomodoro (${pomodoro.phase === 'work' ? 'work' : 'break'}, ${pomodoro.left(Date.now()).minutes} min left)`, click: () => pomodoro.stop() }
+    : { label: 'Start Pomodoro (25 min)', click: () => { pomodoro.start(Date.now()); send('act', { mood: 'happy', quiet: true, say: 'Pomodoro started! Stay focused.' }); } };
   return Menu.buildFromTemplate([
     // Only when there is something to do about it.
-    ...(angry ? [{ label: 'Sorry bolo', click: () => send('act', { forgive: true }) }] : []),
+    ...(angry ? [{ label: 'Say sorry', click: () => send('act', { forgive: true }) }] : []),
     ...(timerOn ? [timerItem()] : []),
     ...(on ? [pomo] : []),
-    ...(lastArrived ? [{ label: `${short(path.basename(lastArrived), 30).replace(/&/g, '&&')}`, submenu: [{ label: 'Kholo', click: () => tell(() => lastDownload(false)) }, { label: 'Folder e dekhao', click: () => tell(() => lastDownload(true)) }] }] : []),
+    ...(lastArrived ? [{ label: `${short(path.basename(lastArrived), 30).replace(/&/g, '&&')}`, submenu: [{ label: 'Open', click: () => tell(() => lastDownload(false)) }, { label: 'Show in folder', click: () => tell(() => lastDownload(true)) }] }] : []),
     ...(angry || timerOn || on || lastArrived ? [line] : []),
-    { label: `Kajer list${lists.left() ? ` (${lists.left()} ta baki)` : ''}`, click: () => showList('todo') },
-    { label: 'Kaj er jinish', submenu: [
+    { label: `Task list${lists.left() ? ` (${lists.left()} left)` : ''}`, click: () => showList('todo') },
+    { label: 'Work tools', submenu: [
       { label: 'Today', click: () => showList('today') },
       ...helpers.startItems(),
-      { label: 'Project khata...', click: () => helpers.show() },
+      { label: 'Project book...', click: () => helpers.show() },
       { label: 'Weather', click: () => tell(() => weather({ place: null, tomorrow: false })) },
       line,
-      { label: 'File khojo...', click: () => showFind({ tab: 'file' }) },
-      { label: 'Project khojo...', click: () => showFind({ tab: 'project' }) },
-      { label: 'Yesterday ki ki korechi...', click: () => showFind({ tab: 'diary', back: 1 }) },
+      { label: 'Find files...', click: () => showFind({ tab: 'file' }) },
+      { label: 'Find projects...', click: () => showFind({ tab: 'project' }) },
+      { label: 'What I did yesterday...', click: () => showFind({ tab: 'diary', back: 1 }) },
       line,
-      { label: 'Download folder gochao...', click: () => showTidy('downloads') },
-      { label: 'Desktop gochao...', click: () => showTidy('desktop') },
-      { label: 'Onno folder gochao...', click: () => showTidy('folder') },
-      { label: 'Jayga khali koro...', click: () => helpers.showSpace() },
-      { label: 'File chhoto ba zip koro...', click: () => helpers.showDrop() },
+      { label: 'Tidy Downloads...', click: () => showTidy('downloads') },
+      { label: 'Tidy desktop...', click: () => showTidy('desktop') },
+      { label: 'Tidy another folder...', click: () => showTidy('folder') },
+      { label: 'Free up space...', click: () => helpers.showSpace() },
+      { label: 'Shrink or zip files...', click: () => helpers.showDrop() },
       line,
       { label: 'Calculator...', click: () => showTool('calc') },
-      { label: 'Copy kora lekha...', click: () => showTool('clip') },
-      { label: 'Bijoy ar Unicode...', click: () => showTool('bangla') },
+      { label: 'Copied texts...', click: () => showTool('clip') },
+      { label: 'Bijoy and Unicode (Bangla)...', click: () => showTool('bangla') },
       { label: 'Series...', click: () => helpers.showSeries() },
       line,
-      { label: `Work mode shuru${work.chosen().length ? ` (${work.chosen().length} ta app)` : ''}`, click: () => tell(startWork) },
-      { label: 'Work mode er app beche nao...', click: () => showFind({ tab: 'work' }) },
+      { label: `Start work mode${work.chosen().length ? ` (${work.chosen().length} app${work.chosen().length === 1 ? '' : 's'})` : ''}`, click: () => tell(startWork) },
+      { label: 'Choose work mode apps...', click: () => showFind({ tab: 'work' }) },
     ] },
-    { label: 'Somoy', submenu: [...(timerOn ? [] : [timerItem()]), ...(on ? [] : [pomo]), { label: 'Stopwatch...', click: () => showTool('watch') }, { label: 'Kon app e koto somoy...', click: () => helpers.showTime() }] },
-    { label: 'Khelo', submenu: [
+    { label: 'Time', submenu: [...(timerOn ? [] : [timerItem()]), ...(on ? [] : [pomo]), { label: 'Stopwatch...', click: () => showTool('watch') }, { label: 'Time spent per app...', click: () => helpers.showTime() }] },
+    { label: 'Play', submenu: [
       { label: 'Chess', click: () => showGame('chess') },
       { label: 'Tic-Tac-Toe', click: () => showGame('ttt') },
       { label: 'Memory', click: () => showGame('memory') },
-      { label: 'Shobdo khela', click: () => showGame('word') },
+      { label: 'Word game', click: () => showGame('word') },
       { label: 'Rock paper scissors', click: () => showGame('rps') },
       line,
-      { label: 'Lukochuri', click: () => send('act', { game: 'hide' }) },
-      { label: 'Cursor dhora', click: () => tell(startChase) },
+      { label: 'Hide and seek', click: () => send('act', { game: 'hide' }) },
+      { label: 'Catch the cursor', click: () => tell(startChase) },
     ] },
     line,
     { label: 'Friday', submenu: [
       { label: friend.describe().split('\n')[0], enabled: false },
-      { label: `Achievement (${trophies.summary()})`, click: () => send('trophy', { list: trophies.describe() }) },
+      { label: `Achievements (${trophies.summary()})`, click: () => send('trophy', { list: trophies.describe() }) },
       line,
-      { label: 'Khabar dao', submenu: Object.entries(FOODS).map(([id, [name]]) => ({ label: name, click: () => feed(id) })) },
+      { label: 'Feed her', submenu: Object.entries(FOODS).map(([id, [name]]) => ({ label: name, click: () => feed(id) })) },
       { label: 'Mood', submenu: MOODS.map(([label, mood]) => ({ label, click: () => send('act', { mood }) })) },
       line,
-      { label: 'Hato', click: () => send('act', { pose: 'walk' }) },
-      { label: 'Dourao', click: () => send('act', { pose: 'run' }) },
-      is3d() ? { label: 'Darao', submenu: ways(STAND_NAMES, 'stand') } : { label: 'Uthe darao', click: () => act({ pose: 'stand' }) },
-      is3d() ? { label: 'Bosho', submenu: ways(SIT_NAMES, 'sit') } : { label: 'Bosho', click: () => act({ pose: 'sit' }) },
-      ...(is3d() ? [{ label: 'Shuye thako', click: () => act({ pose: 'lie' }) }] : []),
+      { label: 'Walk', click: () => send('act', { pose: 'walk' }) },
+      { label: 'Run', click: () => send('act', { pose: 'run' }) },
+      is3d() ? { label: 'Stand', submenu: ways(STAND_NAMES, 'stand') } : { label: 'Stand up', click: () => act({ pose: 'stand' }) },
+      is3d() ? { label: 'Sit', submenu: ways(SIT_NAMES, 'sit') } : { label: 'Sit', click: () => act({ pose: 'sit' }) },
+      ...(is3d() ? [{ label: 'Lie down', click: () => act({ pose: 'lie' }) }] : []),
       line,
-      { label: 'Window er upore bosho', click: () => climb('top') },
-      { label: 'Window er bhitore bosho', click: () => climb('inside') },
-      { label: 'Niche namo', enabled: Boolean(body.state.support), click: () => climb('down') },
+      { label: 'Sit on a window', click: () => climb('top') },
+      { label: 'Sit inside a window', click: () => climb('inside') },
+      { label: 'Come down', enabled: Boolean(body.state.support), click: () => climb('down') },
     ] },
     ...(petWin ? [{ label: 'Mochi', submenu: petItems() }] : []),
-    { label: 'Shaj', submenu: [
-      { label: 'Popup er rong', submenu: THEMES.map(([id, label]) => ({ label, type: 'radio', checked: themeNow() === id, click: () => setTheme(id) })) },
-      { label: 'Jama', submenu: friend.outfits(isChibi()).map((o) => ({ label: o.open ? o.name : `${o.name} (level ${o.level} e khulbe)`, type: 'radio', checked: o.worn, enabled: o.open, click: () => { undress(); if (friend.wear(o.id)) send('outfit', o.id); } })) },
-      { label: 'Chehara', submenu: [['chibi', 'Chibi Friday (3D)'], ['3d', 'Lomba Friday (3D)'], ['2d', '2D meye']].map(([id, label]) => ({ label, type: 'radio', checked: settings.look === id, click: () => setLook(id) })) },
+    { label: 'Style', submenu: [
+      { label: 'Popup colours', submenu: THEMES.map(([id, label]) => ({ label, type: 'radio', checked: themeNow() === id, click: () => setTheme(id) })) },
+      { label: 'Clothes', submenu: friend.outfits(isChibi()).map((o) => ({ label: o.open ? o.name : `${o.name} (unlocks at level ${o.level})`, type: 'radio', checked: o.worn, enabled: o.open, click: () => { undress(); if (friend.wear(o.id)) send('outfit', o.id); } })) },
+      { label: 'Character', submenu: [['chibi', 'Chibi Friday (3D)'], ['3d', 'Tall Friday (3D)'], ['2d', '2D girl']].map(([id, label]) => ({ label, type: 'radio', checked: settings.look === id, click: () => setLook(id) })) },
       ...(is3d() ? [{ label: 'Size...', click: openSizer }] : []),
     ] },
     line,
-    { label: 'Setting', submenu: [
-      { label: 'Friday nije ki ki korbe', submenu: [
-        toggle('Nije nije hatbe', 'walk', (on) => { if (!on) stopWalk(); }),
-        toggle('Somoy bujhe kotha bolbe', 'talk'),
-        toggle('Ami ki korchi dekhe react korbe', 'react'),
-        toggle('Gorom ar volume e react korbe', 'notice'),
-        toggle('Fullscreen game ba video te shore jabe', 'aside'),
-        toggle('Diner shurute khobor debe', 'brief'),
-        toggle('Notun download ashle bolbe', 'arrived'),
-        toggle('Project er kaj mone korabe', 'project'),
-        toggle('Render shesh hole bolbe', 'render'),
-        { label: 'Commit baki kokhon bolbe', submenu: [[18, '6 PM'], [20, '8 PM'], [22, '10 PM'], [0, 'Bolbe na']].map(([h, label]) => ({ label, type: 'radio', checked: settings.commitAt === h, click: () => { settings.commitAt = h; saveSettings(); } })) },
-        toggle('Eid ar Boishakh e nije shajbe', 'festive', () => { feastDay = ''; }),
+    { label: 'Settings', submenu: [
+      { label: 'What Friday does by herself', submenu: [
+        toggle('Walk around', 'walk', (on) => { if (!on) stopWalk(); }),
+        toggle('Talk now and then', 'talk'),
+        toggle('React to what I am doing', 'react'),
+        toggle('React to heat and volume', 'notice'),
+        toggle('Step aside for fullscreen games and videos', 'aside'),
+        toggle('Tell me about my day in the morning', 'brief'),
+        toggle('Tell me when a download finishes', 'arrived'),
+        toggle('Remind me of project tasks', 'project'),
+        toggle('Tell me when a render finishes', 'render'),
+        { label: 'Remind me of uncommitted changes', submenu: [[18, '6 PM'], [20, '8 PM'], [22, '10 PM'], [0, 'Never']].map(([h, label]) => ({ label, type: 'radio', checked: settings.commitAt === h, click: () => { settings.commitAt = h; saveSettings(); } })) },
+        toggle('Dress up for Eid and Bengali New Year', 'festive', () => { feastDay = ''; }),
       ] },
-      toggle('Mochi biral shathe thakbe', 'pet', setPet),
-      toggle('Shob window er upore', 'onTop', applyOnTop),
-      toggle('Kon app e koto somoy ta gunbe', 'times'),
-      toggle('Series er episode mone rakhbe', 'series'),
-      toggle('Copy kora lekha mone rakhbe', 'clips', (on) => { if (!on) copies.clear(); }),
-      { label: 'Keyboard diye daka', submenu: [...Object.entries(HOTKEYS), ['', 'Bondho']].map(([keys, label]) => ({ label, type: 'radio', checked: settings.hotkey === keys, click: () => { const before = settings.hotkey, ok = setHotkey(keys); if (!ok) setHotkey(before); saveSettings(); if (!ok) send('act', { answer: `${label} onno app er kache ache. Onno ekta beche nao.` }); else if (keys) send('act', { answer: `${label} chaplei ami ashbo ⌨️` }); } })) },
-      { label: 'PC chalu hole nije ashbe', type: 'checkbox', checked: app.getLoginItemSettings(startup()).openAtLogin, click: (i) => app.setLoginItemSettings({ ...startup(), openAtLogin: i.checked }) },
+      toggle('Keep Mochi the cat around', 'pet', setPet),
+      toggle('Stay on top of all windows', 'onTop', applyOnTop),
+      toggle('Track time spent per app', 'times'),
+      toggle('Remember series episodes', 'series'),
+      toggle('Remember copied texts', 'clips', (on) => { if (!on) copies.clear(); }),
+      { label: 'Keyboard shortcut to call her', submenu: [...Object.entries(HOTKEYS), ['', 'Off']].map(([keys, label]) => ({ label, type: 'radio', checked: settings.hotkey === keys, click: () => { const before = settings.hotkey, ok = setHotkey(keys); if (!ok) setHotkey(before); saveSettings(); if (!ok) send('act', { answer: `Another app is using ${label}. Please choose a different one.` }); else if (keys) send('act', { answer: `Press ${label} and I will come ⌨️` }); } })) },
+      { label: 'Start with Windows', type: 'checkbox', checked: app.getLoginItemSettings(startup()).openAtLogin, click: (i) => app.setLoginItemSettings({ ...startup(), openAtLogin: i.checked }) },
       line,
-      ...(updater ? [toggle('Notun version ashle jiggesh korbe', 'updates'), { label: `Notun version ache kina dekho (ekhon ${app.getVersion()})`, click: () => tell(() => updater.check(true)) }, line] : []),
-      { label: 'Backup', submenu: [{ label: 'Backup rakho...', click: () => tell(saveBackup) }, { label: 'Backup ferot ano...', click: () => tell(bringBackup) }] },
+      ...(updater ? [toggle('Ask me about new versions', 'updates'), { label: `Check for updates (now ${app.getVersion()})`, click: () => tell(() => updater.check(true)) }, line] : []),
+      { label: 'Backup', submenu: [{ label: 'Save backup...', click: () => tell(saveBackup) }, { label: 'Restore backup...', click: () => tell(bringBackup) }] },
     ] },
-    { label: sleeping ? 'Jagao' : 'Ghumao', click: () => setSleep(!sleeping) },
-    { label: win.isVisible() ? 'Lukao' : 'Dekhao', click: () => { if (aside) aside = {}; if (win.isVisible()) win.hide(); else win.showInactive(); } },
-    { label: 'Bondho koro', click: () => app.quit() },
+    { label: sleeping ? 'Wake up' : 'Sleep', click: () => setSleep(!sleeping) },
+    { label: win.isVisible() ? 'Hide' : 'Show', click: () => { if (aside) aside = {}; if (win.isVisible()) win.hide(); else win.showInactive(); } },
+    { label: 'Quit', click: () => app.quit() },
   ]);
 }
 

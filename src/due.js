@@ -1,9 +1,9 @@
-// The day a task belongs to: "kal report joma" is "report joma" for tomorrow. Days are kept as "2026-12-26".
+// The day a task belongs to: "send report tomorrow" is "send report" for tomorrow. Days are kept as "2026-12-26".
 const { findDate, sayDay } = require('./when');
 const keyOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const dayAt = (key) => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d); };
 const latin = (text) => text.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)); // one letter for one, so places stay the same
-const NONE = /(?:^|\s)(?:tarikh|date|তারিখ) ?(?:nai|nei|bad|chhara|chara|lagbe na|নেই|বাদ|ছাড়া)(?=\s|$)/i;
+const NONE = /(?:^|\s)(?:(?:no|without a?) ?(?:date|day)|remove the date)(?=\s|$)|(?:^|\s)(?:tarikh|date|তারিখ) ?(?:nai|nei|bad|chhara|chara|lagbe na|নেই|বাদ|ছাড়া)(?=\s|$)/i;
 
 // { text, due } with due null for "no day any more" and undefined when no day is named.
 function findDue(text, now) {
@@ -24,7 +24,7 @@ function findDue(text, now) {
     if (!day) return { text };
   } else day = on(date.add);
   const cut = date.match.length + (within ? within[0].length : 0);
-  const rest = `${text.slice(0, start)} ${text.slice(start + cut)}`.replace(/[ \t]+/g, ' ').trim();
+  const rest = `${text.slice(0, start).replace(/ (?:by|due|before|for|on)$/i, '')} ${text.slice(start + cut)}`.replace(/[ \t]+/g, ' ').trim();
   return { text: rest || text, due: keyOf(day) };
 }
 

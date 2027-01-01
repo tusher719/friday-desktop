@@ -3,7 +3,8 @@ const MINUTE = 60 * 1000;
 const { partOfDay, hello } = require('./renderer/hello');
 
 const BREAK_AFTER = 60; // minutes of work without a real pause
-const span = (min) => (min % 60 ? (min > 60 ? `${Math.floor(min / 60)} ghonta ${min % 60} minute` : `${min} minute`) : `${min / 60} ghonta`);
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const span = (min) => [min >= 60 && many(Math.floor(min / 60), 'hour'), (min % 60 || !min) && many(min % 60, 'minute')].filter(Boolean).join(' ');
 const PAUSE = 5 * MINUTE;
 const AWAY = 20 * MINUTE;
 const pick = (list, random) => list[Math.floor(random() * list.length)];
@@ -27,12 +28,12 @@ function createMoments({ random = Math.random } = {}) {
       const d = new Date(now), hour = d.getHours();
       if (birthday && birthday.day === d.getDate() && birthday.month === d.getMonth() + 1) {
         const year = String(d.getFullYear());
-        if (celebrated !== year && cheered !== year) { cheered = year; away = false; return { id: 'birthday', say: 'Happy Birthday!!\nAjker din ta tomar!', mood: 'happy', year }; }
+        if (celebrated !== year && cheered !== year) { cheered = year; away = false; return { id: 'birthday', say: 'Happy birthday!!\nToday is your day!', mood: 'happy', year }; }
       }
-      if (away) { away = false; return { id: 'back', say: pick(['Phire esecho!', 'Kothay chile? Miss korechi!', 'Welcome back!'], random), mood: 'happy' }; }
+      if (away) { away = false; return { id: 'back', say: pick(['You are back!', 'Where were you? I missed you!', 'Welcome back!'], random), mood: 'happy' }; }
       const night = d.toDateString();
-      if (hour < 4 && warned !== night) { warned = night; return { id: 'late', say: 'Onek raat hoyeche... ghumabe na?', mood: 'sleepy' }; }
-      if (breakAfter && working >= breakAfter * MINUTE) { working = 0; return { id: 'break', say: pick([`${span(breakAfter)} hoye gelo! Ektu uthe hato`, 'Pani kheyecho? Ektu break nao', 'Chokh ke ektu aram dao, dure takao'], random), mood: 'happy' }; }
+      if (hour < 4 && warned !== night) { warned = night; return { id: 'late', say: 'It is really late... not sleeping yet?', mood: 'sleepy' }; }
+      if (breakAfter && working >= breakAfter * MINUTE) { working = 0; return { id: 'break', say: pick([`${span(breakAfter)} already! Get up and walk a bit`, 'Had some water? Take a little break', 'Rest your eyes, look into the distance'], random), mood: 'happy' }; }
       return null;
     },
     rested() { working = 0; },

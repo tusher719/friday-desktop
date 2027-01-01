@@ -16,12 +16,12 @@ test('other sentences are left alone', () => {
 });
 test('it still asks first, and nothing happens without a yes', async () => {
   const calls = [], reply = createBrain({ shutdown: async (s) => calls.push(s), act() {} }, {});
-  assert.match(await reply('10 min pore pc bondho koro'), /^10 minute pore \(.+\) PC bondho korbo\?/);
+  assert.match(await reply('10 min pore pc bondho koro'), /^Shut down the PC in 10 minutes \(.+\)\?/);
   await reply('na'); assert.deepStrictEqual(calls, []);
-  assert.match(await reply('protidin raat 11 tay pc bondho koro'), /Protidin/);
+  assert.match(await reply('protidin raat 11 tay pc bondho koro'), /every day/);
   await reply('ha'); assert.deepStrictEqual(calls, []);
   await reply('90 min pore pc bondho koro');
-  assert.match(await reply('ha'), /^1 ghonta 30 minute pore/); assert.ok(calls[0] > 5395 && calls[0] <= 5400);
+  assert.match(await reply('ha'), /in 1 hour 30 minutes/); assert.ok(calls[0] > 5395 && calls[0] <= 5400);
 });
 test('the 2D girl falls with weight too', () => {
   const drop = (height, step, v = [0, 0]) => {

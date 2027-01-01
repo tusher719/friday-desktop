@@ -40,5 +40,5 @@ function createDownloads(dir, { names = lookAt(dir), stat = (n) => fs.stat(path.
   };
 }
 const short = (name, most = 44) => { if (name.length <= most) return name; const ext = path.extname(name).slice(0, 8); return `${name.slice(0, most - ext.length - 3)}...${ext}`; };
-const sayArrived = (list) => (list.length === 1 ? `Download shesh!\n${short(list[0])}` : `${list.length} ta download shesh!\n${list.slice(0, 3).map((n) => short(n)).join('\n')}${list.length > 3 ? `\nar ${list.length - 3} ta` : ''}`);
+const sayArrived = (list) => (list.length === 1 ? `Download finished!\n${short(list[0])}` : `${list.length} downloads finished!\n${list.slice(0, 3).map((n) => short(n)).join('\n')}${list.length > 3 ? `\nand ${list.length - 3} more` : ''}`);
 module.exports = { createDownloads, sayArrived, short };

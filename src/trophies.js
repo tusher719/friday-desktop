@@ -1,23 +1,23 @@
 // Badges for things done together. Counts are kept with the other data on this PC.
 const LIST = [
-  ['visit', 7, 'Protidiner bondhu', '7 din amake chaliyecho'],
-  ['visit', 30, 'Ek masher shathi', '30 din amake chaliyecho'],
-  ['pet', 10, 'Ador er rani', '10 bar mathay haat buliyecho'],
-  ['food', 10, 'Khabar er dosto', '10 bar khaiyecho'],
-  ['rps-win', 5, 'Haat er jadu', 'Rock paper scissors e 5 bar champion'],
-  ['ttt-win', 1, 'Matha khatano', 'Tic-Tac-Toe te amake hariyecho'],
-  ['chess-win', 1, 'Dabar raja', 'Chess e amake hariyecho'],
-  ['memory-win', 3, 'Tukhor matha', 'Memory khelay 3 bar jitecho'],
-  ['word', 10, 'Shobdo-raja', '10 ta shobdo khuje peyecho'],
-  ['found', 5, 'Goyenda', 'Lukochuri te 5 bar khuje peyecho'],
-  ['reminder', 10, 'Kichui bhulo na', '10 ta reminder diyecho'],
-  ['note', 10, 'Lekhok', '10 ta note rekhecho'],
-  ['todo', 10, 'Kajer manush', '10 ta kaj shesh korecho'],
-  ['pomodoro', 1, 'Mon diye kaj', 'Prothom Pomodoro shesh korecho'],
-  ['pomodoro', 20, 'Kajer raja', '20 ta Pomodoro shesh korecho'],
-  ['music', 5, 'Nacher shathi', '5 bar gaan e eksathe nechechi'],
-  ['late', 1, 'Raat jaga pakhi', 'Raat 12 ta-r pore o chilam'],
-  ['birthday', 1, 'Jonmodin', 'Tomar jonmodin eksathe'],
+  ['visit', 7, 'Daily companion', 'Started me on 7 days'],
+  ['visit', 30, 'One month together', 'Started me on 30 days'],
+  ['pet', 10, 'Queen of cuddles', 'Patted my head 10 times'],
+  ['food', 10, 'Snack buddy', 'Fed me 10 times'],
+  ['rps-win', 5, 'Magic hands', 'Won rock paper scissors 5 times'],
+  ['ttt-win', 1, 'Big thinker', 'Beat me at tic-tac-toe'],
+  ['chess-win', 1, 'Chess champion', 'Beat me at chess'],
+  ['memory-win', 3, 'Sharp memory', 'Won the memory game 3 times'],
+  ['word', 10, 'Word wizard', 'Solved 10 words'],
+  ['found', 5, 'Detective', 'Found me 5 times in hide and seek'],
+  ['reminder', 10, 'Never forgets', 'Set 10 reminders'],
+  ['note', 10, 'Writer', 'Saved 10 notes'],
+  ['todo', 10, 'Hard worker', 'Finished 10 tasks'],
+  ['pomodoro', 1, 'Focused', 'Finished the first Pomodoro'],
+  ['pomodoro', 20, 'Master of focus', 'Finished 20 Pomodoros'],
+  ['music', 5, 'Dance partner', 'Danced together to 5 songs'],
+  ['late', 1, 'Night owl', 'Stayed up past midnight'],
+  ['birthday', 1, 'Birthday', 'Celebrated your birthday together'],
 ].map(([what, need, name, how]) => ({ what, need, name, how }));
 
 function createTrophies(store) {
@@ -41,7 +41,7 @@ function createTrophies(store) {
       return { more, badges: LIST.filter(has).length - had };
     },
     summary: () => `${LIST.filter(has).length} / ${LIST.length}`,
-    describe: () => `Achievement: ${LIST.filter(has).length} / ${LIST.length}\n${LIST.map((t) => (has(t) ? `✓ ${t.name}` : `- ${t.name}: ${t.how} (${counts[t.what] || 0}/${t.need})`)).join('\n')}`,
+    describe: () => `Achievements: ${LIST.filter(has).length} / ${LIST.length}\n${LIST.map((t) => (has(t) ? `✓ ${t.name}` : `- ${t.name}: ${t.how} (${counts[t.what] || 0}/${t.need})`)).join('\n')}`,
   };
 }
 module.exports = { createTrophies, LIST };

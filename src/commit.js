@@ -139,5 +139,5 @@ async function describe(dir) {
 async function waiting(dir) {
   try { return (await git(dir, ['status', '--porcelain=v1', '-z', '--no-renames', '--ignore-submodules'])).split('\0').filter(Boolean).length; } catch { return null; }
 }
-const WHY = { nogit: 'Ei PC te git pelam na.', norepo: 'Ei folder e git nei. Age "git init" korte hobe.', clean: 'Notun kono bodol nei, shob commit kora.' };
+const WHY = { nogit: 'Git is not installed on this PC.', norepo: 'This folder has no git. Run "git init" in it first.', clean: 'No new changes, everything is committed.' };
 module.exports = { compose, describe, waiting, readDiff, readNames, WHY };

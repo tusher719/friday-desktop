@@ -4,10 +4,10 @@ const fs = require('fs/promises');
 const path = require('path');
 
 const KINDS = {
-  Chobi: 'jpg jpeg png gif webp avif bmp heic',
-  Document: 'pdf doc docx txt rtf odt ppt pptx xls xlsx csv',
-  Video: 'mp4 mkv mov avi webm',
-  Gaan: 'mp3 wav m4a flac ogg aac',
+  Pictures: 'jpg jpeg png gif webp avif bmp heic',
+  Documents: 'pdf doc docx txt rtf odt ppt pptx xls xlsx csv',
+  Videos: 'mp4 mkv mov avi webm',
+  Music: 'mp3 wav m4a flac ogg aac',
   Zip: 'zip rar 7z',
 };
 const FOLDER = Object.fromEntries(Object.entries(KINDS).flatMap(([folder, kinds]) => kinds.split(' ').map((k) => [`.${k}`, folder])));
@@ -16,9 +16,9 @@ const FOLDER = Object.fromEntries(Object.entries(KINDS).flatMap(([folder, kinds]
 const INSTALLER = /\.msi$|(?:setup|install).*\.exe$/i;
 async function plan(dir, { downloads = false, installers = downloads, now = Date.now() } = {}) {
   const list = await fs.readdir(dir, { withFileTypes: true });
-  const names = new Set(list.map((f) => f.name)), order = [...Object.keys(KINDS), 'Installer'];
+  const names = new Set(list.map((f) => f.name)), order = [...Object.keys(KINDS), 'Installers'];
   const files = list.filter((f) => f.isFile() && !/^(?:~\$|\.)/.test(f.name))
-    .map((f) => ({ name: f.name, folder: FOLDER[path.extname(f.name).toLowerCase()] || (installers && INSTALLER.test(f.name) ? 'Installer' : null) }))
+    .map((f) => ({ name: f.name, folder: FOLDER[path.extname(f.name).toLowerCase()] || (installers && INSTALLER.test(f.name) ? 'Installers' : null) }))
     .filter((f) => f.folder && !names.has(`${f.name}.part`) && !names.has(`${f.name}.crdownload`));
   const settled = downloads ? await Promise.all(files.map((f) => fs.stat(path.join(dir, f.name)).then((s) => s.size > 0 && now - Math.max(s.mtimeMs, s.birthtimeMs) > FRESH, () => false))) : null;
   return files.filter((_, i) => !settled || settled[i]).sort((a, b) => order.indexOf(a.folder) - order.indexOf(b.folder) || a.name.localeCompare(b.name));
@@ -63,8 +63,8 @@ async function untidy({ dir, moves, made }) {
 const low = (dir) => path.resolve(dir).toLowerCase();
 function refuse(dir, { own = [], whole = [] }) {
   const d = low(dir), inside = (o) => { const r = path.relative(low(o), d); return r === '' || (!r.startsWith('..') && !path.isAbsolute(r)); };
-  if (own.filter(Boolean).some(inside)) return 'Eta Windows ba app er nijer folder. File shorale PC te jhamela hobe, tai eta gochabo na.';
-  if (whole.filter(Boolean).some((w) => low(w) === d)) return 'Eta puro drive ba user folder. Er bhitorer kono folder beche nao.';
+  if (own.filter(Boolean).some(inside)) return 'This folder belongs to Windows or an app. Moving its files would break things, so I will not tidy it.';
+  if (whole.filter(Boolean).some((w) => low(w) === d)) return 'This is a whole drive or a user folder. Please choose a folder inside it.';
   return null;
 }
 // Files of a project belong next to each other: worth a warning.

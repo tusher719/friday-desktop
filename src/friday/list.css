@@ -112,3 +112,6 @@ nav button .icon { margin-right: 4px; width: 1.15em; height: 1.15em; vertical-al
 #pick:hover:enabled { background: var(--accent2); }
 #place.hidden, #note.hidden { display: none; }
 #place + #note { margin: 0 12px 6px; padding: 6px 12px; border-radius: 12px; background: var(--note); color: var(--notetext); }
+/* Four tabs with a number each have to fit beside one another. */
+nav.four button { padding: 5px 2px; font-size: 12px; }
+nav.four button .icon { margin-right: 2px; }

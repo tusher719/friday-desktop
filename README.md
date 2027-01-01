@@ -1,81 +1,84 @@
 # Friday
 
-Friday ekta chhoto 3D meye je tomar Windows desktop e thake: hate, boshe, ghumay, gaan shunle nache, ar tomar chhoto kaj kore dey. Shathe thake Mochi, or komla biral.
+Friday is a cute 3D friend who lives on your Windows desktop. She walks, sits on your windows, sleeps, dances when you play music, and helps with small everyday tasks. Mochi, her orange cat, comes along.
 
-*Friday is a cute 3D friend who lives on your Windows desktop and helps with small tasks. She speaks Banglish. [English guide](#english) below.*
+No account, no AI service, no tracking. Free and open source.
 
-<img src="docs/friday.png" width="300" alt="Friday ar Mochi">
+<img src="docs/friday.png" width="300" alt="Friday with her arms spread, and Mochi the cat sitting beside her">
+
+## Features
+
+- **Tasks, notes and reminders**, including repeating ones ("every 2 hours from 9 am to 10 pm")
+- **Timers, a stopwatch and Pomodoro**
+- **Find files and projects** by name
+- **Tidy up** the desktop, Downloads or any folder. You see the list first, and it can be undone
+- **Free up space, shrink pictures and zip files**
+- **Control the PC:** open and close apps, volume, brightness, music, screenshots
+- **For developers:** a project book, commit message suggestions, and reminders about uncommitted changes
+- **Games:** chess, tic-tac-toe, memory, a word game, rock paper scissors, hide and seek
+- **Just for fun:** outfits, moods, snacks, achievements, and a cat to play ball with
+
+<img src="docs/popup.png" width="720" alt="The task list, the day, games, the calculator and other popups">
 
 ## Install
 
-1. [Releases](https://github.com/tusher719/friday-desktop/releases/latest) page e jao.
-2. `Friday-Setup-....exe` download koro.
-3. File ta te double click koro. Install hoye Friday nije chalu hobe.
+You need Windows 10 or 11 (64-bit) and about 500 MB of free space.
 
-Windows "Windows protected your PC" dekhate pare, karon installer e kena signature nei. File ta ei page theke namano hole **More info > Run anyway** chapo.
+1. Go to the [latest release](https://github.com/tusher719/friday-desktop/releases/latest).
+2. Download `Friday-Setup-....exe`.
+3. Double-click the file. Friday installs and starts by herself.
 
-**Lagbe:** Windows 10 ba 11 (64-bit), pray 500 MB khali jayga.
+Windows may show "Windows protected your PC", because the installer has no paid signature. If you downloaded it from this page, choose **More info > Run anyway**.
 
-## Kivabe use korbe
+## How to use
 
-| Ki korbe | Ki hobe |
+| Do this | And this happens |
 | --- | --- |
-| Friday ke click | Chat khule |
-| Right-click | Shob option er menu |
-| Dhore tano | Onno jaygay niye jao, chhure o dite paro |
-| Mathay mouse bulao | Ador |
-| `Ctrl + Alt + F` | Jekono jayga theke Friday ke dako |
+| Click Friday | The chat opens |
+| Right-click her | The menu with everything she can do |
+| Drag her | She moves. You can even throw her |
+| Stroke her head | She likes that |
+| `Ctrl + Alt + F` | Calls her from anywhere |
 
-Chat e likho, jemon:
+Type in the chat what you need:
 
-- `10 min pore pani khabo mone koriyo`
-- `protidin 10 tay osudh mone koriyo`
-- `kaj: report lekha` ar `kajer list`
-- `5 min timer`
-- `file khojo: report`
-- `download gochao` (age dekhabe, tumi button chaple tobei shorabe)
-- `chrome kholo`, `volume 40`, `porer gaan`
-- `chess kheli`, `mochi r shathe ball kheli`
-- `good night`
+| Type | What she does |
+| --- | --- |
+| `remind me to drink water in 10 minutes` | Reminds you once |
+| `remind me every day at 10 am to take vitamins` | Reminds you every day |
+| `task: send the report tomorrow` | Adds a task for that day |
+| `set a timer for 5 minutes` | Rings when it is over |
+| `find file report` | Looks for it by name |
+| `tidy downloads` | Shows what she would move, then waits for you |
+| `open chrome`, `volume 40`, `next song` | Controls the PC |
+| `what is 15% of 800` | Does the maths |
+| `play chess`, `play ball with mochi` | Plays with you |
+| `good night` | Goes to sleep |
 
-Puro list er jonno chat e `help` likho.
+Type `help` for the full list. Friday matches fixed phrases and is not an AI, so other wordings may not work. She also understands Bangla, in Bangla script or Latin letters; her answers are in English.
 
-<img src="docs/popup.png" width="720" alt="Kajer list, khela, calculator ar onno popup">
+**Start with Windows:** right-click > Settings > Start with Windows.
 
-**PC chalu hole nije ashuk:** right-click > Setting > PC chalu hole nije ashbe.
+## Updates
 
-## Update
+When there is a new version, Friday asks whether you want it. Nothing is downloaded until you say yes, and your tasks, notes and settings stay as they are.
 
-Notun version ashle Friday jiggesh korbe update korbe kina.
+To check yourself: right-click > Settings > Check for updates. You can turn the question off in the same menu.
 
-- **Update koro:** nije namiye, install kore abar chalu hobe. Tomar kaj, note, reminder ar setting thik thakbe.
-- **Ekhon na:** kichu bodlabe na, ar oi version er kotha abar nije tulbe na.
+## Privacy
 
-Nije dekhte: right-click > Setting > Notun version ache kina dekho. Oikhanei nije theke jiggesh kora bondho kora jay.
+- Your tasks, notes, reminders and settings stay on your PC, in `%APPDATA%\Desktop Assistant`.
+- Friday goes online by herself only to ask GitHub whether there is a new version.
+- When you ask for the weather, the name of your town goes to [Open-Meteo](https://open-meteo.com).
+- To react to what you do, she looks at which app is open. She also remembers copied text until she closes. Both can be turned off in Settings.
 
-## Tomar tottho
+## Uninstall
 
-- Kaj, note, reminder ar setting shudhu tomar PC te thake: `%APPDATA%\Desktop Assistant`. Kono account lage na, ar kono AI nei.
-- Friday nije internet e jay shudhu GitHub e notun version ache kina dekhte. Weather jiggesh korle tokhon Open-Meteo te jay.
-- React korar jonno Friday kon app khola ta dekhe, ar copy kora lekha app khola thaka porjonto mone rakhe. Duitai Setting theke bondho kora jay.
+Right-click > Quit, then Windows Settings > Apps > Friday > Uninstall. Your tasks and notes are kept. To remove them too, delete the folder `%APPDATA%\Desktop Assistant`.
 
-## Bondho ba uninstall
+## Run from source
 
-Bondho: right-click > Bondho koro. Uninstall: Windows Settings > Apps > Friday. Tomar kaj ar note tokhono theke jay; segulo o muchte chaile `%APPDATA%\Desktop Assistant` folder ta delete koro.
-
-## English
-
-**Install:** download `Friday-Setup-....exe` from [Releases](https://github.com/tusher719/friday-desktop/releases/latest) and run it. The installer is not signed, so Windows may warn you; choose **More info > Run anyway**.
-
-**Use:** click Friday to chat, right-click for the menu, drag to move her, and type `help` in the chat for everything she understands.
-
-**Update:** when a new version is out she asks first. Nothing is downloaded unless you choose **Update koro** (update); **Ekhon na** means not now.
-
-**Privacy:** your data stays on your PC. Friday only goes online to look for a new version on GitHub, and to Open-Meteo when you ask for the weather.
-
-## Code theke chalano
-
-[Node.js 22](https://nodejs.org) ba notun lagbe.
+You need Windows, [Git](https://git-scm.com) and [Node.js 22](https://nodejs.org) or newer.
 
 ```
 git clone https://github.com/tusher719/friday-desktop.git
@@ -84,18 +87,20 @@ npm install
 npm start
 ```
 
-Test: `npm test`. Code theke chalale update er kotha jiggesh kore na, `git pull` dao.
+Run the tests with `npm test`. A copy from source does not offer updates; use `git pull`.
 
-**Notun version chhara:** `package.json` ar `package-lock.json` er version barao (`npm version 1.1.0 --no-git-tag-version`), `NOTES.md` e ki notun ta lekho, commit ar `git push` koro. GitHub test kore installer baniye dekhe; Actions page e shobuj hole `git tag v1.1.0` ar `git push origin v1.1.0` dao, tokhon release hoy.
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is organised and how a release is made. For security problems, see [SECURITY.md](SECURITY.md).
 
 ## Credits
 
-- 3D model: Sendagaya Shino, VRoid Project (pixiv), bodlano hoyeche. License e bodlano ar onnoke deya allowed.
-- [Electron](https://www.electronjs.org), [three.js](https://threejs.org), [three-vrm](https://github.com/pixiv/three-vrm), [Koffi](https://koffi.dev) (MIT)
-- Weather: [Open-Meteo](https://open-meteo.com)
+- 3D model: Sendagaya Shino by the VRoid Project (pixiv), modified. Its terms allow changing it and passing it on.
+- [Electron](https://www.electronjs.org), [three.js](https://threejs.org), [three-vrm](https://github.com/pixiv/three-vrm) and [Koffi](https://koffi.dev), all MIT
+- Weather data: [Open-Meteo](https://open-meteo.com)
 
 ## License
 
-Friday r code [MIT license](LICENSE) e: je keu use, bodlano ar share korte parbe, shudhu license er lekha ta shathe rakhte hobe. 3D model (`src/friday/assets/shino.vrm`) MIT te pore na, seta VRoid Project er nijer license e.
+The code is under the [MIT license](LICENSE): anyone may use, change and share it, as long as the license text stays with it.
 
-*The code is under the [MIT license](LICENSE). The 3D model is not; it stays under the VRoid Project's own terms.*
+The 3D model (`src/friday/assets/shino.vrm`) is not under the MIT license. It stays under the VRoid Project's own terms.

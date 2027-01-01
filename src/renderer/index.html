@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
@@ -11,18 +11,18 @@
 </head>
 <body>
 <section id="chat" class="hit hidden" aria-label="Chat">
-  <header><span class="face"></span><div><b>Friday</b><small id="status">Tomar pashei achi</small></div><button id="close" aria-label="Chat bondho koro">×</button></header>
+  <header><span class="face"></span><div><b>Friday</b><small id="status">Always by your side</small></div><button id="close" aria-label="Close chat">×</button></header>
   <div id="log" role="log"></div>
   <div id="chips">
     <button id="sorry" class="hidden">sorry</button>
     <div id="bar">
-      <button data-ask="kajer list"><i data-icon="list"></i>Kaj</button>
-      <button data-ask="cholo kheli"><i data-icon="pad"></i>Khela</button>
-      <button data-ask="download gochao"><i data-icon="tidy"></i>Gochano</button>
-      <button data-ask="screenshot nao"><i data-icon="camera"></i>Screenshot</button>
+      <button data-ask="task list"><i data-icon="list"></i>Tasks</button>
+      <button data-ask="play a game"><i data-icon="pad"></i>Games</button>
+      <button data-ask="tidy downloads"><i data-icon="tidy"></i>Tidy up</button>
+      <button data-ask="take a screenshot"><i data-icon="camera"></i>Screenshot</button>
     </div>
   </div>
-  <form id="form"><input id="input" autocomplete="off" maxlength="500" placeholder="Kichu bolo..." aria-label="Message"><button aria-label="Pathao"><i data-icon="send"></i></button></form>
+  <form id="form"><input id="input" autocomplete="off" maxlength="500" placeholder="Say something..." aria-label="Message"><button aria-label="Send"><i data-icon="send"></i></button></form>
 </section>
 <div id="bubble" class="hidden" role="status"></div>
 <div id="girl" class="hit" aria-label="Assistant">

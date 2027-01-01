@@ -9,7 +9,7 @@ const n = (count, load) => Array(count).fill(load);
 test('the end of a long render is told once', () => {
   assert.deepEqual(play([...n(100, 6), ...n(20, 0.1)]), [{ name: 'After Effects', ms: 300e3 }]);
   assert.equal(play([...n(50, 6), 0.2, 0.2, ...n(50, 6), ...n(9, 0)]).length, 1);
-  assert.equal(sayRender({ name: 'Maya', ms: 3725e3 }), 'Maya er kaj shesh! 1 ghonta 2 minute legeche');
+  assert.equal(sayRender({ name: 'Maya', ms: 3725e3 }), 'Maya is done! It took 1 hour 2 minutes');
 });
 test('work by hand and short exports are not renders', () => {
   assert.deepEqual(play(Array.from({ length: 200 }, (_, i) => (i % 6 < 3 ? 4 : 0.2))), []);

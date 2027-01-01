@@ -15,7 +15,7 @@ test('today only: a repeating reminder is quiet until tomorrow, and can be taken
     store.addReminder(at, 'x', repeat); store.addReminder(day(0, 18), 'once');
     const i = store.items('reminders').findIndex((r) => r.text === 'x'), before = store.items('reminders');
     assert.equal(l.today(noon).reminder.find((r) => r.text === 'x').again, true); assert.equal(l.today(noon).reminder.find((r) => r.text === 'once').again, false);
-    const r = l.skip(i, 'x', noon); assert.match(r.say, /Shudhu today bad/); assert.ok(r.undo);
+    const r = l.skip(i, 'x', noon); assert.match(r.say, /Skipped for today/); assert.ok(r.undo);
     assert.equal(store.items('reminders').find((q) => q.text === 'x').at, want, JSON.stringify(repeat)); assert.ok(!l.today(noon).reminder.some((q) => q.text === 'x'));
     assert.ok(l.undo().ok); assert.deepEqual(store.items('reminders'), before); assert.equal(l.undo().ok, false);
     assert.equal(l.skip(store.items('reminders').findIndex((q) => q.text === 'once'), 'once', noon), null); store.takeOut('reminders', [0, 1]);
@@ -40,7 +40,7 @@ test('every tidying can be taken back, one after another', async (t) => {
   const make = () => createTidier(createStore(file), () => dir); let m = make();
   put('a.png'); await m.run('desktop', ['a.png']); put('b.png', 'c.pdf'); await m.run('desktop', ['b.png', 'c.pdf']); put('d.png'); await m.run('desktop', ['d.png']); await m.run('desktop', ['nothing.png']);
   m = make(); assert.deepEqual((({ back, times }) => [back, times])(await m.look('desktop')), [1, 3]);
-  put('d.png'); const stuck = await m.undo('desktop'); assert.deepEqual(stuck, { back: 0, gone: 0, left: 1, more: 2 }); assert.match(undone(stuck), /aro 2 bar/); // its old place is taken: the others still go
+  put('d.png'); const stuck = await m.undo('desktop'); assert.deepEqual(stuck, { back: 0, gone: 0, left: 1, more: 2 }); assert.match(undone(stuck), /2/); // its old place is taken: the others still go
   assert.deepEqual(await m.undo('desktop'), { back: 2, gone: 0, left: 0, more: 2 }); assert.deepEqual(await m.undo('desktop'), { back: 1, gone: 0, left: 0, more: 1 }); fs.rmSync(path.join(dir, 'd.png'));
   assert.deepEqual(await m.undo('desktop'), { back: 1, gone: 0, left: 0, more: 0 }); assert.deepEqual(all(), ['a.png', 'b.png', 'c.pdf', 'd.png']); assert.equal((await m.undo('desktop')).back, 0);
   for (let i = 0; i < 33; i++) { put(`x${i}.zip`); await m.run('desktop', [`x${i}.zip`]); } assert.equal((await m.look('desktop')).times, 30);

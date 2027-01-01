@@ -18,7 +18,7 @@ test('its day is told once, also when the PC was off', (t) => {
   const b = createProjects(createStore(path.join(temp(t), 'd.json'))), p = b.add('Shop');
   b.setLangs(p.id, 'PHP'); b.setStart(p.id, 'tomorrow', now); b.addTask(p.id, 'cart 28 december', now);
   assert.deepEqual(b.due(now), []);
-  assert.deepEqual(b.due(now + DAY), ['Shop project today shuru korar kotha (PHP diye)']); assert.deepEqual(b.due(now + DAY), []);
+  assert.deepEqual(b.due(now + DAY), ['Shop project: planned to start today (with PHP)']); assert.deepEqual(b.due(now + DAY), []);
   assert.deepEqual(b.due(now + 4 * DAY), ['Shop: cart']); assert.deepEqual(b.due(now + 5 * DAY), []);
 });
 test('an editor window tells the project', () => {
@@ -30,7 +30,7 @@ test('working in a project is told after a moment and not again for hours', (t) 
   const b = createProjects(createStore(path.join(temp(t), 'd.json'))), p = b.add('shop'), title = 'a.js - shop - Visual Studio Code';
   b.addTask(p.id, 'cart', now); b.setLangs(p.id, 'React');
   const four = (at) => [0, 1, 2, 3].map(() => b.working(title, at));
-  assert.deepEqual(four(now), [null, null, null, 'shop: 1 ta kaj baki\ncart\nReact diye']);
+  assert.deepEqual(four(now), [null, null, null, 'shop: 1 task left\ncart\nwith React']);
   assert.equal(b.last().id, p.id); b.working(null, now); assert.ok(four(now + 3600e3).every((x) => !x)); b.working(null, now); assert.ok(four(now + 5 * 3600e3)[3]);
 });
 test('words in the chat', () => {
@@ -72,6 +72,6 @@ test('projects go along in a backup, and one that is here stays', (t) => {
   const backup = require('../src/backup'), a = createStore(path.join(temp(t), 'a.json')), b = createStore(path.join(temp(t), 'b.json')), pa = createProjects(a), pb = createProjects(b);
   pa.add('Shop'); pa.addTask(1, 'cart tomorrow', now); pa.setLangs(1, 'React'); pa.add('Blog'); pb.add('blog'); pb.addTask(1, 'mine', now);
   const data = backup.unpack(backup.pack(a, now));
-  assert.equal(backup.say(backup.bring(b, data, now)), '1 ta project'); assert.equal(backup.say(backup.bring(b, data, now)), '');
+  assert.equal(backup.say(backup.bring(b, data, now)), '1 project'); assert.equal(backup.say(backup.bring(b, data, now)), '');
   assert.deepEqual(pb.all().map((p) => [p.id, p.name, p.tasks.map((x) => x.text)]), [[1, 'blog', ['mine']], [2, 'Shop', ['cart']]]); assert.equal(pb.find('shop').tasks[0].due, '2026-12-27');
 });

@@ -15,13 +15,13 @@ test('timers: words, ringing once, stopping', async (t) => {
   for (const [text, seconds, label] of [['5 min timer', 300], ['timer 10', 600], ['1 ghonta 30 min timer', 5400], ['৫ মিনিট টাইমার', 300], ['cha er jonno 3 min timer', 180, 'cha'], ['90 sec timer dao', 90]])
     assert.deepEqual(parse(text, now), { type: 'timer', seconds, ...(label ? { label } : {}) }, text);
   for (const [text, type] of [['timer bondho koro', 'timer-stop'], ['timer koto baki', 'timer-left'], ['0 min timer', 'timer-help'], ['kaj: timer kena', 'todo'], ['youtube e timer khojo', 'search'], ['gaan bondho koro', 'media']]) assert.equal(parse(text, now).type, type, text);
-  assert.deepEqual([sayLeft(272e3), sayLeft(3845e3), sayLeft(-5), sayLength(5400)], ['4:32', '1:04:05', '0:00', '1 ghonta 30 minute']);
+  assert.deepEqual([sayLeft(272e3), sayLeft(3845e3), sayLeft(-5), sayLength(5400)], ['4:32', '1:04:05', '0:00', '1 hour 30 minutes']);
   const { store, l } = make(t), ask = createBrain({ lists: l }, store);
-  l.timer({ seconds: 300, label: 'cha' }, now); assert.equal(l.all(now).reminder[0].ends, now + 300e3); assert.doesNotMatch(l.brief(now).say, /reminder,|1 ta reminder/);
+  l.timer({ seconds: 300, label: 'cha' }, now); assert.equal(l.all(now).reminder[0].ends, now + 300e3); assert.doesNotMatch(l.brief(now).say, /\d reminder/);
   assert.equal(store.takeDue(now + 299e3).length, 0); assert.deepEqual(store.takeDue(now + 300e3), [{ at: now + 300e3, text: 'Cha 5 minute timer', timer: true }]); assert.equal(store.items('reminders').length, 0);
   store.addReminder(Date.now() + 9e6, 'meeting');
-  assert.match(await ask('5 min timer'), /5 minute por/); assert.match(await ask('timer koto baki'), /ar (5:00|4:59)/); assert.match(await ask('timer bondho'), /bondho korlam/);
-  assert.deepEqual(store.items('reminders').map((r) => r.text), ['meeting']); assert.match(await ask('timer koto baki'), /Kono timer/);
+  assert.match(await ask('5 min timer'), /in 5 minutes/); assert.match(await ask('timer koto baki'), /(5:00|4:59) left/); assert.match(await ask('timer bondho'), /Stopped the timer/);
+  assert.deepEqual(store.items('reminders').map((r) => r.text), ['meeting']); assert.match(await ask('timer koto baki'), /No timer/);
   assert.ok(l.add('reminder', '5 min timer').ok); assert.equal(l.timers().length, 1);
 });
 test('a task for a day comes up on that day', (t) => {
@@ -40,7 +40,7 @@ test('a backup goes to another PC and adds only what is missing', (t) => {
   a.l.add('todo', 'kal report', now); a.l.add('todo', 'bazar', now); a.l.tick(1, true); a.store.addNote('n1\nn2'); a.store.addReminder(at(24, 10), 'old'); a.store.addReminder(at(24, 9), 'oshudh', 'day'); a.store.addReminder(at(30, 9), 'meeting'); a.l.timer({ seconds: 60 }, now);
   const data = backup.unpack(backup.pack(a.store, now));
   b.store.addNote('mine'); b.l.add('todo', 'bazar', now);
-  assert.equal(backup.say(backup.bring(b.store, data, now)), '1 ta kaj, 2 ta reminder, 1 ta note');
+  assert.equal(backup.say(backup.bring(b.store, data, now)), '1 task, 2 reminders, 1 note');
   assert.deepEqual(b.store.items('reminders'), [{ text: 'oshudh', at: at(26, 9), repeat: 'day' }, { text: 'meeting', at: at(30, 9) }]);
   assert.deepEqual([b.store.items('todos').map((x) => [x.text, x.due]), b.store.items('notes').map((x) => x.text)], [[['bazar', undefined], ['report', '2026-12-26']], ['mine', 'n1\nn2']]);
   assert.equal(backup.say(backup.bring(b.store, data, now)), '');

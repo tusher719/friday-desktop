@@ -27,47 +27,47 @@ function fearOf(high, before = 0) {
 
 // Picked up: the 1st time, the 2nd and 3rd, the 4th to 6th, and after that.
 const LIFTED = [
-  ['Are! Kothay niye jaccho?', 'Oi oi, ami urchi!', 'Eta ki holo?! Pa matite nai!', 'Hihi, kole nile naki?'],
-  ['Abar?!', 'Abar uthale? Ekta ticket dao tahole!', 'Accha, ebar kothay jacchi?', 'Ami ki lift naki?', 'Aste dhoro, jama kuchke jabe!', 'Tumi amake chharbe na, na?'],
-  ['Ei niye koybar holo bolo to?', 'Amar o to kaj ache!', 'Hatte dao na amake...', 'Ami putul na kintu!', 'Uff, abar shei hawa!', 'Pa duita to beshi kaj korte parche na', 'Mochi dekhche, lojja lage!'],
-  ['Gune rakhchi kintu! Onek bar holo', 'Ami ekhon pakhi hoye gechi', 'Pilot er license niye nei tahole', 'Haat betha kore na tomar?', 'Accha tolo, ar ki korbo...', 'Matir shathe amar dekha-i hoy na!', 'Er cheye ekta jhulna kine dao!', 'Tumi ki gym korcho amake diye?'],
+  ['Hey! Where are you taking me?', 'Whoa, I am flying!', 'What is this?! My feet are off the ground!', 'Hihi, are you carrying me?'],
+  ['Again?!', 'Up again? Then I want a ticket!', 'Okay, where to this time?', 'Am I an elevator?', 'Careful, you will wrinkle my dress!', 'You will never let me go, will you?'],
+  ['How many times is that now?', 'I have things to do too, you know!', 'Let me walk, please...', 'I am not a doll!', 'Phew, that wind again!', 'My legs are not getting much exercise', 'Mochi is watching, how embarrassing!'],
+  ['I am counting! That is a lot of times', 'I am basically a bird now', 'I should get a pilot licence', 'Does your arm not hurt?', 'Fine, lift me, what can I do...', 'I hardly ever see the ground!', 'Just buy me a swing instead!', 'Am I your gym workout?'],
 ];
 const liftedLines = (n) => LIFTED[n <= 1 ? 0 : n <= 3 ? 1 : n <= 6 ? 2 : 3];
 // While she is held up, by how scared she is.
 const HEIGHT = [
-  ['Ekhan theke bhaloi lage', 'Dol dol duluni...', 'Ekhon namabe?'],
-  ['Ektu beshi upor hoye gelo na?', 'Ei porjonto-i thak, thik ache?', 'Niche takabo na, takabo na...', 'Shokto kore dhoro kintu!', 'Pa kapche ektu...'],
-  ['Onek upor! Namao na please!', 'Haat chhere dio na!', 'Amar buk dhukdhuk korche!', 'Oma, niche shob choto dekhay!', 'Ami uchu jayga bhoy pai!', 'Aste aste namao... please!'],
-  ['AAAAA! Bachao!!', 'Pore jabo! Pore jabo!!', 'Chokh khulbo na! Namao!!', 'Ma go! Eto upor?!', 'Mochi! Amake bachao!!', 'Ar parchi na... NAMAO!', 'Megh chhuye fellam naki?!', 'Ami bhalo meye hoye thakbo, namao!'],
+  ['The view is nice from here', 'Swing, swing...', 'Will you put me down now?'],
+  ['Is this not a bit high?', 'This high and no higher, okay?', 'I will not look down, I will not...', 'Hold me tight, okay?', 'My legs are shaking a little...'],
+  ['So high! Please put me down!', 'Do not let go!', 'My heart is racing!', 'Oh my, everything looks tiny!', 'I am afraid of heights!', 'Slowly, put me down... please!'],
+  ['AAAAA! Help!!', 'I will fall! I will fall!!', 'I am not opening my eyes! Down!!', 'Oh no! How high is this?!', 'Mochi! Save me!!', 'I cannot take it... PUT ME DOWN!', 'Did I just touch a cloud?!', 'I will be good, just put me down!'],
 ];
-const FALLING = ['AAAAAA!!', 'Porchiiii!', 'Naaaa!!', 'Dhoro amake!!'];
-const HARD = ['Uff! Komor ta gelo...', 'Matha ghurche... shob tara dekhchi!', 'Dhopash! Lagse khub', 'Eto upor theke keu fele?!', 'Ami bhangi nai to?', 'Mati, tomake miss korechi...'];
-const RELIEF = ['Uff... matite pa! Bachlam', 'Ar oto upore nio na kintu', 'Buk ta ekhono dhukdhuk korche', 'Mati, ami tomake bhalobashi!', 'Thank you... aste namanor jonno'];
-const CROSS_LIFT = ['Chharo amake! Raag kore achi!', 'Tulle ki raag kombe? Sorry bolo!', 'Namao! Kotha nai tomar shathe', 'Age sorry, tarpor kole!'];
+const FALLING = ['AAAAAA!!', 'Falliiing!', 'Noooo!!', 'Catch me!!'];
+const HARD = ['Ouch! My poor back...', 'My head is spinning... I see stars!', 'Thud! That really hurt', 'Who drops someone from that high?!', 'Am I still in one piece?', 'Ground, I missed you...'];
+const RELIEF = ['Phew... solid ground! Safe', 'Please, never that high again', 'My heart is still racing', 'Ground, I love you!', 'Thank you... for putting me down gently'];
+const CROSS_LIFT = ['Let me go! I am angry!', 'Lifting me will not help! Say sorry!', 'Put me down! I am not talking to you', 'Sorry first, then lifting!'];
 
-const MAD = ['Bas! Ami raag korechi! Sorry na bola porjonto kichu korbo na', 'Onek hoyeche! Ami ar kichu korbo na. Sorry bolo!', 'Barbar chhuro keno?! Jao, kotha nai! Age sorry'];
-const SAY_SORRY = ['Sorry bolo age', 'Ami ekhono raag kore achi...', 'Ekta choto "sorry" o bola jay na?', 'Hatbo na, khelbo na, nachbo na. Sorry bolo!', 'Amake click kore "sorry" likho', 'Ami opekkha korchi...', 'Bhul ta ke korlo? Tumi!', 'Sorry shunle hoyto maaf korbo...'];
-const COOLED = ['Accha... raag ektu komeche. Ar chhuro na kintu', 'Hmm, nije nijei maaf kore dilam. Ebar er moto!', 'Thik ache, bhule gelam. Kintu abar korle...!'];
-const NOT_ENOUGH = ['Ador diye hobe na, sorry bolo', 'Hmm... bhalo lagche, tobu sorry chai', 'Haat shorao! ...accha thak. Kintu sorry bolo'];
+const MAD = ['That is it! I am angry! I do nothing until you say sorry', 'Enough! I am not doing anything. Say sorry!', 'Why do you keep throwing me?! Go away! Say sorry first'];
+const SAY_SORRY = ['Say sorry first', 'I am still angry...', 'Is one little "sorry" too much?', 'No walking, no games, no dancing. Say sorry!', 'Click me and type "sorry"', 'I am waiting...', 'Whose fault was it? Yours!', 'A sorry might change my mind...'];
+const COOLED = ['Okay... I am a bit less angry. No more throwing', 'Hmm, I forgive you. Just this once!', 'Okay, forgotten. But if you do it again...!'];
+const NOT_ENOUGH = ['Petting will not do, say sorry', 'Hmm... that feels nice, but I still want a sorry', 'Hands off! ...okay, stay. But say sorry'];
 
 const OWN_WORDS = {
-  ponder: ['Hmm... aj ki korbo?', 'Megh gulo ki norom hoy?', 'Mochi ki bhabe shara din?', 'Ami ki dekhte lomba hocchi?', 'Dim age na murgi age...', 'Screen er oi pashe ki ache?', 'Kal ki jeno bhulechilam...', 'Chokh bondho korle mouse kothay jay?'],
-  idea: ['Idea!', 'Bujhechi!', 'Thak, pore bhabbo', 'Aha! Mone porche!'],
-  hum: ['La la la~', 'Hatte hatte gaan gai~', 'Aj mon ta bhalo!', 'Ek pa, dui pa...'],
-  cross: ['Hmph! Keu amar shathe khele na!', 'Eto dhulo ke korlo?!', 'Mochi amar kotha shone na!', 'Khide peyeche, tai raag lagche!', 'Icon gulo amar rasta atkay!'],
-  calm: ['...accha, raag shesh', 'Hihi, moja korlam!', 'Thak, ar raag nai'],
-  run: ['Doure ashi!', 'Race lagabe?', 'Dhoro to dekhi!'],
-  climb: ['Upore uthe dekhi!', 'Oi window ta amar!'],
-  ball: ['Mochi, ball khelbi?', 'Khelar shomoy!'],
-  dance: ['Ektu nachi!', 'Amar gaan bajche mathay!', 'Dekho notun step!'],
-  listen: ['Gaan shuni...', 'Ei gaan ta amar priyo', 'Shhh, bhalo part ta ashche'],
-  read: ['Golper boi pori', 'Ar ek pata...'],
-  game: ['Ektu game kheli', 'Level ta par korbo-i!'],
-  social: ['Reel dekhi ektu', 'Shudhu 5 minute...'],
-  design: ['Tomar chobi akchi, norona!', 'Ektu aka-aki kori'],
-  fun: ['Biral keyboard e boshe keno? Mouse pahara dey!', 'Computer er thanda lage keno? Windows khola!', 'Boo! Bhoy pele?', 'Hihi, kichu na!', 'Tumi ki ektu hashbe?', 'Ghure ghure dekhi~'],
-  sit: ['Ektu boshi', 'Pa betha, ektu aram kori'],
-  nap: ['Haaai... ektu ghumai', 'Paanch minute er ghum...'],
+  ponder: ['Hmm... what should I do today?', 'Are clouds soft?', 'What does Mochi think about all day?', 'Am I getting taller?', 'Which came first, the chicken or the egg...', 'What is behind the screen?', 'What did I forget yesterday...', 'Where does the mouse go when I close my eyes?'],
+  idea: ['Idea!', 'I get it!', 'Never mind, later', 'Aha! Now I remember!'],
+  hum: ['La la la~', 'Walking and singing~', 'I feel good today!', 'One step, two steps...'],
+  cross: ['Hmph! Nobody plays with me!', 'Who made all this dust?!', 'Mochi never listens to me!', 'I am hungry, that is why I am grumpy!', 'The icons are in my way!'],
+  calm: ['...okay, I am not angry any more', 'Hihi, just kidding!', 'Fine, no more grumpiness'],
+  run: ['I will go for a run!', 'Want to race?', 'Catch me if you can!'],
+  climb: ['Let me see from up there!', 'That window is mine!'],
+  ball: ['Mochi, want to play ball?', 'Play time!'],
+  dance: ['Time for a little dance!', 'My song is stuck in my head!', 'Look, a new step!'],
+  listen: ['Listening to music...', 'I love this song', 'Shhh, the good part is coming'],
+  read: ['Reading a story', 'Just one more page...'],
+  game: ['A little game', 'I will beat this level!'],
+  social: ['Just watching some videos', 'Only 5 minutes...'],
+  design: ['I am drawing you, hold still!', 'A little sketching'],
+  fun: ['Why do cats sit on keyboards? To guard the mouse!', 'Why was the computer cold? It left its Windows open!', 'Boo! Scared you?', 'Hihi, nothing!', 'Will you smile for me?', 'Looking around~'],
+  sit: ['I will sit for a bit', 'My feet hurt, time to rest'],
+  nap: ['Yawn... a little nap', 'Five minutes of sleep...'],
 };
 
 // What she may do by herself. moves: she changes place. floor: only on the floor.

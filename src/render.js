@@ -34,5 +34,5 @@ function createRenderWatch() {
     busy: () => [...known.values()].some((p) => p.since !== null && p.last - p.since >= LONG),
   };
 }
-const sayRender = ({ name, ms }) => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${name} er kaj shesh! ${h ? `${h} ghonta ` : ''}${m} minute legeche`; };
+const sayRender = ({ name, ms }) => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${name} is done! It took ${h ? `${h} hour${h === 1 ? '' : 's'} ` : ''}${m} minute${m === 1 ? '' : 's'}`; };
 module.exports = { createRenderWatch, sayRender, NAMES };

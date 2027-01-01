@@ -38,7 +38,7 @@ test('a long download counts, an old file that is renamed or put back does not',
   const d = createDownloads('x', { names: async () => list, stat: async (n) => ({ size: 5, birthtimeMs: born[n] ?? t }), now: () => t }), look = async () => { t += 3000; return d.check(); };
   await look(); list = ['big.iso']; await look(); assert.deepStrictEqual(await look(), ['big.iso']);
   t += 60000; list = ['big.iso', 'old2.pdf']; await look(); assert.deepStrictEqual(await look(), []);
-  assert.match(sayArrived(['a.pdf']), /a\.pdf/); assert.match(sayArrived(['a', 'b', 'c', 'd']), /^4 ta .*\nar 1 ta$/s);
+  assert.match(sayArrived(['a.pdf']), /a\.pdf/); assert.match(sayArrived(['a', 'b', 'c', 'd']), /^4 .*\nand 1 more$/s);
   assert.ok(short('x'.repeat(90) + '.pdf').length <= 44 && short('x'.repeat(90) + '.pdf').endsWith('.pdf'));
 });
 test('work mode opens the chosen apps that are not open yet', async () => {
@@ -48,7 +48,7 @@ test('work mode opens the chosen apps that are not open yet', async () => {
   assert.deepStrictEqual(w.chosen().map((a) => a.id), ['c', 'g', 'n']);
   apps.pop(); const r = await w.start();
   assert.deepStrictEqual([opened, r], [['n'], { opened: ['Notepad'], already: ['Google Chrome'], missing: ['Gone'] }]);
-  assert.match(sayWork(r), /Khulchi: Notepad\nAge thekei khola: Google Chrome\nPelam na: Gone/);
+  assert.match(sayWork(r), /Opening: Notepad\nAlready open: Google Chrome\nNot found: Gone/);
   await w.choose('n', false); assert.strictEqual(w.chosen().length, 2);
 });
 test('the sentences for it, and those that are something else', () => {

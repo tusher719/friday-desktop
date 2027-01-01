@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
-<title>Jayga</title>
+<title>Free up space</title>
 <link rel="stylesheet" href="../renderer/theme.css">
 <script src="../renderer/theme.js"></script>
 <script src="../renderer/icons.js"></script>
@@ -12,13 +12,13 @@
 </head>
 <body>
 <main>
-  <header><span id="title">Jayga khali kora</span><button id="close" aria-label="Bondho koro">×</button></header>
+  <header><span id="title">Free up space</span><button id="close" aria-label="Close">×</button></header>
   <div id="drives"></div>
-  <nav role="tablist" class="hidden"><button role="tab" data-tab="big">Boro file</button><button role="tab" data-tab="twice">Duibar thaka</button></nav>
+  <nav role="tablist" class="hidden"><button role="tab" data-tab="big">Big files</button><button role="tab" data-tab="twice">Duplicates</button></nav>
   <p id="note" role="status"></p>
   <ol id="items"></ol>
   <div id="toast" class="hidden" role="status"><span></span></div>
-  <div id="act" class="hidden"><button id="extra">Ekta rekhe baki tik</button><button id="go">Bin e pathao</button></div>
+  <div id="act" class="hidden"><button id="extra">Keep one, tick the rest</button><button id="go">Move to bin</button></div>
 </main>
 <script src="space-view.js"></script>
 </body>

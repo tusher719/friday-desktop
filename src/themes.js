@@ -1,5 +1,5 @@
 // The colours of the chat and the popups. What each one looks like is in renderer/theme.css.
-const THEMES = [['golapi', 'Golapi'], ['lal', 'Lal'], ['komla', 'Komla rong'], ['shobuj', 'Shobuj'], ['akashi', 'Akashi'], ['beguni', 'Beguni'], ['coffee', 'Coffee'], ['raat', 'Raat (kalo)']];
+const THEMES = [['golapi', 'Pink'], ['lal', 'Red'], ['komla', 'Orange'], ['shobuj', 'Green'], ['akashi', 'Blue'], ['beguni', 'Purple'], ['coffee', 'Coffee'], ['raat', 'Dark']];
 const known = (id) => THEMES.some(([t]) => t === id);
 const WORDS = { golapi: 'golapi|pink|গোলাপি', lal: 'lal|red|লাল', komla: 'komla|orange|কমলা', shobuj: 'shobuj|sobuj|green|সবুজ', akashi: 'akashi|nil|neel|blue|আকাশি|নীল', beguni: 'beguni|purple|violet|বেগুনি', coffee: 'coffee|badami|brown|কফি|বাদামি', raat: 'kalo|black|dark|raat|raater|কালো|রাতের' };
 const IS = 'rong|color|colour|theme|mode|রং|রঙ|থিম';

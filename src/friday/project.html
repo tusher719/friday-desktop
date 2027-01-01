@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
-<title>Project khata</title>
+<title>Project book</title>
 <link rel="stylesheet" href="../renderer/theme.css">
 <script src="../renderer/theme.js"></script>
 <script src="../renderer/icons.js"></script>
@@ -12,30 +12,30 @@
 </head>
 <body>
 <main>
-  <header><button id="home" class="hidden" aria-label="Shob project" title="Shob project"><i data-icon="back"></i></button><span id="title">Project khata</span><button id="close" aria-label="Bondho koro">×</button></header>
-  <nav role="tablist" class="hidden"><button role="tab" data-tab="todo">Kaj</button><button role="tab" data-tab="plan">Plan</button><button role="tab" data-tab="open">Chalu</button><button role="tab" data-tab="commit">Commit</button><button role="tab" data-tab="copy">Copy</button></nav>
+  <header><button id="home" class="hidden" aria-label="All projects" title="All projects"><i data-icon="back"></i></button><span id="title">Project book</span><button id="close" aria-label="Close">×</button></header>
+  <nav role="tablist" class="hidden"><button role="tab" data-tab="todo">Tasks</button><button role="tab" data-tab="plan">Plan</button><button role="tab" data-tab="open">Start</button><button role="tab" data-tab="commit">Commit</button><button role="tab" data-tab="copy">Copies</button></nav>
   <div id="open" class="hidden">
     <div id="editors" role="radiogroup" aria-label="Editor"></div>
-    <input id="url" type="text" maxlength="500" spellcheck="false" autocomplete="off" aria-label="Browser e ki khulbe" placeholder="Browser e: localhost:3000">
-    <input id="search" type="text" maxlength="60" spellcheck="false" autocomplete="off" aria-label="Ar kon app" placeholder="Ar kon app? Nam likho...">
+    <input id="url" type="text" maxlength="500" spellcheck="false" autocomplete="off" aria-label="What to open in the browser" placeholder="In the browser: localhost:3000">
+    <input id="search" type="text" maxlength="60" spellcheck="false" autocomplete="off" aria-label="More apps" placeholder="More apps? Type a name...">
   </div>
-  <div id="keep" class="hidden"><button id="keeping" class="tick" role="checkbox" aria-label="Design file er purono copy rakho"></button><div><b>Design file er purono copy rakho</b><small>.ai .psd .aep .prproj .c4d .ma .blend .dwg</small></div></div>
+  <div id="keep" class="hidden"><button id="keeping" class="tick" role="checkbox" aria-label="Keep older copies of design files"></button><div><b>Keep older copies of design files</b><small>.ai .psd .aep .prproj .c4d .ma .blend .dwg</small></div></div>
   <ol id="items"></ol>
   <div id="plan" class="hidden">
-    <div id="place"><i data-icon="folder"></i><div><b></b><small></small></div><button id="pick">Folder bacho</button></div>
-    <label>Kobe shuru korbe<input id="start" type="text" maxlength="60" spellcheck="false" autocomplete="off" placeholder="tomorrow, next friday, 5 january"></label>
-    <label>Kon kon language diye<input id="langs" type="text" maxlength="100" spellcheck="false" autocomplete="off" placeholder="React, Node, MongoDB"></label>
-    <p>Oi din, ar project ta editor e khulle, ami mone koriye debo.</p>
-    <button id="remove"><i data-icon="trash"></i>Khata theke muche dao</button>
+    <div id="place"><i data-icon="folder"></i><div><b></b><small></small></div><button id="pick">Choose folder</button></div>
+    <label>When do you start<input id="start" type="text" maxlength="60" spellcheck="false" autocomplete="off" placeholder="tomorrow, next monday, 5 january"></label>
+    <label>Languages and tools<input id="langs" type="text" maxlength="100" spellcheck="false" autocomplete="off" placeholder="React, Node, MongoDB"></label>
+    <p>I will remind you on that day, and when you open the project in an editor.</p>
+    <button id="remove"><i data-icon="trash"></i>Remove from the book</button>
   </div>
   <div id="commit" class="hidden">
-    <div id="types" role="radiogroup" aria-label="Dhoron"></div>
+    <div id="types" role="radiogroup" aria-label="Type"></div>
     <textarea id="message" spellcheck="false" aria-label="Commit message"></textarea>
     <p id="about"></p>
   </div>
-  <div id="toast" class="hidden" role="status"><span></span><button id="undo" class="hidden">Ferot ano</button></div>
-  <form id="form"><input id="input" type="text" maxlength="500" autocomplete="off"><button aria-label="Rakho">+</button></form>
-  <div id="act" class="hidden"><button id="again">Abar dekho</button><button id="folder">Copy r folder</button><button id="go">Copy koro</button></div>
+  <div id="toast" class="hidden" role="status"><span></span><button id="undo" class="hidden">Undo</button></div>
+  <form id="form"><input id="input" type="text" maxlength="500" autocomplete="off"><button aria-label="Add">+</button></form>
+  <div id="act" class="hidden"><button id="again">Look again</button><button id="folder">Copies folder</button><button id="go">Copy</button></div>
 </main>
 <script src="project-view.js"></script>
 </body>

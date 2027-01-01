@@ -1,7 +1,7 @@
-// Sums typed in the chat: "250 * 12 koto", "15% of 800", "800 er 15%". Returns { value } or null when it is no sum.
+// Sums typed in the chat: "250 * 12", "what is 15% of 800", "800 er 15%". Returns { value } or null when it is no sum.
 function calc(input) {
   let s = String(input).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().trim()
-    .replace(/^(?:hishab|hisab|calculate|calc|হিসাব)\s*(?:koro)?\s*:?\s*/, '').replace(/[?=।]+\s*$/, '')
+    .replace(/^(?:what(?:['’]s| is)|how much is|hishab|hisab|calculate|calc|হিসাব)\s*(?:koro)?\s*:?\s*/, '').replace(/[?=।]+\s*$/, '')
     .replace(/\s*(?:=\s*)?(?:koto|কত)(?:\s+(?:hoy|hobe|হয়|হবে))?\s*$/, '').replace(/[?=।]+\s*$/, '')
     .replace(/(\d),(?=\d)/g, '$1').replace(/\s*(?:taka|tk|৳|টাকা)(?=[\s+\-*/%)]|$)/g, '')
     .replace(/\b(?:plus|jog)\b|যোগ/g, '+').replace(/\b(?:minus|biyog)\b|বিয়োগ/g, '-').replace(/\b(?:gun|into|times)\b|[×✕]|গুণ/g, '*').replace(/\b(?:divided by|bhag|vag)\b|÷|ভাগ/g, '/')
@@ -42,6 +42,6 @@ function sayNumber(v) {
   if (!Number.isFinite(v)) return null;
   const n = Number(v.toPrecision(12));
   if (n && (Math.abs(n) < 1e-6 || Math.abs(n) >= 1e15)) return String(Number(v.toPrecision(6)));
-  return n.toLocaleString('en-IN', { maximumFractionDigits: 6 });
+  return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
 }
 module.exports = { calc, sayNumber };

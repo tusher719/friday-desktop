@@ -1,5 +1,9 @@
-Friday r prothom version.
+Friday now speaks English.
 
-- Desktop e Friday ar Mochi biral
-- Kajer list, reminder, timer, file khoja, folder gochano, khela
-- Notun version ashle jiggesh korbe, tumi "ha" bolle tobei update hobe
+- Everything she says, and every menu and popup, is in English
+- She understands many more English sentences, like "remind me tomorrow morning at 8 to call Mom"
+- Bangla phrases still work, in Bangla script and in Latin letters
+- "What time is it" tells the time again, instead of opening the time popup
+- The word game has new English words
+- New folders made by tidying up are called Pictures, Documents, Videos and Music
+- Your tasks, notes, reminders and settings stay as they are

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
-<title>Khela</title>
+<title>Games</title>
 <link rel="stylesheet" href="../renderer/theme.css">
 <script src="../renderer/theme.js"></script>
 <script src="../renderer/icons.js"></script>
@@ -12,15 +12,15 @@
 </head>
 <body>
 <main>
-  <header><span id="title">Khela</span><button id="close" aria-label="Bondho koro">×</button></header>
-  <nav role="tablist"><button role="tab" data-tab="rps"><i data-icon="scissors"></i>RPS</button><button role="tab" data-tab="ttt"><i data-icon="grid"></i>XO</button><button role="tab" data-tab="memory"><i data-icon="cards"></i>Memory</button><button role="tab" data-tab="word"><i data-icon="letters"></i>Shobdo</button><button role="tab" data-tab="chess"><i data-icon="chess"></i>Chess</button></nav>
+  <header><span id="title">Games</span><button id="close" aria-label="Close">×</button></header>
+  <nav role="tablist"><button role="tab" data-tab="rps"><i data-icon="scissors"></i>RPS</button><button role="tab" data-tab="ttt"><i data-icon="grid"></i>XO</button><button role="tab" data-tab="memory"><i data-icon="cards"></i>Memory</button><button role="tab" data-tab="word"><i data-icon="letters"></i>Word</button><button role="tab" data-tab="chess"><i data-icon="chess"></i>Chess</button></nav>
   <p id="say" role="status"></p>
-  <section data-game="rps"><div id="fight"><div><b id="mine"><i data-icon="ask"></i></b><small>Tumi</small></div><i id="points">0 - 0</i><div><b id="hers"><i data-icon="ask"></i></b><small>Friday</small></div></div><div id="hands"><button data-hand="rock" aria-label="Pathor"><i data-icon="rock"></i></button><button data-hand="paper" aria-label="Kagoj"><i data-icon="paper"></i></button><button data-hand="scissors" aria-label="Kachi"><i data-icon="scissors"></i></button></div></section>
+  <section data-game="rps"><div id="fight"><div><b id="mine"><i data-icon="ask"></i></b><small>You</small></div><i id="points">0 - 0</i><div><b id="hers"><i data-icon="ask"></i></b><small>Friday</small></div></div><div id="hands"><button data-hand="rock" aria-label="Rock"><i data-icon="rock"></i></button><button data-hand="paper" aria-label="Paper"><i data-icon="paper"></i></button><button data-hand="scissors" aria-label="Scissors"><i data-icon="scissors"></i></button></div></section>
   <section data-game="ttt"><div id="cells"></div></section>
   <section data-game="memory"><div id="cards"></div></section>
-  <section data-game="word"><p id="hint"></p><div id="letters"></div><form id="guess"><input id="word" autocomplete="off" maxlength="20" aria-label="Shobdo ta likho" placeholder="Shobdo ta likho..."><button aria-label="Dekho">✓</button></form><div id="wordact"><button id="help">Ekta okkhor bolo</button><button id="skip">Bad dao</button></div></section>
+  <section data-game="word"><p id="hint"></p><div id="letters"></div><form id="guess"><input id="word" autocomplete="off" maxlength="20" aria-label="Type the word" placeholder="Type the word..."><button aria-label="Check">✓</button></form><div id="wordact"><button id="help">Hint</button><button id="skip">Skip</button></div></section>
   <section data-game="chess"><div id="board"></div></section>
-  <footer><button id="again">Notun khela</button></footer>
+  <footer><button id="again">New game</button></footer>
 </main>
 <script src="../renderer/rps.js"></script>
 <script src="../renderer/ttt.js"></script>

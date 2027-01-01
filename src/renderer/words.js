@@ -1,13 +1,18 @@
 // Word game: she mixes up the letters, you make the word. Five words in a round.
 const WORDS = [
-  ['phuchka', 'Tok-jhal, rastar pasher khabar'], ['biral', 'Mochi o eta'], ['chocolate', 'Mishti, Friday r khub priyo'], ['icecream', 'Thanda ar mishti'], ['brishti', 'Akash theke pore'], ['chata', 'Brishtite lage'],
-  ['shapla', 'Bangladesh er jatiyo phul'], ['ilish', 'Padma r mach'], ['golap', 'Lal phul, kanta ache'], ['nodi', 'Pani boye jay'], ['pahar', 'Khub uchu jayga'], ['shomudro', "Cox's Bazar e ache"], ['rickshaw', 'Tin chakar gari'], ['nouka', 'Nodi te chole'],
-  ['chandni', 'Rater narom alo'], ['tara', 'Rater akashe jole'], ['surjo', 'Diner alo dey'], ['pakhi', 'Akashe ore'], ['projapoti', 'Rongin danar poka'], ['haati', 'Boro kan ar shur ache'], ['khorgosh', 'Lomba kan, laf dey'], ['kochchop', 'Khub aste hate'],
-  ['bondhu', 'Friday tomar eta'], ['kolom', 'Lekha jay'], ['school', 'Friday r jama o er'], ['computer', 'Friday ekhane thake'], ['keyboard', 'Ekhon eta diye likhcho'], ['mouse', 'Eta diye Friday ke dhoro'], ['window', 'Friday er upore bose'],
-  ['reminder', 'Friday mone koriye dey'], ['cricket', 'Bat ar ball er khela'], ['football', 'Pa diye khele'], ['guitar', 'Char ba chhoy tar er bajna'], ['gaan', 'Shunle Friday nache'], ['cinema', 'Popcorn niye dekhe'], ['mango', 'Fol er raja, English e'], ['kathal', 'Jatiyo fol'],
-  ['lichu', 'Choto lal-khosha r fol'], ['tormuj', 'Bhitore lal, baire shobuj'], ['biriyani', 'Biye barir khabar'], ['khichuri', 'Brishtir diner khabar'], ['pitha', 'Shiter khabar'], ['kombol', 'Shite gaye dey'], ['ghum', 'Raat hole ashe'],
-  ['shopno', 'Ghumer moddhe dekhe'], ['rongdhonu', 'Shat rong er'], ['boishakh', 'Bangla bochorer prothom mash'], ['dhaka', 'Rajdhani'], ['sylhet', 'Cha bagan er jayga'], ['sundarban', 'Bagh er bari'],
-].filter(([w]) => w.length > 3);
+  ['rain', 'It falls from the clouds'], ['river', 'Water runs through it'], ['ocean', 'Ships cross it'], ['island', 'Land with water all around'], ['mountain', 'You climb it to the top'],
+  ['desert', 'Sand, and very little rain'], ['forest', 'Full of trees'], ['rainbow', 'Seven colours after the rain'], ['moon', 'The soft light of the night'], ['star', 'It twinkles in the night sky'],
+  ['snow', 'White and cold, it falls in winter'], ['umbrella', 'You open it in the rain'], ['garden', 'Flowers grow here'], ['flower', 'Bees love it'], ['butterfly', 'An insect with colourful wings'],
+  ['elephant', 'Big ears and a trunk'], ['rabbit', 'Long ears, and it hops'], ['turtle', 'It walks slowly and carries its house'], ['penguin', 'A bird that swims but cannot fly'], ['kitten', 'A small Mochi'],
+  ['tiger', 'A big cat with stripes'], ['monkey', 'It loves bananas'], ['chocolate', 'Sweet, and Friday loves it'], ['popcorn', 'You eat it at the cinema'], ['banana', 'Long, yellow and sweet'],
+  ['mango', 'The king of fruits'], ['orange', 'A fruit and a colour'], ['lemon', 'Yellow and very sour'], ['noodles', 'Long, and you eat them with a fork or chopsticks'], ['sandwich', 'Something tasty between two slices of bread'],
+  ['cookie', 'It goes well with milk'], ['breakfast', 'The first meal of the day'], ['guitar', 'It usually has six strings'], ['piano', 'It has black and white keys'], ['camera', 'It takes pictures'],
+  ['bicycle', 'Two wheels and no engine'], ['rocket', 'It flies to space'], ['train', 'It runs on rails'], ['airplane', 'It flies above the clouds'], ['pencil', 'You write with it, and you can rub it out'],
+  ['school', 'Friday has an outfit for it'], ['library', 'A quiet place full of books'], ['computer', 'Friday lives here'], ['keyboard', 'You are typing on it'], ['window', 'Friday likes to sit on top of it'],
+  ['mouse', 'Friday chases it'], ['reminder', 'Friday rings you about it'], ['friend', 'What Friday is to you'], ['birthday', 'It comes once a year, with cake'], ['cricket', 'A game with a bat and a ball'],
+  ['football', 'The most popular sport in the world'], ['chess', 'A board game with a king and a queen'], ['pillow', 'Your head rests on it'], ['blanket', 'It keeps you warm in bed'], ['dream', 'You see it while you sleep'],
+  ['holiday', 'No work today'],
+];
 const ROUND = 5;
 
 function createWords(random = Math.random) {

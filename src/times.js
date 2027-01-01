@@ -33,5 +33,5 @@ function createTimes(file) {
   };
   return mine;
 }
-const sayTime = (ms) => { const m = Math.round(ms / 60e3), h = Math.floor(m / 60); return h ? `${h} ghonta${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
+const sayTime = (ms) => { const m = Math.round(ms / 60e3), h = Math.floor(m / 60); return h ? `${h} hour${h === 1 ? '' : 's'}${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
 module.exports = { createTimes, sayTime, nameOf };

@@ -28,5 +28,5 @@ async function copyTo(file, dir) {
   }
   return { why: 'failed' };
 }
-const WHY = { empty: 'Ekta nam to dao', letters: 'Ei nam ta Windows e cholbe na \\ / : * ? " < > | bad dao.', taken: 'Ei name onno ekta file ache. Onno nam dao.', gone: 'File ta ar okhane nei', open: 'Nam bodlate parlam na. Hoyto file ta khola ache.', failed: 'Copy korte parlam na. Jayga ba onumoti nei hoyto.' };
+const WHY = { empty: 'Please type a name', letters: 'Windows does not allow this name. Leave out \\ / : * ? " < > |', taken: 'Another file already has this name. Pick another one.', gone: 'The file is not there any more', open: 'I could not rename it. The file may be open.', failed: 'I could not copy it. Maybe there is no room or no permission.' };
 module.exports = { rename, copyTo, WHY };

@@ -36,12 +36,12 @@ async function startProject(p, { editors, apps, count, open, browse, edit = run,
   }
   if (what.editor) {
     const e = editors.find((x) => x.id === what.editor);
-    if (!e || !p.dir || !fs.existsSync(p.dir)) r.missing.push(e ? 'project er folder' : 'editor');
+    if (!e || !p.dir || !fs.existsSync(p.dir)) r.missing.push(e ? 'project folder' : 'editor');
     else { try { await edit(e.exe, p.dir); r.opened.push(e.name); } catch (err) { console.error('Editor failed:', err.message); r.missing.push(e.name); } }
   }
   // A server such as Laragon needs a moment before its page can be shown.
   if (what.url) { if (r.opened.length > (what.editor ? 1 : 0)) await wait(4000); await browse(what.url); r.opened.push('browser'); }
   return r;
 }
-const sayStart = (p, r) => [r.opened.length ? `${p.name} er kaj shuru! Khulchi: ${r.opened.join(', ')}` : r.already.length ? `${p.name} er shob to khola-i ache` : '', r.opened.length && r.already.length ? `Age thekei khola: ${r.already.join(', ')}` : '', r.missing.length ? `Pelam na: ${r.missing.join(', ')}` : ''].filter(Boolean).join('\n');
+const sayStart = (p, r) => [r.opened.length ? `Starting ${p.name}! Opening: ${r.opened.join(', ')}` : r.already.length ? `Everything for ${p.name} is already open` : '', r.opened.length && r.already.length ? `Already open: ${r.already.join(', ')}` : '', r.missing.length ? `Not found: ${r.missing.join(', ')}` : ''].filter(Boolean).join('\n');
 module.exports = { findEditors, webAddress, startProject, sayStart };

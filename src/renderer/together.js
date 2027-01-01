@@ -40,7 +40,7 @@ function showBoard() {
   setTimeout(() => setRinging(false), 3500);
   const whole = board.scrollHeight <= board.clientHeight + 1;
   if (chat.classList.contains('hidden')) {
-    say(`${whole ? 'Shomoy hoye geche!' : `${text}`}${late ? '\n(ei reminder er somoy par hoye gechilo)' : ''}\nDekhle amake click koro.`, 5 * 60 * 1000);
+    say(`${whole ? 'It is time!' : `${text}`}${late ? '\n(this reminder is late)' : ''}\nClick me when you have seen it.`, 5 * 60 * 1000);
   }
   boardTimer = setTimeout(seenBoard, 5 * 60 * 1000);
 }
@@ -52,7 +52,7 @@ function seenBoard() {
   bubble.classList.add('hidden');
   if (reminders.length) { showBoard(); return; }
   setMood('happy', 1800);
-  remark('Thik ache!', 1800);
+  remark('Okay!', 1800);
   if (dance) { api.dance(); play('music'); }
 }
 api.onRemind(({ text, late, run, dance }) => {
@@ -91,22 +91,22 @@ function startHiding() {
     api.stopWalk();
     setPose('stand');
     setMood('happy', 2500);
-    say('Chokh bondho koro! 3... 2... 1...', 2400);
+    say('Close your eyes! 3... 2... 1...', 2400);
   }, 900);
   hideTimers = [setTimeout(() => { setPose('gone'); setTimeout(() => hiding && api.hide(), 200); }, 3500)];
 }
 api.onHidden((ok) => {
   if (!hiding) return;
-  if (!ok) { stopHiding(); remark('Ekhon lukate parchi na'); return; }
+  if (!ok) { stopHiding(); remark('I cannot hide right now'); return; }
   hiding.since = Date.now();
   setPose('peek');
   setMood('normal', 1);
   reportHitAreas();
-  hideTimers = [25000, 42000].map((ms) => setTimeout(() => say('Hi hi...', 1800), ms));
+  hideTimers = [25000, 42000].map((ms) => setTimeout(() => say('Hihi...', 1800), ms));
   hideTimers.push(setTimeout(() => {
     stopHiding();
     setMood('happy', 3000);
-    say('Khuje pele na! Ami jitechi!', 4000);
+    say('You did not find me! I win!', 4000);
     api.friend('game');
   }, 60000));
 });
@@ -123,7 +123,7 @@ function found() {
   squash();
   setMood('surprised', 900);
   setTimeout(() => setMood('happy', 2500), 900);
-  say(`Peye gele! ${seconds} second legeche.`, 4000);
+  say(`You found me! It took ${seconds} second${seconds === 1 ? '' : 's'}.`, 4000);
   api.friend('game');
   api.did('found');
 }
@@ -137,14 +137,14 @@ function eat(food) {
     girl.classList.remove('eating');
     setProp(null);
     syncAnger();
-    if (sulking) { remark('Khabar ta bhalo... kintu sorry bolo nai!', 3500); setMood('annoyed', 3000); return; }
+    if (sulking) { remark('The food is good... but you have not said sorry!', 3500); setMood('annoyed', 3000); return; }
     remark('Yummy!');
     setMood('love', 3000);
   }, 3000);
 }
 api.onOutfit((name) => { girl.dataset.outfit = name; });
 api.onLevelUp(({ number, name, outfitName }) => {
-  const text = `Level ${number}: ${name}!\nNotun jama peyechi: ${outfitName}`;
+  const text = `Level ${number}: ${name}!\nNew outfit unlocked: ${outfitName}`;
   addMessage(text, 'bot');
   setTimeout(() => {
     setMood('happy', 5000);
@@ -155,7 +155,7 @@ api.onLevelUp(({ number, name, outfitName }) => {
 // ---- Achievements and Pomodoro.
 api.onTrophy(({ list, name }) => {
   if (list) { toggleChat(true); addMessage(list, 'bot'); return; }
-  const text = `Achievement peyecho! \n${name}`;
+  const text = `Achievement unlocked! \n${name}`;
   addMessage(text, 'bot');
   setTimeout(() => {
     setMood('happy', 5000);
@@ -167,7 +167,7 @@ api.onPomodoro(({ phase, minutes, done }) => {
   touch();
   stopHiding();
   ding(phase === 'rest' ? 3 : 2);
-  const text = phase === 'rest' ? `Darun! ${done} ta Pomodoro shesh\n${minutes} minute break nao` : `Break shesh! Cholo, ${minutes} minute kaj`;
+  const text = phase === 'rest' ? `Great! ${done} Pomodoro${done === 1 ? '' : 's'} done\nTake a ${minutes} minute break` : `Break is over! ${minutes} minutes of work`;
   addMessage(text, 'bot');
   if (busyWithBoard()) return;
   setMood('happy', 5000);

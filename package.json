@@ -17,6 +17,17 @@
     "koffi": "^3.5.1",
     "three": "^0.188.0"
   },
+  "keywords": [
+    "desktop-pet",
+    "desktop-assistant",
+    "electron",
+    "threejs",
+    "vrm",
+    "windows"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "author": "tusher719",
   "license": "MIT",
   "homepage": "https://github.com/tusher719/friday-desktop",

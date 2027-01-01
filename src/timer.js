@@ -1,4 +1,4 @@
-// "5 min timer", "cha 3 minute timer", "timer koto baki", "timer bondho". Pure text handling, so it can be tested.
+// "5 min timer", "tea 3 min timer", "timer left", "stop timer"; also in Banglish and Bangla. Pure text handling, so it can be tested.
 const UNITS = [['h', 'hours?|hrs?|ghonta|ghanta|ঘণ্টা|ঘন্টা', 3600], ['m', 'minutes?|minit|mins?|মিনিট', 60], ['s', 'seconds?|secs?|সেকেন্ড', 1]];
 const LONGEST = 24 * 3600;
 const WORD = '(?:timer|taimar|টাইমার)';
@@ -20,15 +20,16 @@ function parseTimer(text) {
   return { type: 'timer', seconds, ...(label ? { label: label.slice(0, 60) } : {}) };
 }
 
-// 5400 -> "1 ghonta 30 minute"
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+// 5400 -> "1 hour 30 minutes"
 function sayLength(seconds) {
   const h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = seconds % 60;
-  return [h && `${h} ghonta`, m && `${m} minute`, s && `${s} second`].filter(Boolean).join(' ');
+  return [h && many(h, 'hour'), m && many(m, 'minute'), s && many(s, 'second')].filter(Boolean).join(' ');
 }
 // Time left as on a clock: "4:32", "1:04:05".
 function sayLeft(ms) {
   const all = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(all / 3600), two = (n) => String(n).padStart(2, '0');
   return h ? `${h}:${two(Math.floor(all % 3600 / 60))}:${two(all % 60)}` : `${Math.floor(all / 60)}:${two(all % 60)}`;
 }
-const nameOf = ({ seconds, label }) => { const t = `${label ? `${label} ` : ''}${sayLength(seconds)} timer`; return t[0].toUpperCase() + t.slice(1); };
+const nameOf = ({ seconds, label }) => { const t = `${label ? `${label} ` : ''}${sayLength(seconds).replace(/s\b/g, '')} timer`; return t[0].toUpperCase() + t.slice(1); };
 module.exports = { parseTimer, sayLength, sayLeft, nameOf };

@@ -17,7 +17,7 @@ const knit = (k, y, h, w, back, ink, kind) => { // a band of a Nordic sweater
   for (let i = 0; i * s < w; i++) for (let j = 0; j < rows; j++) { const a = i % 12 - 6, b = j - (rows - 1) / 2, on = kind === 'snow' ? (a === 0 || Math.abs(b) < 0.6 || Math.abs(Math.abs(a) - Math.abs(b)) < 0.6) && Math.abs(a) < 5 && Math.abs(b) < 5 : (Math.abs(i % 6 - 3) + j) % 3 === 0; if (on) { k.fillStyle = ink; k.fillRect(i * s, y + j * s, s - 0.8, s - 0.8); } } };
 
 // vest: the body; shirt: sleeves and collar; legs: 512 x 1024, x 0 front, 256 side; arm: 512 x 256, x from shoulder to wrist; head: see HEAD in props.js; scarf: [wool, stripes]
-export const JAMA = {
+export const SEWN = {
   pajama: { head: 'nightcap',
     vest(k) { fill(k, '#8fa4ea'); night(k, 900, 900, 62, 10); line(k, V, 9, '#ffffff'); line(k, [[450, 486], [450, 815]], 5, '#ffffff'); for (const y of [540, 610, 680, 750]) dot(k, 463, y, 7.5, '#fff6d8'); k.fillStyle = '#ffffff'; k.fillRect(0, 812, 900, 9); k.strokeStyle = '#ffffff'; k.lineWidth = 4; k.strokeRect(515, 560, 70, 62); },
     shirt(k) { fill(k, '#8fa4ea'); night(k, 900, 330, 62, 10); }, collar: '#ffffff',
@@ -48,9 +48,9 @@ export const JAMA = {
 const texture = (c, like) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.flipY = false; if (like) { t.wrapS = like.wrapS; t.wrapT = like.wrapT; } return t; };
 const plain = (m) => { for (const key of ['normalMap', 'matcapTexture', 'rimMultiplyTexture', 'emissiveMap', 'shadingShiftTexture', 'uvAnimationMaskTexture', 'outlineWidthMultiplyTexture']) m[key] = null; };
 // `wear(name)` puts one on, or with any other name gives her own clothes back. Made when first worn.
-export function createJama(vrm) {
+export function createSewn(vrm) {
   let made = null;
-  return { wear(name) { if (JAMA[name]) made ??= make(vrm); made?.wear(name); } };
+  return { wear(name) { if (SEWN[name]) made ??= make(vrm); made?.wear(name); } };
 }
 function make(vrm) {
   const top = [], bow = [], shirts = []; const skins = []; let trousers;
@@ -86,7 +86,7 @@ function make(vrm) {
   const made = {};
   function draw(name) {
     if (made[name]) return made[name];
-    const j = JAMA[name], layer = (fn) => { const [c, k] = canvas(SIZE, SIZE); k.scale(K, K); fn(k); return k.getImageData(0, 0, SIZE, SIZE).data; };
+    const j = SEWN[name], layer = (fn) => { const [c, k] = canvas(SIZE, SIZE); k.scale(K, K); fn(k); return k.getImageData(0, 0, SIZE, SIZE).data; };
     const vest = layer((k) => j.vest(k)), shirt = layer((k) => { j.shirt(k); k.fillStyle = j.collar; k.fillRect(290, 0, 320, 440); });
     const [c, k] = canvas(SIZE, SIZE), out = k.createImageData(SIZE, SIZE), d = out.data;
     // How the light falls on her own clothes, by brightness.
@@ -103,7 +103,7 @@ function make(vrm) {
     return made[name] = { top: texture(c, old.top[0][0]), legs: texture(l, old.legs), sleeve };
   }
   return { wear(name) {
-    const j = JAMA[name]; for (const c of cuffs) c.g.attributes.position = j ? c.drawn : c.own;
+    const j = SEWN[name]; for (const c of cuffs) c.g.attributes.position = j ? c.drawn : c.own;
     for (const o of sleeves) o.visible = Boolean(j); for (const o of bow) o.visible = !j;
     if (!j) { top.forEach((m, i) => { [m.map, m.shadeMultiplyTexture] = old.top[i]; m.needsUpdate = true; }); trousers.map = trousers.shadeMultiplyTexture = old.legs; return; }
     const t = draw(name); for (const m of top) { m.map = t.top; if (m.shadeMultiplyTexture) m.shadeMultiplyTexture = t.top; m.needsUpdate = true; }

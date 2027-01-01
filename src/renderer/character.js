@@ -3,7 +3,7 @@ const girl = document.getElementById('girl');
 const setFear = (n) => { document.getElementById('girl').dataset.fear = n; }; // of the height she is held at, 0 to 3
 const gesture = () => squash();
 const TOO_HIGH = 170; // no space left for the chat above her
-const GREETING = 'Assalamu alaikum! Ami Friday';
+const GREETING = 'Hi there! I am Friday';
 const overHead = (e) => e.clientY - girl.getBoundingClientRect().top < 115;
 const peekArea = (r) => ({ x: r.x + 10, y: r.bottom - 92, width: r.width - 20, height: 86 });
 
@@ -43,8 +43,8 @@ const ACTIVITIES = {
   design: { eyes: 'open', mouth: 'smile', arms: 'hold', held: '🎨' },
 };
 const SAY = {
-  happy: 'Yay!', sad: 'Amar mon kharap...', angry: 'Hmph!', shy: 'Eheh...',
-  surprised: 'Oma!', scared: 'Bhoy lagche!', bored: 'Bore lagche...', sleepy: 'Haaai... ghum pacche',
+  happy: 'Yay!', sad: 'I feel sad...', angry: 'Hmph!', shy: 'Hehe...',
+  surprised: 'Oh my!', scared: 'I am scared!', bored: 'I am bored...', sleepy: 'Yawn... so sleepy',
 };
 
 let pose = 'stand'; // stand, walk, run, sit, sleep, drag, fall, jump, thrown, peek, gone
@@ -93,7 +93,7 @@ window.assistant.onBond((d) => {
     face(1);
     setPose(pose === 'sit' && d.prepare === 'carry' ? 'sit' : 'stand');
     setProp('komla');
-    if (d.asked) remark(d.prepare === 'carry' ? 'Esho Mochi, kole esho!' : 'Mochi, edike esho!', 2500);
+    if (d.asked) remark(d.prepare === 'carry' ? 'Come here, Mochi, up you go!' : 'Mochi, come here!', 2500);
   } else if (d.go) {
     if (prop !== 'komla') { window.assistant.bond('over'); return; }
     withMochi = d.go === 'carry' ? 'komla' : d.side < 0 ? 'pet-l' : 'pet-r';

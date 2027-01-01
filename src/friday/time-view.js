@@ -8,10 +8,10 @@ async function look() {
   if (n !== asked) return;
   document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   el('days').replaceChildren(...DAYS.map((label, i) => { const b = make('button', '', label); b.setAttribute('aria-pressed', String(i === day)); b.addEventListener('click', () => { day = i; look(); }); return b; }));
-  el('note').textContent = r?.list.length ? `Mot ${r.all}` : '';
-  el('clear').textContent = sure ? 'Shotti muchbo?' : 'Shob mucho';
+  el('note').textContent = r?.list.length ? `Total ${r.all}` : '';
+  el('clear').textContent = sure ? 'Really delete?' : 'Delete all';
   const at = el('items').scrollTop;
-  el('items').replaceChildren(...(r?.list.length ? r.list.map((x) => { const li = make('li', 'bar'), row = make('div', ''), p = document.createElement('progress'); p.value = x.ms / r.list[0].ms; row.append(make('b', '', x.name), make('span', '', x.say)); li.append(row, p); return li; }) : [make('li', 'empty', !r ? 'Ekta jhamela hoyeche' : !r.on ? 'Somoy gona bondho ache.\nMenu > Setting theke on koro.' : tab === 'projects' ? 'Ekhono kichu nei.\nProject khata r project editor e khule kaj korle ekhane somoy jombe.' : 'Ekhono kichu nei.\nKaj korte thako, ami gunchi.')]));
+  el('items').replaceChildren(...(r?.list.length ? r.list.map((x) => { const li = make('li', 'bar'), row = make('div', ''), p = document.createElement('progress'); p.value = x.ms / r.list[0].ms; row.append(make('b', '', x.name), make('span', '', x.say)); li.append(row, p); return li; }) : [make('li', 'empty', !r ? 'Something went wrong' : !r.on ? 'Time tracking is off.\nTurn it on in Menu > Settings.' : tab === 'projects' ? 'Nothing here yet.\nOpen a project from the project book in an editor, and its time adds up here.' : 'Nothing here yet.\nKeep working, I am counting.')]));
   el('items').scrollTop = at;
 }
 el('clear').addEventListener('click', async () => { if (sure) await api.time({ do: 'clear' }); sure = !sure; look(); });

@@ -65,7 +65,7 @@ function bring(store, data, now) {
   if (more.length) { store.set('projects', [...books, ...more.map((p) => ({ id: ++id, ...p }))]); count.projects = more.length; }
   return count;
 }
-const say = (c) => [c.todos && `${c.todos} ta kaj`, c.reminders && `${c.reminders} ta reminder`, c.notes && `${c.notes} ta note`, c.projects && `${c.projects} ta project`].filter(Boolean).join(', ');
+const say = (c) => [c.todos && `${c.todos} task${c.todos === 1 ? '' : 's'}`, c.reminders && `${c.reminders} reminder${c.reminders === 1 ? '' : 's'}`, c.notes && `${c.notes} note${c.notes === 1 ? '' : 's'}`, c.projects && `${c.projects} project${c.projects === 1 ? '' : 's'}`].filter(Boolean).join(', ');
 // The settings of the backup that are not so here now.
 const other = (data, settings) => Object.fromEntries(Object.entries(data.settings || {}).filter(([k, v]) => settings[k] !== v));
 module.exports = { other, pack, unpack, bring, say };

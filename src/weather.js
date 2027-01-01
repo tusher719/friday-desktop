@@ -1,6 +1,6 @@
 // The weather from open-meteo.com, only when the user asks. Nothing but the name of the town is sent, and then its place on the map.
-const KINDS = [[[0], 'Akash porishkar'], [[1, 2], 'Halka megh'], [[3], 'Meghla'], [[45, 48], 'Kuasha'], [[51, 53, 55, 56, 57], 'Guri guri brishti'], [[61, 63, 80, 81], 'Brishti'], [[65, 66, 67, 82], 'Onek brishti'], [[71, 73, 75, 77, 85, 86], 'Borof'], [[95, 96, 99], 'Jhor ar bajro']];
-const kind = (code) => KINDS.find(([codes]) => codes.includes(code)) || [[], 'Thik bujhte parchi na'];
+const KINDS = [[[0], 'Clear sky'], [[1, 2], 'Partly cloudy'], [[3], 'Cloudy'], [[45, 48], 'Fog'], [[51, 53, 55, 56, 57], 'Drizzle'], [[61, 63, 80, 81], 'Rain'], [[65, 66, 67, 82], 'Heavy rain'], [[71, 73, 75, 77, 85, 86], 'Snow'], [[95, 96, 99], 'Thunderstorm']];
+const kind = (code) => KINDS.find(([codes]) => codes.includes(code)) || [[], 'Hard to say'];
 function createWeather({ get = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw new Error(`weather ${r.status}`); return r.json(); } } = {}) {
   return {
     async place(name) {
@@ -15,7 +15,7 @@ function createWeather({ get = async (url) => { const r = await fetch(url, { sig
   };
 }
 function sayWeather(place, w, tomorrow = false) {
-  const d = w.days[tomorrow ? 1 : 0], [, name] = kind(tomorrow ? d.code : w.now.code), rain = d.rain === null ? '' : `\nBrishti-r chance ${d.rain}%${d.rain >= 60 ? ', chhata niye jeo' : ''}`;
-  return tomorrow ? `${place.name}, Tomorrow: ${name}\n${d.min}° theke ${d.max}°${rain}` : `${place.name}, ekhon: ${w.now.temp}° ${name}\nLage ${w.now.feels}° er moto, ardrota ${w.now.damp}%\nToday ${d.min}° theke ${d.max}°${rain}`;
+  const d = w.days[tomorrow ? 1 : 0], [, name] = kind(tomorrow ? d.code : w.now.code), rain = d.rain === null ? '' : `\nChance of rain ${d.rain}%${d.rain >= 60 ? ', take an umbrella' : ''}`;
+  return tomorrow ? `${place.name}, tomorrow: ${name}\n${d.min}° to ${d.max}°${rain}` : `${place.name}, now: ${w.now.temp}° ${name}\nFeels like ${w.now.feels}°, humidity ${w.now.damp}%\nToday ${d.min}° to ${d.max}°${rain}`;
 }
 module.exports = { createWeather, sayWeather };

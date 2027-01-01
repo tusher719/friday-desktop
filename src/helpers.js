@@ -40,7 +40,7 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
 
   // ---- The project book
   const view = (now = Date.now()) => book.all().map((p) => ({ ...p, left: book.left(p).length, day: p.start ? sayDue(p.start, now) : '', tasks: p.tasks.map((t) => ({ ...t, day: t.due ? sayDue(t.due, now) : '', late: Boolean(t.due && !t.done && t.due < keyOf(new Date(now))) })) }));
-  const show = (id = null, tab = 'todo') => open('project', 'Project khata', { id, tab });
+  const show = (id = null, tab = 'todo') => open('project', 'Project book', { id, tab });
   answer('project', async (what, w) => {
     const now = Date.now(), id = Number(what.id), i = Number(what.index), text = String(what.text ?? '');
     let say = '', ok = true, made;
@@ -50,32 +50,32 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
       case 'remove': ok = Boolean(book.remove(id)); break;
       case 'undo': made = book.undo()?.id; ok = Boolean(made); break;
       case 'task': ok = Boolean(book.addTask(id, text, now)); break;
-      case 'tick': ok = Boolean(book.tick(id, i, Boolean(what.on), text)); if (ok && what.on && free()) send('act', { mood: 'happy', quiet: true, soft: true, say: 'Shabash! Ekta kaj kome gelo' }); break;
+      case 'tick': ok = Boolean(book.tick(id, i, Boolean(what.on), text)); if (ok && what.on && free()) send('act', { mood: 'happy', quiet: true, soft: true, say: 'Well done! One task less' }); break;
       case 'drop': ok = Boolean(book.dropTask(id, i, text)); break;
       case 'langs': ok = Boolean(book.setLangs(id, text)); break;
-      case 'start': ok = Boolean(book.setStart(id, text, now)); if (!ok) say = 'Din ta bujhlam na. "tomorrow", "next friday" ba "5 january" likho'; break;
+      case 'start': ok = Boolean(book.setStart(id, text, now)); if (!ok) say = 'I did not understand the day. Try "tomorrow", "next monday" or "5 january"'; break;
       case 'dir': {
         const p = book.get(id);
         if (!p) return null;
-        const r = await dialog.showOpenDialog(w, { title: `${p.name} er folder kon ta?`, buttonLabel: 'Eta', defaultPath: p.dir && fs.existsSync(p.dir) ? p.dir : undefined, properties: ['openDirectory'] });
+        const r = await dialog.showOpenDialog(w, { title: `Where is the folder of ${p.name}?`, buttonLabel: 'This one', defaultPath: p.dir && fs.existsSync(p.dir) ? p.dir : undefined, properties: ['openDirectory'] });
         if (!r.canceled && r.filePaths[0]) book.setDir(id, path.resolve(r.filePaths[0]));
         break;
       }
       case 'commit': {
         const p = book.get(id);
-        if (!p?.dir) return { why: 'Age "Plan" tab e project er folder ta dekhiye dao.' };
-        if (!fs.existsSync(p.dir)) return { why: 'Project er folder ta ekhon pacchi na.' };
-        try { const r = await describe(p.dir); return r.why ? { why: WHY[r.why] } : r; } catch (err) { console.error('Commit message failed:', err.message); return { why: 'Git theke bodol gulo porte parlam na.' }; }
+        if (!p?.dir) return { why: 'Choose the project folder in the "Plan" tab first.' };
+        if (!fs.existsSync(p.dir)) return { why: 'I cannot find the project folder right now.' };
+        try { const r = await describe(p.dir); return r.why ? { why: WHY[r.why] } : r; } catch (err) { console.error('Commit message failed:', err.message); return { why: 'I could not read the changes from Git.' }; }
       }
       case 'copy': clipboard.writeText(text.slice(0, 20000)); return true;
       case 'pending': return pending();
       case 'apps': return { editors: editorList().map(({ id: e, name }) => ({ id: e, name })), apps: (await usable().catch(() => [])).map((a) => ({ id: a.AppID, name: a.Name })).sort((a, b) => a.name.localeCompare(b.name)) };
       case 'editor': ok = text === '' || editorList().some((e) => e.id === text); if (ok) book.setOpen(id, { editor: text }); break;
-      case 'url': { const url = text.trim() ? webAddress(text) : ''; ok = url !== null; if (ok) book.setOpen(id, { url }); else say = 'Link ta thik moto likho, jemon localhost:3000'; break; }
+      case 'url': { const url = text.trim() ? webAddress(text) : ''; ok = url !== null; if (ok) book.setOpen(id, { url }); else say = 'Please type a proper link, like localhost:3000'; break; }
       case 'app': {
         const p = book.get(id), now2 = (p?.open?.apps || []).filter((a) => a.id !== what.app), found2 = what.on && (await usable()).find((a) => a.AppID === what.app);
         ok = Boolean(p) && (!what.on || Boolean(found2)) && now2.length < 8;
-        if (ok) book.setOpen(id, { apps: [...now2, ...(found2 ? [{ id: found2.AppID, name: found2.Name }] : [])] }); else say = 'Shobcheye beshi 8 ta app rakha jay';
+        if (ok) book.setOpen(id, { apps: [...now2, ...(found2 ? [{ id: found2.AppID, name: found2.Name }] : [])] }); else say = 'You can add 8 apps at most';
         break;
       }
       case 'go': { const p = book.get(id); return p ? { say: await start(p) } : null; }
@@ -83,8 +83,8 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
       case 'copies': { const p = book.get(id); return p ? copies(p) : null; }
       case 'back': {
         const p = book.get(id), f = p && (await keeper.list(p)).find((x) => x.name === text), v = f?.versions.find((x) => x.at === what.at);
-        if (!v || !p.dir || !fs.existsSync(p.dir)) return { say: 'Oi copy ta ba project er folder ta pelam na' };
-        try { const to = await keeper.back(p, { name: f.name, version: v }); shell.showItemInFolder(to); return { say: `Ferot anlam: ${path.basename(to)}\nEkhonkar file ta jemon chilo temon-i ache.` }; } catch (err) { console.error('Not brought back:', err.message); return { say: 'Ferot ante parlam na' }; }
+        if (!v || !p.dir || !fs.existsSync(p.dir)) return { say: 'I could not find that copy or the project folder' };
+        try { const to = await keeper.back(p, { name: f.name, version: v }); shell.showItemInFolder(to); return { say: `Restored: ${path.basename(to)}\nYour current file is unchanged.` }; } catch (err) { console.error('Not brought back:', err.message); return { say: 'I could not restore it' }; }
       }
       case 'copies-folder': { const p = book.get(id), d = p && keeper.folder(p); if (d && fs.existsSync(d)) await shell.openPath(d); return null; }
       default: return null;
@@ -97,35 +97,35 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
     if (cmd.type === 'project-start') {
       const p = book.find(cmd.name);
       if (p) return start(p);
-      show(); return `"${cmd.name}" name kono project khata e nei. Popup e add koro, tarpor "Chalu" tab e ki ki khulbe beche dao.`;
+      show(); return `"${cmd.name}" is not in the project book. Add it in the popup, then choose what to open in the "Start" tab.`;
     }
     if (cmd.type === 'commit-left') {
       const n = Object.keys(await pending()).length;
-      if (n) { show(); return `${n} ta project e commit baki, popup e dekho`; }
-      return book.all().some((p) => p.dir) ? 'Kono project e commit baki nei. Shabash!' : 'Age project khata te project er folder dekhiye dao, "Plan" tab e.';
+      if (n) { show(); return `${n} project${n === 1 ? ' has' : 's have'} changes to commit, see the popup`; }
+      return book.all().some((p) => p.dir) ? 'No project has changes to commit. Well done!' : 'Choose a project folder in the project book first, in the "Plan" tab.';
     }
     if (cmd.type === 'commit') {
       const all = book.all(), p = cmd.name ? book.find(cmd.name) : book.last() || (all.length === 1 ? all[0] : null);
       show(p?.id ?? null, 'commit');
-      if (p) return `${p.name} er bodol dekhe commit message likhchi, popup e dekho`;
-      return cmd.name ? `"${cmd.name}" name kono project khata e nei. Popup e add kore folder ta dekhiye dao.` : all.length ? 'Kon project er? Popup e beche nao' : 'Age project ta khata e add kore folder dekhiye dao.';
+      if (p) return `Writing a commit message from the changes in ${p.name}, see the popup`;
+      return cmd.name ? `"${cmd.name}" is not in the project book. Add it in the popup and choose its folder.` : all.length ? 'For which project? Choose it in the popup' : 'Add the project to the book and choose its folder first.';
     }
     let p = book.find(cmd.name), fresh = false;
-    if (!p) { if (cmd.type === 'project-left') return `"${cmd.name}" name kono project khata e nei. "project khata" likhe dekho.`; p = book.add(cmd.name); fresh = true; }
-    if (!p) return 'Khata bhore geche, purono project muche nao.';
-    const intro = fresh ? `Notun project "${p.name}" khata e tullam.\n` : '';
+    if (!p) { if (cmd.type === 'project-left') return `"${cmd.name}" is not in the project book. Type "project book" to have a look.`; p = book.add(cmd.name); fresh = true; }
+    if (!p) return 'The project book is full, delete an old project first.';
+    const intro = fresh ? `Added the new project "${p.name}" to the book.\n` : '';
     if (cmd.type === 'project-task') {
       const t = book.addTask(p.id, cmd.text, now)?.tasks.at(-1);
-      return t ? `${intro}${p.name}: "${t.text}" likhe rakhlam${t.due ? `\n${sayDue(t.due, now)} e mone koriye debo` : ''}` : 'Kaj ta ki, seta o likho';
+      return t ? `${intro}${p.name}: added "${t.text}"${t.due ? `\nI will remind you: ${sayDue(t.due, now)}` : ''}` : 'Tell me what the task is, too';
     }
     if (cmd.type === 'project-plan') {
       if (cmd.due) book.setDay(p.id, cmd.due);
       if (cmd.langs) book.setLangs(p.id, cmd.langs);
-      return `${intro}${p.name}: ${[cmd.due && `${sayDue(cmd.due, now)} e shuru`, cmd.langs && `${cmd.langs} diye`].filter(Boolean).join(', ')}. Mone rakhlam${cmd.due ? ', oi din mone koriye debo' : ''}.`;
+      return `${intro}${p.name}: ${[cmd.due && `start ${sayDue(cmd.due, now)}`, cmd.langs && `with ${cmd.langs}`].filter(Boolean).join(', ')}. Noted${cmd.due ? ', I will remind you on that day' : ''}.`;
     }
     show(p.id);
     const n = book.left(p).length;
-    return n ? `${p.name} er ${n} ta kaj baki, popup e dekho` : `${p.name} er kono kaj baki nei`;
+    return n ? `${p.name} has ${n} task${n === 1 ? '' : 's'} left, see the popup` : `${p.name} has no tasks left`;
   }
 
   // ---- Starting a project
@@ -135,12 +135,12 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
   const ready = (p) => Boolean(p.open?.editor || p.open?.url || p.open?.apps?.length);
   let starting = false;
   async function start(p) {
-    if (!ready(p)) { show(p.id, 'open'); return `${p.name} er jonno ki ki khulbo? Popup e beche dao, porer bar ek kothay khulbe.`; }
-    if (starting) return 'Khulchi to, ek minute';
+    if (!ready(p)) { show(p.id, 'open'); return `What should I open for ${p.name}? Choose it in the popup, and next time it all opens together.`; }
+    if (starting) return 'I am on it, one minute';
     starting = true;
     try { return sayStart(p, await startProject(p, { editors: editorList(), apps: usable, count: windows.count, open: actions.startApp, browse: actions.openUrl })); } finally { starting = false; }
   }
-  const startItems = () => { const list = book.all().filter(ready).slice(0, 12); return list.length ? [{ label: 'Project shuru koro', submenu: list.map((p) => ({ label: p.name.replace(/&/g, '&&'), click: async () => send('act', { answer: await start(p) }) })) }] : []; };
+  const startItems = () => { const list = book.all().filter(ready).slice(0, 12); return list.length ? [{ label: 'Start a project', submenu: list.map((p) => ({ label: p.name.replace(/&/g, '&&'), click: async () => send('act', { answer: await start(p) }) })) }] : []; };
 
   // ---- Commits that wait
   async function pending() { const out = {}; await Promise.all(book.all().filter((p) => p.dir).map(async (p) => { const n = await waiting(p.dir); if (n) out[p.id] = n; })); return out; }
@@ -153,7 +153,7 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
       const left = await pending(), list = book.all().filter((p) => left[p.id]);
       if (!list.length || !free() || chatOpen()) return;
       store.set('commitTold', day);
-      send('act', { answer: `Commit baki:\n${list.slice(0, 2).map((p) => `${p.name.slice(0, 20)} ${left[p.id]} ta file`).join(', ')}${list.length > 2 ? ` ar aro ${list.length - 2} ta` : ''}\n"commit baki" likhle dekhabo` });
+      send('act', { answer: `Changes to commit:\n${list.slice(0, 2).map((p) => `${p.name.slice(0, 20)} ${left[p.id]} file${left[p.id] === 1 ? '' : 's'}`).join(', ')}${list.length > 2 ? ` and ${list.length - 2} more` : ''}\nType "pending commits" to see them` });
     } finally { asking = false; }
   }
 
@@ -167,7 +167,7 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
   // ---- Time per program and project
   const times = createTimes(path.join(app.getPath('userData'), 'times.json'));
   let savedAt = 0;
-  const showTime = (tab = 'apps') => open('time', 'Koto somoy', { tab });
+  const showTime = (tab = 'apps') => open('time', 'Time spent', { tab });
   answer('time', (what) => {
     if (what.do === 'clear') { times.clear(); return true; }
     if (what.do !== 'look') return null;
@@ -180,11 +180,11 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
   const showSeries = () => open('series', 'Series', null);
   async function playNext(key) {
     const n = await series.next(key), had = series.get(key);
-    if (!n) return { say: `${had?.show || 'Etar'} porer episode ta folder e pelam na` };
+    if (!n) return { say: `I could not find the next episode of ${had?.show || 'this series'} in its folder` };
     const failed = await shell.openPath(n.file);
-    if (failed) return { say: 'Eta chalate parlam na' };
+    if (failed) return { say: 'I could not play this' };
     series.note(n.file, Date.now());
-    return { ok: true, say: `${n.show} S${n.season} E${n.ep} chalalam` };
+    return { ok: true, say: `Playing ${n.show} S${n.season} E${n.ep}` };
   }
   answer('series', async (what) => {
     const key = String(what.key ?? '');
@@ -194,22 +194,22 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
     return null;
   });
   async function askSeries(name) {
-    if (!name) { showSeries(); return 'Kon episode porjonto dekhecho, popup e dekho'; }
+    if (!name) { showSeries(); return 'The popup shows how far you have watched'; }
     if (settings().series) await series.look();
     const key = series.find(name);
     if (key) return (await playNext(key)).say;
-    showSeries(); return `"${name}" name kono series pelam na, popup e dekho`;
+    showSeries(); return `I could not find a series called "${name}", see the popup`;
   }
 
   // ---- The copied text to Bijoy or Unicode
   async function bangla(to) {
     const text = await clipboard.readText();
-    if (!text.trim()) return 'Age Bangla lekha ta copy koro (Ctrl+C), tarpor abar bolo.';
-    if (text.length > 50000) return 'Lekha ta onek boro, ektu kore copy koro.';
-    if (to === 'bijoy' && !isUnicode(text)) return 'Copy kora lekhay Unicode Bangla pelam na.';
-    if (to === 'unicode' && isUnicode(text)) return 'Eta to age thekei Unicode.';
+    if (!text.trim()) return 'Copy the Bangla text first (Ctrl+C), then ask me again.';
+    if (text.length > 50000) return 'The text is too long, copy a smaller part.';
+    if (to === 'bijoy' && !isUnicode(text)) return 'There is no Unicode Bangla in the copied text.';
+    if (to === 'unicode' && isUnicode(text)) return 'It is Unicode already.';
     await clipboard.writeText(to === 'bijoy' ? toBijoy(text) : toUnicode(text));
-    return to === 'bijoy' ? 'Bijoy korlam. Ctrl+V dao, ar font SutonnyMJ dio.' : 'Unicode korlam. Ctrl+V dilei hobe.';
+    return to === 'bijoy' ? 'Converted to Bijoy. Press Ctrl+V, and use the font SutonnyMJ.' : 'Converted to Unicode. Press Ctrl+V to paste.';
   }
 
   // ---- Once every 1.5 seconds
@@ -232,7 +232,7 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
         // While it runs she waits with a cup of tea, now and then.
         const busy = renders.busy();
         if (busy && free() && !chatOpen()) {
-          if (!rendering) { teaAt = now; send('act', { mood: 'happy', quiet: true, soft: true, say: 'Render cholche. Ami cha niye opekkha kori!' }); setTimeout(() => { if (free()) send('act', { eat: '🍵' }); }, 5000); } else if (now - teaAt > 15 * 60e3) { teaAt = now; send('act', { eat: '🍵' }); }
+          if (!rendering) { teaAt = now; send('act', { mood: 'happy', quiet: true, soft: true, say: 'Rendering... I will wait with a cup of tea!' }); setTimeout(() => { if (free()) send('act', { eat: '🍵' }); }, 5000); } else if (now - teaAt > 15 * 60e3) { teaAt = now; send('act', { eat: '🍵' }); }
           rendering = true;
         } else if (!busy) rendering = false;
       } catch (err) { console.error('Render watch failed:', err.message); }
@@ -246,14 +246,14 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
     return files.length;
   }
   const dropped = () => files.map((f, id) => ({ id, name: path.basename(f.file) || f.file, size: f.folder ? 'folder' : saySize(f.bytes), picture: f.picture }));
-  const showDrop = () => open('drop', 'File', null);
-  ipcMain.on('dropped', (_e, list) => { if (Array.isArray(list) && take(list)) { send('act', { mood: 'surprised', quiet: true, soft: true, say: `${files.length} ta file pelam! Ki korbo?` }); showDrop(); } });
+  const showDrop = () => open('drop', 'Files', null);
+  ipcMain.on('dropped', (_e, list) => { if (Array.isArray(list) && take(list)) { send('act', { mood: 'surprised', quiet: true, soft: true, say: `I got ${files.length} file${files.length === 1 ? '' : 's'}! What should I do?` }); showDrop(); } });
   answer('drop', async (what, w) => {
     const f = files[Number(what.id)];
     try {
       switch (what.do) {
         case 'look': return dropped();
-        case 'pick': { const r = await dialog.showOpenDialog(w, { title: 'Kon file gulo?', buttonLabel: 'Egulo', properties: ['openFile', 'multiSelections'] }); if (!r.canceled) take(r.filePaths); return dropped(); }
+        case 'pick': { const r = await dialog.showOpenDialog(w, { title: 'Which files?', buttonLabel: 'These', properties: ['openFile', 'multiSelections'] }); if (!r.canceled) take(r.filePaths); return dropped(); }
         case 'read': return f?.picture ? await fs.promises.readFile(f.file) : null;
         case 'save': {
           if (!f?.picture || !['image/png', 'image/jpeg'].includes(what.type) || !(what.data instanceof Uint8Array) || !what.data.length) return null;
@@ -270,7 +270,7 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
   // ---- Room on the disks
   let child = null, found = null;
   function stopScan() { child?.kill(); child = null; }
-  const showSpace = () => open('space', 'Jayga', null);
+  const showSpace = () => open('space', 'Free up space', null);
   const drives = async () => (await Promise.all('CDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(async (l) => { try { const s = await fs.promises.statfs(`${l}:\\`), all = s.blocks * s.bsize; return all ? { id: l, free: `${Math.round((s.bavail * s.bsize) / 2 ** 30)} GB`, part: 1 - s.bavail / s.blocks } : null; } catch { return null; } }))).filter(Boolean);
   const item = (f, id) => ({ id, name: path.basename(f.file), dir: path.dirname(f.file), size: saySize(f.size), bytes: f.size, kind: f.kind });
   // Every file gets a number; only numbers come back from the page.
@@ -282,7 +282,7 @@ function createHelpers({ store, popup, send, remind, actions, windows, sounding,
       case 'scan': {
         if (!/^[C-Z]$/.test(what.drive)) return null;
         stopScan(); found = null;
-        const mine = child = utilityProcess.fork(path.join(__dirname, 'space-worker.js'), [], { serviceName: 'Friday jayga khoja' });
+        const mine = child = utilityProcess.fork(path.join(__dirname, 'space-worker.js'), [], { serviceName: 'Friday space search' });
         return new Promise((done) => {
           mine.on('message', (m) => {
             if (mine !== child) return;

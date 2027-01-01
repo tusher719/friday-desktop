@@ -14,7 +14,7 @@ async function shot(text) {
 }
 const run = (s) => { for (let t = 0; t < s; t += 1 / 60) girl.update(1 / 60); };
 const part = new URLSearchParams(location.search).get('part');
-if (part === 'j') { // the clothes of jama.js in every situation; ?part=j
+if (part === 'j') { // the clothes of clothes.js in every situation; ?part=j
   const { createCat } = await import('./cat.js'); girl.company.cat = createCat({ cell: 0.014, poses: ['sit', 'sleep'] });
   document.getElementById('sheet').style.cssText = 'display:grid;grid-template-columns:repeat(6,250px);margin:0;padding:0;gap:0'; girl.resize(1100, 1270);
   const cell = async (text, up = -8) => { girl.render(); const c = document.createElement('div'), img = new Image(); c.style.cssText = 'position:relative;width:250px;height:326px;overflow:hidden'; img.src = canvas.toDataURL(); await img.decode(); img.style.cssText = `position:absolute;left:${/lie|sleep/.test(text) ? -20 : -75}px;top:${up}px;width:${/lie|sleep/.test(text) ? 290 : 400}px`; c.append(img, text); document.getElementById('sheet').append(c); };
@@ -63,7 +63,7 @@ if (part === 'j') { // the clothes of jama.js in every situation; ?part=j
   for (const m of ['happy', 'love', 'scared', 'ouch', 'annoyed', 'refuse', 'dizzy', 'think', 'angry', 'shy']) { S.mood = m; run(1.3); await shot(m); }
   S.mood = 'normal'; S.pose = 'walk'; S.v = 0.6; run(1.5); await shot('walk'); run(0.3); await shot('walk'); S.v = 1.9; run(1); await shot('run'); run(0.2); await shot('run');
 } else {
-  girl.write('board', 'Bikal 5 tay meeting'); girl.write('hold', '🍫');
+  girl.write('board', 'Meeting at 5 pm'); girl.write('hold', '🍫');
   run(1);
   for (const pose of ['stand', 'sit']) {
     Object.assign(S, { pose, sit: 1 }); run(3);

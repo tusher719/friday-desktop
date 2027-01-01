@@ -60,11 +60,11 @@ function createProjects(store) {
     due(now) {
       const today = keyOf(new Date(now)), list = all(), out = [];
       for (const p of list) {
-        const using = p.langs ? ` (${p.langs} diye)` : '';
-        if (p.start && p.start <= today && p.told !== p.start) { p.told = p.start; out.push(p.start === today ? `${p.name} project today shuru korar kotha${using}` : `${p.name} project ${sayDue(p.start, now)} e shuru korar kotha chilo${using}`); }
+        const using = p.langs ? ` (with ${p.langs})` : '';
+        if (p.start && p.start <= today && p.told !== p.start) { p.told = p.start; out.push(p.start === today ? `${p.name} project: planned to start today${using}` : `${p.name} project: start was planned for ${sayDue(p.start, now)}${using}`); }
         const tasks = p.tasks.filter((t) => t.due && !t.done && t.due <= today && t.told !== t.due);
         tasks.forEach((t) => { t.told = t.due; });
-        if (tasks.length) out.push(`${p.name}: ${tasks.slice(0, 3).map((t) => cut(t.text)).join(', ')}${tasks.length > 3 ? ` ar aro ${tasks.length - 3} ta` : ''}`);
+        if (tasks.length) out.push(`${p.name}: ${tasks.slice(0, 3).map((t) => cut(t.text)).join(', ')}${tasks.length > 3 ? ` and ${tasks.length - 3} more` : ''}`);
       }
       if (out.length) save(list);
       return out;
@@ -81,8 +81,8 @@ function createProjects(store) {
       if (!todo.length && !p.langs && !(p.start > today)) return null;
       told.set(p.id, now);
 // Three short lines: more does not fit above her head.
-      const next = todo[0], day = p.start > today ? `shuru ${sayDue(p.start, now)}` : '';
-      return [todo.length ? `${cut(p.name, 18)}: ${todo.length} ta kaj baki` : `${cut(p.name, 24)} er kaj!`, next && cut(`${cut(next.text, 22)}${next.due ? ` (${sayDue(next.due, now)})` : ''}${todo.length > 1 ? ' ...' : ''}`, 36), cut([p.langs && `${cut(p.langs, 22)} diye`, day].filter(Boolean).join(', '), 36)].filter(Boolean).join('\n');
+      const next = todo[0], day = p.start > today ? `starts ${sayDue(p.start, now)}` : '';
+      return [todo.length ? `${cut(p.name, 18)}: ${todo.length} task${todo.length === 1 ? '' : 's'} left` : `Working on ${cut(p.name, 24)}!`, next && cut(`${cut(next.text, 22)}${next.due ? ` (${sayDue(next.due, now)})` : ''}${todo.length > 1 ? ' ...' : ''}`, 36), cut([p.langs && `with ${cut(p.langs, 22)}`, day].filter(Boolean).join(', '), 36)].filter(Boolean).join('\n');
     },
     last: () => mine.get(last),
   };

@@ -1,14 +1,14 @@
 // Friendship: points for time spent together, levels, and the clothes they unlock.
 const LEVELS = [
-  { from: 0, name: 'Notun porichoy', outfit: 'school' },
-  { from: 20, name: 'Chena mukh', outfit: 'pink' },
-  { from: 60, name: 'Bondhu', outfit: 'cat' },
-  { from: 120, name: 'Bhalo bondhu', outfit: 'boishakh' },
-  { from: 200, name: 'Best friend', outfit: 'princess' },
+  { from: 0, name: 'New friends', outfit: 'school' },
+  { from: 20, name: 'Familiar face', outfit: 'pink' },
+  { from: 60, name: 'Friends', outfit: 'cat' },
+  { from: 120, name: 'Good friends', outfit: 'boishakh' },
+  { from: 200, name: 'Best friends', outfit: 'princess' },
 ];
 // Free from the start, and only made for the chibi Friday.
-const FREE = { pajama: 'Raat er pajama', winter: 'Shiter sweater', eid: 'Eid er jama', denim: 'Denim dungaree' };
-const OUTFITS = { school: 'School dress', pink: 'Golapi dress', cat: 'Biral kan', boishakh: 'Boishakhi shaj', princess: 'Rajkonna' };
+const FREE = { pajama: 'Pajamas', winter: 'Winter sweater', eid: 'Eid dress', denim: 'Denim dungarees' };
+const OUTFITS = { school: 'School dress', pink: 'Pink dress', cat: 'Cat ears', boishakh: 'Boishakhi outfit', princess: 'Princess dress' };
 // Points each time, and how many times a day they count.
 const REWARDS = { visit: [5, 1], pet: [1, 10], food: [3, 3], game: [3, 5], angry: [-2, 3] };
 
@@ -59,7 +59,7 @@ function createFriend(store, now = () => new Date()) {
     describe() {
       const i = indexOf(f.points);
       const next = LEVELS[i + 1];
-      return `Level ${i + 1}: ${LEVELS[i].name}\n${next ? `${f.points} / ${next.from} point. Porer level e pabo: ${OUTFITS[next.outfit]}` : `${f.points} point. Amra best friend!`}`;
+      return `Level ${i + 1}: ${LEVELS[i].name}\n${next ? `${f.points} / ${next.from} points. Next level unlocks: ${OUTFITS[next.outfit]}` : `${f.points} points. We are best friends!`}`;
     },
   };
 }

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { createProps, createStars, createWardrobe, createFurniture, scarfOf } from './props.js';
-import { createJama, JAMA } from './jama.js';
+import { createSewn, SEWN } from './clothes.js';
 import { toChibi, HEAD } from './chibi.mjs';
 
 const RAD = Math.PI / 180;
@@ -358,10 +358,10 @@ export async function createGirl(canvas, url, { chibi = true } = {}) {
   if (chibi) { wear('school'); skinThroat(vrm.scene); }
   if (chibi) paintSneakers(vrm.scene);
   const props = createProps();
-  // The clothes of jama.js are cut for the chibi girl only.
-  const jama = chibi && createJama(vrm), hats = Object.keys(props.head).filter((n) => !['glasses', 'headphones'].includes(n));
+  // The clothes of clothes.js are cut for the chibi girl only.
+  const sewn = chibi && createSewn(vrm), hats = Object.keys(props.head).filter((n) => !['glasses', 'headphones'].includes(n));
   let hat = null, scarf = null;
-  if (chibi) { scarf = scarfOf(JAMA.winter.scarf); scarf.visible = false; vrm.humanoid.getRawBoneNode('neck').getWorldPosition(scarf.position); scene.add(scarf); scarf.updateMatrixWorld(true); (vrm.humanoid.getRawBoneNode('upperChest') || vrm.humanoid.getRawBoneNode('chest')).attach(scarf); }
+  if (chibi) { scarf = scarfOf(SEWN.winter.scarf); scarf.visible = false; vrm.humanoid.getRawBoneNode('neck').getWorldPosition(scarf.position); scene.add(scarf); scarf.updateMatrixWorld(true); (vrm.humanoid.getRawBoneNode('upperChest') || vrm.humanoid.getRawBoneNode('chest')).attach(scarf); }
   const crown = new THREE.Group(); // the middle of her head, facing the way she does
   crown.rotation.y = flip < 0 ? Math.PI : 0;
   crown.position.set(0, 0.1 * IS.head, 0);
@@ -719,10 +719,10 @@ export async function createGirl(canvas, url, { chibi = true } = {}) {
     // Her knees give way for a moment; `deep` 0..1.
     bump(deep = 0.45) { bend.t = 0; bend.deep = deep; },
     outfit(name) {
-      const j = jama && JAMA[name];
-      if (!j) jama?.wear(name); // first her own clothes back, then their colour
+      const j = sewn && SEWN[name];
+      if (!j) sewn?.wear(name); // first her own clothes back, then their colour
       wear(name);
-      if (jama) { if (j) jama.wear(name); scarf.visible = Boolean(j?.scarf); }
+      if (sewn) { if (j) sewn.wear(name); scarf.visible = Boolean(j?.scarf); }
       hat = j ? j.head : name;
       for (const n of hats) props.head[n].visible = n === hat;
     },

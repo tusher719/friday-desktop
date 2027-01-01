@@ -30,7 +30,7 @@ function syncAnger() {
   sulking = !sulking;
   api.angry(sulking);
   sorryChip.classList.toggle('hidden', !sulking);
-  document.getElementById('status').textContent = sulking ? 'Raag kore achi' : 'Tomar pashei achi';
+  document.getElementById('status').textContent = sulking ? 'I am angry' : 'Always by your side';
   setBaseMood(sulking ? 'angry' : 'normal');
 }
 
@@ -59,16 +59,16 @@ function annoy(points, lines) {
 }
 
 const POKED = {
-  fine: ['Ei!', 'Ki holo?', 'Hi hi, katukutu lage!'],
-  annoyed: ['Khocha dio na to!', 'Uff, thamo!', 'Ar ekbar dile raag korbo!'],
+  fine: ['Hey!', 'What is it?', 'Hihi, that tickles!'],
+  annoyed: ['Stop poking me!', 'Ugh, stop it!', 'One more and I get angry!'],
 };
 const THROWN = {
-  fine: ['Matha ghurche...', 'Uiii! Eta ki chilo?!', 'Ami ki rocket naki?!'],
-  annoyed: ['Amake chhuro na!', 'Ami ki ball naki?!', 'Ar ekbar chhurle shotti raag korbo!'],
+  fine: ['My head is spinning...', 'Wheee! What was that?!', 'Am I a rocket?!'],
+  annoyed: ['Do not throw me!', 'Am I a ball?!', 'Throw me once more and I get really angry!'],
 };
 
 function poke() {
-  if (pose === 'sleep') { api.wake(); remark('Haa? Ke?!'); }
+  if (pose === 'sleep') { api.wake(); remark('Huh? Who?!'); }
   girl.classList.remove('poked');
   void girl.offsetWidth; // restart the animation
   girl.classList.add('poked');
@@ -85,7 +85,7 @@ function pet() {
   syncAnger();
   setMood({ love: 'love', refuse: 'refuse', soften: 'annoyed' }[result], 1800);
   const words = {
-    love: pick(['Eheh...', 'Aro koro na...', 'Khub bhalo lagche!']),
+    love: pick(['Hehe...', 'More, please...', 'That feels so nice!']),
     refuse: line(NOT_ENOUGH),
     soften: line(NOT_ENOUGH),
   }[result];
@@ -162,7 +162,7 @@ async function ask(text) {
     el.textContent = said;
   } catch {
     el.classList.remove('typing');
-    el.textContent = 'Kichu ekta vul hoyeche';
+    el.textContent = 'Something went wrong';
     setMood('sad');
   }
   remark(el.textContent, 3500); // only when the chat has closed meanwhile
@@ -262,7 +262,7 @@ function setTalk(open) {
   if (pose === 'sleep') api.wake();
   toggleChat(open);
   log.scrollTop = log.scrollHeight;
-  if (open && !log.childElementCount) addMessage('Hi! Ki korte hobe bolo. "help" likhle shob dekhabo', 'bot');
+  if (open && !log.childElementCount) addMessage('Hi! What can I do for you? Type "help" to see everything', 'bot');
   setMood(sulking ? 'refuse' : 'happy', 1800);
 }
 
@@ -290,9 +290,9 @@ api.onSleep((value) => {
 });
 // Falling, jumping and landing. Main decides where she is; this is how she takes it.
 const COMPLAINTS = {
-  gone: ['Ei! Ami oikhane bose chilam!', 'angry'],
-  covered: ['Are, amake dheke dile!', 'surprised'],
-  slipped: ['Pichle gelam!', 'ouch'],
+  gone: ['Hey! I was sitting there!', 'angry'],
+  covered: ['Hey, you covered me!', 'surprised'],
+  slipped: ['I slipped!', 'ouch'],
 };
 api.onSurface(setSurface);
 api.onRoom((top) => {
@@ -351,41 +351,41 @@ api.onRide(() => {
 api.onShake(() => {
   touch();
   setMood('dizzy', 3500);
-  say(pick(['Ghurchi... matha ghurche!', 'Jhakio na!', 'Shob dui-ta dekhchi...']), 2600);
+  say(pick(['Spinning... I am dizzy!', 'Stop shaking me!', 'I see two of everything...']), 2600);
 });
 api.onCursor(({ x, y }) => lookAt(x, y));
 
 // Joining in with what the user is doing. Orders from the user come first: after one
 // she leaves the activity alone for a while.
 const JOIN = {
-  read: ['Porte boso, amio pori', 'Shhh... porar shomoy'],
-  game: ['Game time! Amio kheli', 'Jitte hobe kintu!'],
-  music: ['Ei gaan ta bhalo!', 'Cholo nachi!'],
-  video: ['Popcorn niye ashlam', 'Amio dekhbo!'],
-  social: ['Amio ektu scroll kori!', 'Reel dekhcho? Amakeo dekhao!'],
-  code: ['Amio code likhi!', 'Bug thakle bolo, taray debo!'],
-  dj: ['DJ bajao! Nachi!', 'Eita to nachar gaan!', 'Haat upore tolo!'],
-  rock: ['Heavy! Matha jhakai!', 'Guitar ta shono!', 'ROCK!'],
-  sadsong: ['Ei gaan ta shunle mon kharap hoy...', 'Eto dukkho er gaan keno...', 'Pashe boshe shuni, thik ache?'],
-  listen: ['Shundor gaan... shuni', 'Norom gaan, chokh buje shuni', 'Volume ta emoni thak'],
-  design: ['Ki sundor! Amio aki', 'Rong gulo darun!'],
+  read: ['You read, I will read too', 'Shhh... reading time'],
+  game: ['Game time! I will play too', 'You have to win!'],
+  music: ['I like this song!', 'Let us dance!'],
+  video: ['I brought popcorn', 'I want to watch too!'],
+  social: ['I will scroll a bit too!', 'Watching videos? Show me too!'],
+  code: ['I will write code too!', 'Any bugs? I will chase them away!'],
+  dj: ['Drop the beat! Time to dance!', 'This one is made for dancing!', 'Hands up!'],
+  rock: ['Heavy! Headbang time!', 'Listen to that guitar!', 'ROCK!'],
+  sadsong: ['This song makes me sad...', 'Why such a sad song...', 'I will sit here and listen with you, okay?'],
+  listen: ['What a lovely song... listening', 'Soft music, eyes closed', 'Keep the volume just like this'],
+  design: ['So pretty! I will draw too', 'Those colours are great!'],
 };
 const CHEER = {
-  game: [['happy', 'Darun!'], ['happy', 'Go go go!'], ['surprised', 'Sabdhan!']],
-  video: [['surprised', 'Oma!'], ['happy', 'Haha!']],
-  social: [['happy', 'Hihi, eta moja!'], ['bored', 'Onek scroll holo... kaj nei?'], ['surprised', 'Oma, eta dekho!']],
-  code: [['think', 'Hmm... semicolon ta koi?'], ['happy', 'Cholche! Compile hoye geche']],
-  design: [['love', 'Eta khub shundor hocche!'], ['think', 'Ektu boro korle kemon hoy?']],
+  game: [['happy', 'Great!'], ['happy', 'Go go go!'], ['surprised', 'Careful!']],
+  video: [['surprised', 'Oh my!'], ['happy', 'Haha!']],
+  social: [['happy', 'Hihi, this is fun!'], ['bored', 'That was a lot of scrolling... no work?'], ['surprised', 'Oh my, look at this!']],
+  code: [['think', 'Hmm... where is that semicolon?'], ['happy', 'It works! It compiled']],
+  design: [['love', 'This is looking so good!'], ['think', 'How about a bit bigger?']],
 };
 // A song's kind and what she does with it; the first ones on her feet.
 const SONG = { dj: 'dj', rock: 'rock', happy: 'music', sad: 'sadsong', soft: 'listen' };
 const DANCES = ['dj', 'rock', 'music'], SONGS = Object.values(SONG);
 const SUNG = {
-  dj: ['Drop ta ashche...', 'Mochi, tui o nach!', 'Ar ekbar! Ar ekbar!'],
-  rock: ['Uff, ki solo!', 'Aro jore!', 'Matha ghurche kintu thambo na!'],
-  music: ['Ei step ta dekho!', 'La la la~'],
-  sadsong: ['Chokhe ki jeno porlo...', 'Tumi thik acho to?', 'Ektu kanna pacche...'],
-  listen: ['Hmm hmm~', 'Ei jayga ta amar priyo', 'Mon ta shanto hoye gelo'],
+  dj: ['The drop is coming...', 'Mochi, you dance too!', 'Once more! Once more!'],
+  rock: ['Wow, what a solo!', 'Louder!', 'I am dizzy but I will not stop!'],
+  music: ['Look at this step!', 'La la la~'],
+  sadsong: ['Something got in my eye...', 'Are you okay?', 'I might cry a little...'],
+  listen: ['Hmm hmm~', 'I love this part', 'So calming'],
 };
 let song = null;
 let resting = false; // she left the music for a while to do something else
@@ -454,7 +454,7 @@ function goodNight() {
     if (!still()) return;
     if (!chat.classList.contains('hidden')) toggleChat(false);
     setMood('yawn', 3400);
-    remark('Haaai... Good Night!', 3400);
+    remark('Yawn... Good Night!', 3400);
   }, 2200);
   setTimeout(() => {
     if (!still()) return;
@@ -488,7 +488,7 @@ api.onAct((act) => {
   }
   if (act.forgive) {
     if (feelings.sorry()) {
-      remark('Thik ache, maaf korlam');
+      remark('Okay, I forgive you');
       setMood('love', 3500);
     } else setMood('happy', 2000);
     syncAnger();
@@ -497,7 +497,7 @@ api.onAct((act) => {
   if (act.annoy) { annoy(act.annoy, POKED); return; }
   if (sulking && act.pose && act.pose !== 'sleep') {
     setMood('refuse', 2500);
-    remark('Hmph! Age sorry bolo');
+    remark('Hmph! Say sorry first');
     return;
   }
   if (act.play) { play(act.play); return; }

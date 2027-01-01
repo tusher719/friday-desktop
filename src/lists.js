@@ -5,7 +5,7 @@ const { hello } = require('./moments');
 const { nameOf } = require('./timer');
 const { findDue, sayDue, keyOf } = require('./due');
 
-const HOW = 'Kokhon? Emon likho: "10 min pore pani khabo", "tomorrow 5 tay meeting"';
+const HOW = 'When? For example: "drink water in 10 minutes", "meeting tomorrow at 5 pm"';
 
 // The day `now` belongs to; before 5 in the morning it is still night, and null.
 function dayOf(now) { const d = new Date(now); return d.getHours() < 5 ? null : `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
@@ -16,7 +16,7 @@ function createLists(store, onDone = () => {}) {
   const short = (text) => (text.length > 40 ? `${text.slice(0, 40)}...` : text);
   // The page may show an older list for a moment, so the text has to agree too.
   const at = (kind, index, text) => { const item = store.items(kind)[index]; return item && (text === undefined || item.text === text) ? item : null; };
-  const timed = (text, now) => [text, `${text} mone koriyo`].map((t) => parse(t, now)).find((c) => c.type === 'reminder');
+  const timed = (text, now) => [text, `${text} remind me`].map((t) => parse(t, now)).find((c) => c.type === 'reminder');
   const first = (text) => text.replace(/^./, (c) => c.toUpperCase());
   function change(name, index, was, now) { bin = { name, was, now }; store.replace(name, index, now); }
   const lists = {
@@ -40,9 +40,9 @@ function createLists(store, onDone = () => {}) {
     },
     // Her words for it.
     brief(now, birthday) {
-      const { hello: greeting, reminder: all, todo } = lists.today(now, birthday), reminder = all.filter((r) => !r.ends), what = [reminder.length && `${reminder.length} ta reminder`, todo.length && `${todo.length} ta kaj baki`].filter(Boolean);
-      const next = reminder[0] ? `\nProthom ta ${reminder[0].when}: ${short(reminder[0].text)}` : '';
-      return { any: what.length > 0, say: `${greeting}\n${what.length ? `Today ${what.join(' ar ')}${next}` : 'Today kono reminder ba kaj baki nei'}` };
+      const { hello: greeting, reminder: all, todo } = lists.today(now, birthday), reminder = all.filter((r) => !r.ends), what = [reminder.length && `${reminder.length} reminder${reminder.length === 1 ? '' : 's'}`, todo.length && `${todo.length} task${todo.length === 1 ? '' : 's'} left`].filter(Boolean);
+      const next = reminder[0] ? `\nFirst at ${reminder[0].when}: ${short(reminder[0].text)}` : '';
+      return { any: what.length > 0, say: `${greeting}\n${what.length ? `Today: ${what.join(' and ')}${next}` : 'No reminders or tasks left for today'}` };
     },
     left: () => store.items('todos').filter((t) => !t.done).length,
     add(kind, text, now = Date.now()) {
@@ -76,7 +76,7 @@ function createLists(store, onDone = () => {}) {
       if (done && !item.counted) onDone(item, lists.left() === 0);
       return item;
     },
-    // Other words for an item. A reminder also takes another time: "kal 5 tay meeting".
+    // Other words for an item. A reminder also takes another time: "meeting tomorrow at 5 pm".
     edit(kind, index, text, next, now = Date.now()) {
       const name = `${kind}s`, item = at(name, index, text);
       next = String(next || '').trim().slice(0, 500);
@@ -86,9 +86,9 @@ function createLists(store, onDone = () => {}) {
         const found = findDue(next, now), { due: old, ...rest } = item, due = found.due === undefined ? old : found.due;
         const fresh = { ...rest, text: found.text || item.text, ...(due ? { due } : {}) };
         change(name, index, item, fresh);
-        return { ok: true, say: `${found.due ? `${sayDue(found.due, now)}: ` : found.due === null ? 'Tarikh bad: ' : 'Bodlalam: '}${short(fresh.text)}`, undo: true };
+        return { ok: true, say: `${found.due ? `${sayDue(found.due, now)}: ` : found.due === null ? 'Date removed: ' : 'Changed: '}${short(fresh.text)}`, undo: true };
       }
-      if (!cmd) { change(name, index, item, { ...item, text: next }); return { ok: true, say: `Bodlalam: ${short(next)}`, undo: true }; }
+      if (!cmd) { change(name, index, item, { ...item, text: next }); return { ok: true, say: `Changed: ${short(next)}`, undo: true }; }
       const { at: old, repeat, ...rest } = item, fresh = { ...rest, text: cmd.text, at: cmd.at, ...(cmd.repeat ? { repeat: cmd.repeat } : {}) };
       // "9 tay oshudh" for a daily or weekly one is another hour, and it stays daily or weekly.
       if (!cmd.repeat && (repeat === 'day' || repeat === 'week' || repeat?.days)) {
@@ -104,21 +104,21 @@ function createLists(store, onDone = () => {}) {
       if (!item?.repeat) return null;
       const next = { ...item, at: afterToday(item.at, item.repeat, now) };
       change('reminders', index, item, next);
-      return { ok: true, say: `Shudhu today bad: ${short(item.text)}\nAbar ${sayWhen({ at: next.at }, now)}`, undo: true };
+      return { ok: true, say: `Skipped for today: ${short(item.text)}\nNext: ${sayWhen({ at: next.at }, now)}`, undo: true };
     },
     remove(kind, index, text) {
       const name = `${kind}s`, item = at(name, index, text);
       if (!item) return null;
       bin = { name, taken: [{ index, item }] };
       store.takeOut(name, [index]);
-      return { ok: true, item, say: `Muchlam: ${short(item.text)}`, undo: true };
+      return { ok: true, item, say: `Deleted: ${short(item.text)}`, undo: true };
     },
     clear() {
       const taken = store.items('todos').flatMap((item, index) => (item.done ? [{ index, item }] : []));
       if (!taken.length) return { ok: false };
       bin = { name: 'todos', taken };
       store.takeOut('todos', taken.map((t) => t.index));
-      return { ok: true, say: `${taken.length} ta shesh kaj muchlam`, undo: true };
+      return { ok: true, say: `${taken.length} finished task${taken.length === 1 ? '' : 's'} deleted`, undo: true };
     },
     undo() {
       if (!bin) return { ok: false };
@@ -126,7 +126,7 @@ function createLists(store, onDone = () => {}) {
       bin = null;
       if (taken) { store.putBack(name, taken); return { ok: true }; }
       const index = store.items(name).findIndex((item) => JSON.stringify(item) === JSON.stringify(now));
-      if (index < 0) return { ok: false, say: 'Eta ar ferano gelo na, ota modhhe bodle geche.' };
+      if (index < 0) return { ok: false, say: 'This cannot be undone any more, it has changed since.' };
       store.replace(name, index, was);
       return { ok: true };
     },

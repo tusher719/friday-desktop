@@ -2,11 +2,11 @@
 // girl's character.js, passed on to the 3D picture (view.js) and to her body (body.js).
 const girl = document.getElementById('girl');
 const TOO_HIGH = Infinity; // she comes down by herself when the chat needs room
-const GREETING = 'Assalamu alaikum! Ami Friday';
+const GREETING = 'Hi there! I am Friday';
 
 const SAY = {
-  happy: 'Yay!', sad: 'Amar mon kharap...', angry: 'Hmph!', shy: 'Eheh...',
-  surprised: 'Oma!', scared: 'Bhoy lagche!', bored: 'Bore lagche...', sleepy: 'Haaai... ghum pacche',
+  happy: 'Yay!', sad: 'I feel sad...', angry: 'Hmph!', shy: 'Hehe...',
+  surprised: 'Oh my!', scared: 'I am scared!', bored: 'I am bored...', sleepy: 'Yawn... so sleepy',
 };
 const ARMS = { read: 'book', game: 'pad', music: 'dance', listen: 'listen', dj: 'party', rock: 'rock', sadsong: 'sadsong', video: 'popcorn', social: 'phone', code: 'laptop', design: 'sketch' };
 const MUSICAL = ['music', 'listen', 'dj', 'rock', 'sadsong']; // headphones on
@@ -56,7 +56,7 @@ window.assistant.onBond((d) => {
     window.assistant.stopWalk();
     setPose(pose === 'sit' && d.prepare === 'carry' ? 'sit' : 'stand');
     setProp('komla');
-    if (d.asked) remark(d.prepare === 'carry' ? 'Esho Mochi, kole esho!' : 'Mochi, edike esho!', 2500);
+    if (d.asked) remark(d.prepare === 'carry' ? 'Come here, Mochi, up you go!' : 'Mochi, come here!', 2500);
   } else if (d.go) {
     if (prop !== 'komla' || !view?.company(d)) { window.assistant.bond('over'); if (prop === 'komla') setProp(null); return; }
     withMochi = true;

@@ -75,7 +75,7 @@ test('repeating reminders stay, and missed days ring only once', () => {
 test('she says when', () => {
   assert.equal(sayWhen({ at: at(10, 17) }, now), 'Today, 5:00 PM');
   assert.equal(sayWhen({ at: at(11, 17) }, now), 'Tomorrow, 5:00 PM');
-  assert.equal(sayWhen({ at: at(12, 13) }, now), 'In 2 days, Fri 12, Jun, 1:00 PM');
+  assert.equal(sayWhen({ at: at(12, 13) }, now), 'In 2 days, Fri 12 Jun, 1:00 PM');
   assert.equal(sayWhen({ at: at(11, 10), repeat: 'day' }, now), 'Every day 10:00 AM');
   assert.equal(sayWhen({ at: at(12, 13), repeat: 'week' }, now), 'Every Friday 1:00 PM');
 });
@@ -88,8 +88,8 @@ test('nearby words still mean what they did', () => {
 });
 test('her answers about music fit what happened', async () => {
   let state; const reply = createBrain({ media: async () => state, act() {} }, {});
-  for (const [s, text, want] of [[{ found: true, playing: false }, 'gaan thamao', /cholche na/], [{ found: true, playing: true, ok: true }, 'gaan thamao', /thamalam/], [{ found: false }, 'gaan chalao', /khola nei/], [{ found: true, playing: true }, 'gaan chalao', /cholchei/],
-    [{ found: true, playing: true, ok: false }, 'porer gaan', /parlam na/], [{ found: true, playing: true, ok: true, title: 'Tara', artist: 'A' }, 'ki gaan cholche', /Tara\nA/]]) { state = s; assert.match(await reply(text), want); }
+  for (const [s, text, want] of [[{ found: true, playing: false }, 'gaan thamao', /Nothing is playing/], [{ found: true, playing: true, ok: true }, 'gaan thamao', /paused/], [{ found: false }, 'gaan chalao', /No music is open/], [{ found: true, playing: true }, 'gaan chalao', /already playing/],
+    [{ found: true, playing: true, ok: false }, 'porer gaan', /cannot change songs/], [{ found: true, playing: true, ok: true, title: 'Tara', artist: 'A' }, 'ki gaan cholche', /Tara\nA/]]) { state = s; assert.match(await reply(text), want); }
 });
 
 const MIN = 60e3;
@@ -146,10 +146,10 @@ test('within hours: stops at night, goes on in the morning, also after the PC wa
   assert.deepEqual(s.takeDue(at(11, 8)).map((r) => r.text), ['gach'], 'last night is no news, a missed day is');
   assert.deepEqual(createStore(file).reminders().map((r) => r.at), [at(11, 9), at(12, 9)]);
   assert.equal(sayWhen({ at: at(10, 17), repeat: day }, now), 'Every 2 hours, 9:00 AM - 10:00 PM (next 5:00 PM)');
-  assert.equal(sayWhen({ at: at(12, 9), repeat: { days: 2 } }, now), 'Every 2 days 9:00 AM (next Fri 12, Jun, 9:00 AM)');
+  assert.equal(sayWhen({ at: at(12, 9), repeat: { days: 2 } }, now), 'Every 2 days 9:00 AM (next Fri 12 Jun, 9:00 AM)');
 });
 
 test('days are named as seen from today', () => {
   const { sayDay } = require('../src/when'), day = (n) => new Date(2026, 5, 10 + n, 0, 5).getTime(), late = new Date(2026, 5, 10, 23, 50).getTime();
-  assert.deepEqual([-40, -3, -1, 0, 1, 3, 7].map((n) => sayDay(day(n), late)), ['Fri 1, May', '3 days ago', 'Yesterday', 'Today', 'Tomorrow', 'In 3 days, Sat 13, Jun', 'Wed 17, Jun']);
+  assert.deepEqual([-40, -3, -1, 0, 1, 3, 7].map((n) => sayDay(day(n), late)), ['Fri 1 May', '3 days ago', 'Yesterday', 'Today', 'Tomorrow', 'In 3 days, Sat 13 Jun', 'Wed 17 Jun']);
 });

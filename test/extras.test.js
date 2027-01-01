@@ -77,7 +77,7 @@ test('achievements are earned once, saved, and old data files still work', () =>
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'troph-')), 'data.json');
   fs.writeFileSync(file, JSON.stringify({ reminders: [], notes: [{ text: 'n' }], friend: { points: 11 } }));
   const t = createTrophies(createStore(file));
-  assert.strictEqual(t.add('ttt-win').name, 'Matha khatano');
+  assert.strictEqual(t.add('ttt-win').name, 'Big thinker');
   assert.strictEqual(t.add('ttt-win'), null);
   assert.strictEqual(t.add('nonsense'), null);
   const again = createStore(file);
@@ -116,11 +116,11 @@ for (const [text, want] of [
 test('a program is closed only after an immediate yes', async () => {
   const closed = [];
   const reply = createBrain({ count: (n) => (n === 'notepad' ? 2 : 0), close: (n) => closed.push(n) });
-  assert.match(await reply('notepad bondho koro'), /2 ta window/);
+  assert.match(await reply('notepad bondho koro'), /2 windows/);
   await reply('na'); await reply('ha');
   await reply('notepad bondho koro'); await reply('help'); await reply('ha');
   assert.deepStrictEqual(closed, []);
-  assert.match(await reply('word bondho koro'), /pelam na/);
+  assert.match(await reply('word bondho koro'), /could not find/);
   await reply('notepad bondho koro'); await reply('ha');
   assert.deepStrictEqual(closed, ['notepad']);
 });

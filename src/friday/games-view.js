@@ -3,7 +3,7 @@
 const api = window.assistant;
 const el = (id) => document.getElementById(id);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
-const TITLES = { rps: 'Rock paper scissors', ttt: 'Tic-Tac-Toe', memory: 'Memory', word: 'Shobdo khela', chess: 'Chess' };
+const TITLES = { rps: 'Rock paper scissors', ttt: 'Tic-Tac-Toe', memory: 'Memory', word: 'Word game', chess: 'Chess' };
 const she = (mood, ms = 3000, more = {}) => api.game({ do: 'feel', mood, ms, ...more });
 const over = (win) => api.game({ do: 'over', win });
 let tab = 'rps';
@@ -21,8 +21,8 @@ function playRps(yours) {
   later(() => {
     const { hers, result, you, her, winner } = rps.play(yours);
     el('hers').className = ''; putIcon(el('hers'), hers); el('points').textContent = `${you} - ${her}`;
-    const text = { win: pick(['Uff, tumi jitle!', 'Ki kore bujhle?!']), lose: pick(['Hehe, ami jitlam!', 'Yes! Amar point!']), draw: 'Same same! Abar!' }[result];
-    tell(winner ? `${text}\n${winner === 'you' ? 'Tumi champion!' : 'Ami champion!'}` : text);
+    const text = { win: pick(['Aww, you won!', 'How did you know?!']), lose: pick(['Hehe, I won!', 'Yes! My point!']), draw: 'Same! Again!' }[result];
+    tell(winner ? `${text}\n${winner === 'you' ? 'You are the champion!' : 'I am the champion!'}` : text);
     she(winner ? (winner === 'you' ? 'sad' : 'happy') : { win: 'surprised', lose: 'happy', draw: 'shy' }[result], 2600);
     if (winner) over(winner === 'you' ? 'rps-win' : null);
   }, 900);
@@ -35,12 +35,12 @@ let ttt = createTtt();
 for (let i = 0; i < 9; i++) { const b = document.createElement('button'); b.addEventListener('click', () => playTtt(i)); el('cells').append(b); }
 function drawTtt() {
   const end = ttt.over();
-  ttt.cells.forEach((v, i) => { const b = el('cells').children[i]; putIcon(b, MARK[v]); b.dataset.by = v || ''; b.setAttribute('aria-label', `Ghor ${i + 1}: ${v === 'you' ? 'tomar' : v ? 'Friday r' : 'khali'}`); b.classList.toggle('won', Boolean(end?.line.includes(i))); });
+  ttt.cells.forEach((v, i) => { const b = el('cells').children[i]; putIcon(b, MARK[v]); b.dataset.by = v || ''; b.setAttribute('aria-label', `Square ${i + 1}: ${v === 'you' ? 'yours' : v ? 'Friday' : 'empty'}`); b.classList.toggle('won', Boolean(end?.line.includes(i))); });
 }
 function endTtt() {
   const end = ttt.over();
   if (!end) return false;
-  const [text, feeling] = { you: ['Tumi jitle!', 'surprised'], her: ['Ami jitlam!', 'happy'], draw: ['Draw! Keu hare ni', 'shy'] }[end.winner];
+  const [text, feeling] = { you: ['You won!', 'surprised'], her: ['I won!', 'happy'], draw: ['Draw! Nobody lost', 'shy'] }[end.winner];
   tell(text); she(feeling); over(end.winner === 'you' ? 'ttt-win' : null);
   return true;
 }
@@ -48,42 +48,42 @@ function playTtt(i) {
   if (timer || ttt.over() || !ttt.you(i)) return;
   drawTtt();
   if (endTtt()) return;
-  tell('Hmm... bhabchi'); she('think', 1200);
-  later(() => { ttt.her(); drawTtt(); if (!endTtt()) tell('Tomar pala!'); }, 800);
+  tell('Hmm... thinking'); she('think', 1200);
+  later(() => { ttt.her(); drawTtt(); if (!endTtt()) tell('Your turn!'); }, 800);
 }
 
 // ---- Memory.
 let memory = createMemory();
 for (let i = 0; i < 12; i++) { const b = document.createElement('button'); b.addEventListener('click', () => playMemory(i)); el('cards').append(b); }
 function drawMemory(text) {
-  memory.cards.forEach((c, i) => { const b = el('cards').children[i]; putIcon(b, c.picture); b.className = c.by || (c.picture ? 'up' : ''); b.setAttribute('aria-label', `Card ${i + 1}: ${c.picture || 'ulta'}`); });
+  memory.cards.forEach((c, i) => { const b = el('cards').children[i]; putIcon(b, c.picture); b.className = c.by || (c.picture ? 'up' : ''); b.setAttribute('aria-label', `Card ${i + 1}: ${c.picture || 'face down'}`); });
   const { you, her } = memory.score;
-  tell(`${text}\nTumi ${you} - ${her} ami`);
+  tell(`${text}\nYou ${you} - ${her} me`);
 }
 function playMemory(i) {
   if (timer || memory.over() || !memory.flip(i, 'you')) return;
-  drawMemory(memory.open < 2 ? 'Ar ekta ultao.' : 'Dekhi...');
+  drawMemory(memory.open < 2 ? 'Turn over one more.' : 'Let me see...');
   if (memory.open === 2) later(settleMemory, 1000);
 }
 function settleMemory() {
   const who = memory.turn, pair = memory.settle(), end = memory.over();
   if (end) {
-    const [text, feeling] = { you: ['Tumi jitle!', 'surprised'], her: ['Ami jitlam!', 'happy'], draw: ['Shoman shoman!', 'shy'] }[end];
+    const [text, feeling] = { you: ['You won!', 'surprised'], her: ['I won!', 'happy'], draw: ['It is a tie!', 'shy'] }[end];
     drawMemory(text); she(feeling); over(end === 'you' ? 'memory-win' : null);
     return;
   }
   if (pair) she(who === 'her' ? 'happy' : 'surprised', 1500);
-  if (memory.turn === 'you') { drawMemory(pair ? 'Mile geche! Abar tumi.' : 'Tomar pala!'); return; }
-  drawMemory(pair ? 'Peyechi! Abar ami.' : 'Amar pala');
-  later(() => { memory.flip(memory.pick(), 'her'); drawMemory('Hmm...'); later(() => { memory.flip(memory.pick(), 'her'); drawMemory('Ar eta!'); later(settleMemory, 1300); }, 900); }, 900);
+  if (memory.turn === 'you') { drawMemory(pair ? 'A match! You go again.' : 'Your turn!'); return; }
+  drawMemory(pair ? 'Got it! My turn again.' : 'My turn');
+  later(() => { memory.flip(memory.pick(), 'her'); drawMemory('Hmm...'); later(() => { memory.flip(memory.pick(), 'her'); drawMemory('And this one!'); later(settleMemory, 1300); }, 900); }, 900);
 }
 
 // ---- The word game.
 let words = createWords();
 function drawWord(text) {
   const { letters, hint, number, of, points, start, open } = words.now, answer = words.answer;
-  tell(`${text}\nShobdo ${number} / ${of} - point ${points}`);
-  el('hint').textContent = `${hint}${start && open ? `\nShuru: ${start.toUpperCase()}...` : ''}`;
+  tell(`${text}\nWord ${number} / ${of} - points ${points}`);
+  el('hint').textContent = `${hint}${start && open ? `\nStarts with: ${start.toUpperCase()}...` : ''}`;
   el('letters').replaceChildren(...(answer ? [...answer] : letters).map((c) => {
     const b = document.createElement('button');
     b.textContent = c; b.type = 'button'; b.className = answer ? 'right' : '';
@@ -91,31 +91,31 @@ function drawWord(text) {
     return b;
   }));
   el('word').disabled = el('help').disabled = !open;
-  el('skip').textContent = open ? 'Bad dao' : words.last ? 'Notun khela' : 'Porer shobdo';
+  el('skip').textContent = open ? 'Skip' : words.last ? 'New game' : 'Next word';
 }
 // Letters already typed fade.
 function markLetters() {
   const typed = [...el('word').value.toLowerCase()];
   for (const b of el('letters').children) { const at = typed.indexOf(b.textContent); b.classList.toggle('used', at >= 0); if (at >= 0) typed.splice(at, 1); }
 }
-function nextWord() { words.next(); el('word').value = ''; drawWord('Kon shobdo eta?'); el('word').focus(); }
+function nextWord() { words.next(); el('word').value = ''; drawWord('Which word is it?'); el('word').focus(); }
 function closeWord(text, mood) {
   const { points, most } = words.now;
-  if (words.last) { drawWord(`${text} Khela shesh! ${points >= most * 0.7 ? '' : ''}`); she(points >= most * 0.7 ? 'happy' : mood); over(null); } else { drawWord(text); she(mood, 2000); }
+  if (words.last) { drawWord(`${text} Game over! ${points >= most * 0.7 ? '' : ''}`); she(points >= most * 0.7 ? 'happy' : mood); over(null); } else { drawWord(text); she(mood, 2000); }
   el('skip').focus();
 }
 el('word').addEventListener('input', markLetters);
 el('guess').addEventListener('submit', (e) => {
   e.preventDefault();
   const r = words.guess(el('word').value);
-  if (r === 'right') { api.game({ do: 'word' }); closeWord(pick(['Thik!', 'Darun! Tumi to ostad!', 'Ekdom thik!']), 'surprised'); } else if (r) drawWord(r === 'letters' ? 'Shudhu oi okkhor gulo diye banao' : 'Uhu, abar bhabo');
+  if (r === 'right') { api.game({ do: 'word' }); closeWord(pick(['Right!', 'Great! You are a master!', 'Exactly right!']), 'surprised'); } else if (r) drawWord(r === 'letters' ? 'Use only the letters shown' : 'Nope, think again');
   if (r && r !== 'right') { markLetters(); el('word').select(); }
 });
-el('help').addEventListener('click', () => { words.help(); drawWord('Ektu shahajjo korlam'); markLetters(); el('word').focus(); });
-el('skip').addEventListener('click', () => { if (!words.now.open) { nextWord(); return; } const answer = words.skip(); closeWord(`Ota chilo "${answer}"`, 'happy'); });
+el('help').addEventListener('click', () => { words.help(); drawWord('Here is a little help'); markLetters(); el('word').focus(); });
+el('skip').addEventListener('click', () => { if (!words.now.open) { nextWord(); return; } const answer = words.skip(); closeWord(`It was "${answer}"`, 'happy'); });
 
 // ---- Chess.
-const PIECE = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }, NAMES = { k: 'raja', q: 'rani', r: 'nouka', b: 'hati', n: 'ghora', p: 'boro' };
+const PIECE = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }, NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
 let chess = createChess(), hand = -1;
 for (let i = 0; i < 64; i++) { const b = document.createElement('button'); if ((i + (i >> 3)) % 2) b.className = 'dark'; b.addEventListener('click', () => playChess(i)); el('board').append(b); }
 function drawChess() {
@@ -124,13 +124,13 @@ function drawChess() {
     const b = el('board').children[i], white = p !== '.' && p < 'a';
     b.textContent = p === '.' ? '' : `${PIECE[p.toLowerCase()]}\uFE0E`;
     b.className = [(i + (i >> 3)) % 2 && 'dark', p !== '.' && (white ? 'white' : 'black'), i === hand && 'hand', can.includes(i) && (p === '.' ? 'can' : 'take'), last && (last.from === i || last.to === i) && 'last', check === i && 'check'].filter(Boolean).join(' ');
-    b.setAttribute('aria-label', `${'abcdefgh'[i % 8]}${8 - (i >> 3)}${p === '.' ? '' : ` ${white ? 'tomar' : 'amar'} ${NAMES[p.toLowerCase()]}`}`);
+    b.setAttribute('aria-label', `${'abcdefgh'[i % 8]}${8 - (i >> 3)}${p === '.' ? '' : ` ${white ? 'your' : 'my'} ${NAMES[p.toLowerCase()]}`}`);
   });
 }
 function endChess() {
   const end = chess.over();
   if (!end) return false;
-  const [text, feeling] = { you: ['Checkmate! Tumi jitle!', 'surprised'], her: ['Checkmate! Ami jitlam', 'happy'], draw: ['Draw! Keu hare ni', 'shy'] }[end];
+  const [text, feeling] = { you: ['Checkmate! You won!', 'surprised'], her: ['Checkmate! I won', 'happy'], draw: ['Draw! Nobody lost', 'shy'] }[end];
   tell(text); she(feeling, 4000); over(end === 'you' ? 'chess-win' : null);
   return true;
 }
@@ -139,8 +139,8 @@ function playChess(i) {
   if (hand >= 0 && chess.you(hand, i)) {
     hand = -1; drawChess();
     if (endChess()) return;
-    tell('Hmm... bhabchi'); she('think', 1500);
-    later(() => { chess.her(); drawChess(); if (!endChess()) tell(chess.check >= 0 ? 'Check! Raja bachao.' : 'Tomar pala!'); }, 600);
+    tell('Hmm... thinking'); she('think', 1500);
+    later(() => { chess.her(); drawChess(); if (!endChess()) tell(chess.check >= 0 ? 'Check! Save your king.' : 'Your turn!'); }, 600);
     return;
   }
   hand = i !== hand && chess.from(i).length ? i : -1;
@@ -149,11 +149,11 @@ function playChess(i) {
 
 // ---- The popup itself.
 const START = {
-  rps() { rps = createRps(); putIcon(el('mine'), 'ask'); putIcon(el('hers'), 'ask'); el('hers').className = ''; el('points').textContent = '0 - 0'; tell('Age 3 bar jitle champion!\nHaat beche nao.'); },
-  ttt() { ttt = createTtt(); drawTtt(); tell('Tumi X, ami O\nTomar pala!'); },
-  memory() { memory = createMemory(); drawMemory('Duita card ultao, jora khojo.'); },
-  chess() { chess = createChess(); hand = -1; drawChess(); tell('Tumi shada, age tumi.\nGhuti te chap dao, tarpor jayga te.'); },
-  word() { words = createWords(); el('word').value = ''; drawWord('Kon shobdo eta?'); },
+  rps() { rps = createRps(); putIcon(el('mine'), 'ask'); putIcon(el('hers'), 'ask'); el('hers').className = ''; el('points').textContent = '0 - 0'; tell('First to 3 wins is the champion!\nChoose your hand.'); },
+  ttt() { ttt = createTtt(); drawTtt(); tell('You are X, I am O\nYour turn!'); },
+  memory() { memory = createMemory(); drawMemory('Turn over two cards, find a pair.'); },
+  chess() { chess = createChess(); hand = -1; drawChess(); tell('You are white, you go first.\nClick a piece, then a square.'); },
+  word() { words = createWords(); el('word').value = ''; drawWord('Which word is it?'); },
 };
 function begin() { clearTimeout(timer); timer = null; START[tab](); if (tab === 'word') el('word').focus(); }
 function show(next) {

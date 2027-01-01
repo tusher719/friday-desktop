@@ -1,5 +1,7 @@
-// Turns a typed sentence (Banglish, Bangla or English) into a command object.
+// Turns a typed sentence (English, Bangla, or Bangla in Latin letters) into a command object.
+// English sentences are read in english.js first; the Bangla ones are here.
 // Pure text handling: nothing here touches the PC.
+const { parseEnglish } = require('./english');
 const { parseProject } = require('./projectwords');
 const { parseWords } = require('./morewords');
 const { findDay } = require('./moments');
@@ -109,7 +111,7 @@ function parseMore(text, input) {
 }
 function parseSearch(text) {
   const m = text.match(/^(?:(google|youtube|গুগল|ইউটিউব)(?: ?(?:e|a|te|এ|তে))? )?(.+?) (?:search koro|search dao|khojo|khuje dao|সার্চ করো|খোঁজো|খুঁজে দাও)$/)
-    || text.match(/^(?:(google|youtube) )?(?:search|search for) (.+)$/);
+    || text.match(/^(?:(google|youtube) )?(?:search for|search) (.+)$/);
   if (!m) return null;
   const site = /youtube|ইউটিউব/.test(m[1] || '') ? 'youtube' : 'google';
   return { type: 'search', site, query: m[2] };
@@ -159,7 +161,7 @@ function parseReminder(text, original, now) {
   if (time.past) return { type: 'reminder-past' };
   const rest = time.matches.reduce((t, m) => t.replace(m, ' '), original)
     .replace(new RegExp(`(?:^|\\s)(?:${REMIND})(?=\\s|$)`, 'gi'), ' ')
-    .replace(/\s+/g, ' ').trim().replace(/^(?:amake|to|আমাকে) /i, '').replace(every ? /^friday(?: |$)/i : /^$/, '');
+    .replace(/\s+/g, ' ').trim().replace(/^(?:amake|to|about|that|আমাকে) /i, '').replace(/(?<=\S) (?:on|at|by|from)$/i, '').replace(every ? /^friday(?: |$)/i : /^$/, '');
   if (!asked && !rest) return { type: 'reminder-help' };
   return { type: 'reminder', at: time.at, text: rest || 'Reminder!', ...(time.repeat ? { repeat: time.repeat } : {}), ...(time.name ? { named: true } : {}) };
 }
@@ -300,6 +302,9 @@ function understand(input, now) {
   if (/^(?:ha|haa|hae|yes|y|ok|হ্যাঁ|হ্যা)$/.test(text)) return { type: 'yes' };
   if (/^(?:na|no|n|cancel|না|বাতিল)$/.test(text)) return { type: 'no' };
   if (/^(?:help|ki ki paro|ki korte paro|tumi ki ki paro|সাহায্য|কি কি পারো)$/.test(text)) return { type: 'help' };
+  const english = parseEnglish(input, now);
+  if (english?.again !== undefined) return english.again.trim() === String(input).trim() ? { type: 'unknown' } : understand(english.again, now);
+  if (english) return english.type === 'climb' && Object.hasOwn(APP_ALIASES, english.name || '') ? { ...english, name: APP_ALIASES[english.name] } : english;
   const original = compose(input).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[?!।,]+/g, ' ').replace(/\s+/g, ' ').trim();
   const book = parseProject(input, now);
   if (book) return book;
@@ -376,8 +381,9 @@ function understand(input, now) {
   if (has(text, 'kemon acho|kemon aso|how are you|কেমন আছো')) return { type: 'chat', topic: 'how' };
   if (/^(?:ke|who)$/.test(text) || has(text, 'tumi ke|ke tumi|tomar nam|who are you|তুমি কে')) return { type: 'chat', topic: 'who' };
   if (has(text, 'dhonnobad|thanks|thank you|thank|ধন্যবাদ')) return { type: 'chat', topic: 'thanks' };
-  // "10 min pore pani khabo": a time and something to do, and no order she knows, so she reminds.
+  // "10 min pore pani khabo", "drink water in 10 minutes": a time and something to do, and no order she knows, so she reminds.
   if (/^\d+ ?(?:min|mins|minute|minit|মিনিট|ghonta|hour|ঘণ্টা|ঘন্টা) (?:pore|por|পরে|পর) (?!por |পর )\S/.test(text)) { const later = parse(`${input} mone koriyo`, now); if (later.type === 'reminder') return later; }
+  if (/^in (?:\S+|half an) ?(?:min|mins|minutes?|hours?) \S|\S in (?:\S+|half an) ?(?:min|mins|minutes?|hours?)$/.test(text)) { const later = parse(`remind me ${input}`, now); if (later.type === 'reminder') return later; }
   return { type: 'unknown' };
 }
 

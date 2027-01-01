@@ -42,16 +42,16 @@ function createUpdater({ version, repo, store, dir, ask, say, install, get = fet
 
   // asked: the user wants to know now. Otherwise a version that was turned down is not offered again.
   async function check(asked = false) {
-    if (busy) return asked ? 'Ektu darao, dekhchi...' : '';
+    if (busy) return asked ? 'One moment, I am checking...' : '';
     busy = true;
     try {
       let found;
-      try { found = await look(); } catch (e) { console.warn('update', e.message); return asked ? 'Notun version dekhte parlam na. Internet ache to?' : ''; }
-      if (!found) return asked ? `Tomar version ${version}, etai shobcheye notun` : '';
+      try { found = await look(); } catch (e) { console.warn('update', e.message); return asked ? 'I could not check for updates. Is the internet working?' : ''; }
+      if (!found) return asked ? `You have version ${version}, the newest one` : '';
       if (!asked && store.get('updateNo') === found.version) return '';
-      if (!await ask(found)) { store.set('updateNo', found.version); return asked ? 'Thik ache, update korlam na' : ''; }
-      say('Notun version namacchi. Shesh hole nije bondho hoye abar ashbo');
-      try { install(await fetchFile(found)); } catch (e) { console.warn('update', e.message); return 'Update namate parlam na. Ager moto-i achi, pore abar cheshta koro'; }
+      if (!await ask(found)) { store.set('updateNo', found.version); return asked ? 'Okay, no update' : ''; }
+      say('Downloading the new version. I will close and come back when it is ready');
+      try { install(await fetchFile(found)); } catch (e) { console.warn('update', e.message); return 'The update could not be downloaded. Nothing has changed, please try again later'; }
       return '';
     } finally { busy = false; }
   }
